@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "Amar Shaheed Baba Ajit Singh Jujhar Singh Memorial College of Pharmacy",
  "nirf_id": "IR-P-C-10250",
  "ranking_year": 2021,
@@ -153,6 +153,46 @@
   "PCS Facilities: Facilities of Physically Challenged Students | 2. Do your institution have provision for walking aids, including wheelchairs and transportation from one building to another for handicapped students? | value": "Yes",
   "PCS Facilities: Facilities of Physically Challenged Students | 3. Do your institution buildings have specially designed toilets for handicapped students? | value": "Yes, more than 80% of the buildings",
   "Faculty Details | Number of faculty members entered | value": 46
+ },
+ "words": {
+  "UG [4 Years Program(s)]: Placement & higher studies for previous 3 years | 2014-15 | Median salary of placed graduates(Amount in Rs.)": "Two Lac Seventy Six Thousand Only",
+  "UG [4 Years Program(s)]: Placement & higher studies for previous 3 years | 2015-16 | Median salary of placed graduates(Amount in Rs.)": "Two LAc Eighty Five Thousand Only",
+  "UG [4 Years Program(s)]: Placement & higher studies for previous 3 years | 2016-17 | Median salary of placed graduates(Amount in Rs.)": "Two Lac Ninty Two Thousand Only",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2016-17 | Median salary of placed graduates(Amount in Rs.)": "Two Lac Sixty Thousand Only",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2017-18 | Median salary of placed graduates(Amount in Rs.)": "Two Lac Ninty Thousand Only",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2018-19 | Median salary of placed graduates(Amount in Rs.)": "Three Lac Ten Thousand Only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2019-20": "Five Lac fifty two thousand two hundred and twenty three",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2018-19": "four lac Eighty seven thousand five hundred twenty nine",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2017-18": "four lac twenty six thousand four hundred and forty nine",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2019-20": "Five Lac Sixty four Thousand Seven Hundred and Eighty",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2018-19": "Four Lac Eighty Five Thousand and Fourteen",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2017-18": "Three Lac eighty six thousand and eighty only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2019-20": "Ten Lac Thirt FIve thousand One hundred and Nine",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2018-19": "Five Lac Fifty Five Thousand Seven hundred and eighty Five",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2017-18": "Four Lac seventy two thousand eight hundred and eighty two",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2019-20": "Two Crore Fifteen Lac Ninty Six thousand two hundred fifty six",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2018-19": "Two crore Five Lac Eighty Six Thousand One hundred twenty four",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2017-18": "One crore ninty Seven Lac Sixty Eight Thousand Two hundred and Twelve",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2019-20": "Nine Lac Eight Thousand One Hundred and Eighty Eight",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2018-19": "Seven Lac Fifty Four Lac Eight Hundred Twenty One",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2017-18": "Six Lac Sixty Seven Thousand Nine Hundred Ninty Eight",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2019-20": "Six Lac Twenty Three Thousand One Hundred and Ninty",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2018-19": "Eight Lac twelve Thousand Four Hundred and Twenty",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2017-18": "Six Lac Ninty Nine Thousand and FOur only",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2019-20": "Four Lakh Thirty Thousand Six Hundred Ninety Five",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2018-19": "One Lakh Twenty One Thousand",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2017-18": "Forty Five Thousand Two Hundred Fifteen",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2019-20": "Twelve Lakh Twenty Thousand Eight Hundred Twenty Seven",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2018-19": "Five Lakh Forty One Thousand Two Hundred Fifty Eight",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2017-18": "Four Lakh Sixty Thousand Three Hundred Eighty Four"
+ },
+ "printed": {
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2015-16": "-",
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2014-15": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2017-18": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2016-17": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2015-16": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2014-15": "-"
  },
  "parse_issues": []
 }

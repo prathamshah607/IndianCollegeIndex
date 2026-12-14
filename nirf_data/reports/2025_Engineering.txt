@@ -1,4 +1,4 @@
-NIRF 2025 Engineering - parser v0.10 - 2026-12-14 15:38
+NIRF 2025 Engineering - parser v0.11 - 2026-12-14 19:41
 PDFs: 201   parsed with no PARSE problems: 201   crashes: 0
 PARSE issues: 0   DATA flags: 2   NOTES: 21
 
@@ -79,7 +79,7 @@ IR-E-C-6192  Institute of Engineering & Management  | 139 fields in 11 sections
 IR-E-C-6379  Netaji Subhas University of Technology (NSUT)  | 139 fields in 11 sections
 IR-E-C-7252  Manipal Institute of Technology  | 139 fields in 11 sections
 IR-E-I-1074  Indian Institute of Technology Delhi  | 184 fields in 12 sections
-IR-E-I-1075  Indian Institute of Technology Kanpur  | 136 fields in 11 sections
+IR-E-I-1075  Indian Institute of Technology Kanpur  | 139 fields in 11 sections
     NOTE: UG [4 Years Program(s)] batch 2020-21: admitted 1157 vs sanctioned intake 927
 IR-E-I-1093  Noida Institute of Engineering & Technology  | 139 fields in 11 sections
 IR-E-I-1441  Saveetha Institute of Medical and Technical Sciences  | 139 fields in 11 sections
@@ -123,7 +123,7 @@ IR-E-U-0155  Amity University Haryana, Gurgaon  | 178 fields in 12 sections
 IR-E-U-0163  The Northcap University  | 139 fields in 11 sections
 IR-E-U-0168  Maharishi Markandeshwar  | 139 fields in 11 sections
 IR-E-U-0169  Manav Rachna International Institute of Research & Studies  | 139 fields in 11 sections
-IR-E-U-0172  National Institute of Technology Kurukshetra  | 136 fields in 11 sections
+IR-E-U-0172  National Institute of Technology Kurukshetra  | 139 fields in 11 sections
 IR-E-U-0175  J. C. Bose University of Science and Technology, YMCA  | 139 fields in 11 sections
 IR-E-U-0184  Indian Institute of Technology Mandi  | 184 fields in 12 sections
 IR-E-U-0189  National Institute of Technology Hamirpur  | 178 fields in 12 sections

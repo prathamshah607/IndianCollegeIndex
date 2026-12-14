@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "Jagan Institute of Management Studies",
  "nirf_id": "IR-M-C-32855",
  "ranking_year": 2020,
@@ -85,6 +85,35 @@
   "PCS Facilities: Facilities of physically challenged students | 1. Do your institution buildings have Lifts/Ramps? | value": "Yes, more than 80% of the buildings",
   "PCS Facilities: Facilities of physically challenged students | 2. Do your institution have provision for walking aids, includingwheelchairs and transportation from one building to another for handicapped students? | value": "Yes",
   "PCS Facilities: Facilities of physically challenged students | 3. Do your institution buildings have specially designed toilets for handicapped students? | value": "Yes, more than 80% of the buildings"
+ },
+ "words": {
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2015-16 | Median salary of placed graduates(Amount in Rs.)": "Five Lacs forty five thousand only",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2016-17 | Median salary of placed graduates(Amount in Rs.)": "Six lacs twenty five thousand only",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2017-18 | Median salary of placed graduates(Amount in Rs.)": "Seven lacs ten thousand Only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2018-19": "Thirty Seven Lacs Thirty Four Thousand Five Hundred Sixteen only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2017-18": "Fifty Lacs Forty Eight Thousand Four Hundred Fifty Nine Only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2016-17": "Fifty Four Lacs Eighty Three Thousand Nine Hundred Forty One Only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2018-19": "Eight Lacs Forty Three Thousand Two Hundred Seventy Eight Only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2017-18": "Ten Lacs Ninety Three Thousand Five Hundred Only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2016-17": "Fourteen Lacs Fifty Thousand Only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2018-19": "Sixty two Lacs Sixty Nine Thousand Thirty Three Only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2017-18": "One Crore Four Lacs Eight Thousand Forty One Only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2016-17": "Two Crores Forty Nine Lacs Ten Thousand Five Hundred Fifty Five Only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2018-19": "Seven Crore Eighteen Lacs Eighty Three Thousand Eight Hundred Seventy One Only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2017-18": "Seven Crore Forty two Lacs Six Hundred Nineteen Only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2016-17": "Five Crore Seventy Lacs Seventy Seven Thousand Three Hundred Ninety Nine Only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables, other running expenditures etc.(excluding maintenance of hostels and allied services) | 2018-19": "Six Crore Thirty Eight Lacs Eighty Three Thousand Eight Hundred Seventy One Only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables, other running expenditures etc.(excluding maintenance of hostels and allied services) | 2017-18": "Seven Crores Thirty Nine Lacs Thirty Nine Thousand Five Hundred Eighty Only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables, other running expenditures etc.(excluding maintenance of hostels and allied services) | 2016-17": "Five Crore Sixty Eight Lacs Seventy Six Thousand Six Hundred Only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2018-19": "Thirty nine Lacs Seventy Thousand Seven Hundred Seventy Only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2017-18": "Thirty Seven Lacs Five Thousand Only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2016-17": "Twenty Lacs Fifty Thousand Only"
+ },
+ "printed": {
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2016-17": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2015-16": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2014-15": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2013-14": "-"
  },
  "parse_issues": []
 }

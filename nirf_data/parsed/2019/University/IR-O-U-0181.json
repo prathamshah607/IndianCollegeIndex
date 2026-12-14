@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "Dr. Y. S. Parmar University of Horticulture and Forestry",
  "nirf_id": "IR-O-U-0181",
  "ranking_year": 2019,
@@ -134,6 +134,43 @@
   "PCS Facilities: Facilities of physically challenged students | 1. Do your institution buildings have Lifts/Ramps? | value": "Yes, more than 60% of the buildings",
   "PCS Facilities: Facilities of physically challenged students | 2. Do your institution have provision for walking aids, includingwheelchairs and transportation from one building to another for handicapped students? | value": "No",
   "PCS Facilities: Facilities of physically challenged students | 3. Do your institution buildings have specially designed toilets for handicapped students? | value": "Yes, more than 40% of the buildings"
+ },
+ "words": {
+  "UG [4 Years Program(s)]: Placement & higher studies for previous 3 years | 2012-13 | Median salary of placed graduates(Amount in Rs.)": "One Lakh Sixty Eight Thousands",
+  "UG [4 Years Program(s)]: Placement & higher studies for previous 3 years | 2013-14 | Median salary of placed graduates(Amount in Rs.)": "Two Lakh Ten Thousands",
+  "UG [4 Years Program(s)]: Placement & higher studies for previous 3 years | 2014-15 | Median salary of placed graduates(Amount in Rs.)": "Two Lakhs Forty Five Thousands",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2014-15 | Median salary of placed graduates(Amount in Rs.)": "Three Lakhs Twelve Thousands",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2015-16 | Median salary of placed graduates(Amount in Rs.)": "Three Lakhs Seventy Eight Thousands",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2016-17 | Median salary of placed graduates(Amount in Rs.)": "Four Lakhs Thirty Eight Thousands Five Hundred",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2017-18": "Forty eight lakhs eighty eight thousands nine hundred ninety five",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2016-17": "Forty lakhs ninety eight thousands",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2015-16": "Fifteen lakhs twenty seven thousands",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2017-18": "Ninety one lakhs one thousands three hundred forty six",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2016-17": "Two crore ten lakhs eight hundred fifty",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2015-16": "One crore seventy nine lakhs sixty one thousands seven hundred twelve",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Engineering Workshops | 2017-18": "zero",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Engineering Workshops | 2016-17": "zero",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Engineering Workshops | 2015-16": "zero",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2017-18": "Three crore forty one lakhs seventy two thousands",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2016-17": "Three crore eighty three lakhs five thousands",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2015-16": "Three crore forty nine lakhs twenty three thousands",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2017-18": "One Hundred sixteen crore seventy four lakhs seventy two thousands four hundred sixty three",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2016-17": "One hundred two crore eighty six lakhs twenty thousands",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2015-16": "one hundred eleven crore thirty seven lakhs nine thousands",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables, other running expenditures etc.(excluding maintenance of hostels and allied services) | 2017-18": "Fifteen crore seventeen lakhs seventy thousand seven hundred thirty four",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables, other running expenditures etc.(excluding maintenance of hostels and allied services) | 2016-17": "Fourteen crore seventy six lakhs thirty two thousand one hundred fifty",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables, other running expenditures etc.(excluding maintenance of hostels and allied services) | 2015-16": "Ten crore thirty one lakhs two thousand two hundred eighty eight",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2017-18": "One crore twenty four lakhs thirty three thousands nine hundred forty seven",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2016-17": "Ninety two lakhs forty six thousand eight hundred fifty",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2015-16": "Eighty four lakhs forty two thousands six hundred thirty five"
+ },
+ "printed": {
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2013-14": "-",
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2012-13": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2015-16": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2014-15": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2013-14": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2012-13": "-"
  },
  "parse_issues": []
 }

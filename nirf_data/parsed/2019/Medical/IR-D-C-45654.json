@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "Christian Medical College",
  "nirf_id": "IR-D-C-45654",
  "ranking_year": 2019,
@@ -180,6 +180,45 @@
   "PCS Facilities: Facilities of physically challenged students | 1. Do your institution buildings have Lifts/Ramps? | value": "Yes, more than 80% of the buildings",
   "PCS Facilities: Facilities of physically challenged students | 2. Do your institution have provision for walking aids, includingwheelchairs and transportation from one building to another for handicapped students? | value": "Yes",
   "PCS Facilities: Facilities of physically challenged students | 3. Do your institution buildings have specially designed toilets for handicapped students? | value": "Yes, more than 60% of the buildings"
+ },
+ "words": {
+  "UG [5 Years Program(s)]: Placement & higher studies for previous 3 years | 2010-11 | Median salary of placed graduates(Amount in Rs.)": "One Lakh Fifty Five Thousand Forty Only",
+  "UG [5 Years Program(s)]: Placement & higher studies for previous 3 years | 2011-12 | Median salary of placed graduates(Amount in Rs.)": "One Lakh Fifty Five Thousand Forty Only",
+  "UG [5 Years Program(s)]: Placement & higher studies for previous 3 years | 2012-13 | Median salary of placed graduates(Amount in Rs.)": "One Lakh Fifty Five Thousand Forty Only",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2014-15 | Median salary of placed graduates(Amount in Rs.)": "Three Lakhs Fifty Four Thousand One Hundred and Tw",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2015-16 | Median salary of placed graduates(Amount in Rs.)": "Three Lakhs Fifty Four Thousand One Hundred and Tw",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2016-17 | Median salary of placed graduates(Amount in Rs.)": "Three Lakhs Fifty Four Thousand One Hundred and Tw",
+  "PG [3 Years Program(s)]: Placement & higher studies for previous 3 years | 2013-14 | Median salary of placed graduates(Amount in Rs.)": "Five Lakhs Thirty Nine Thousand Two Hundred and Ei",
+  "PG [3 Years Program(s)]: Placement & higher studies for previous 3 years | 2014-15 | Median salary of placed graduates(Amount in Rs.)": "Five Lakhs Thirty Nine Thousand Two Hundred and Ei",
+  "PG [3 Years Program(s)]: Placement & higher studies for previous 3 years | 2015-16 | Median salary of placed graduates(Amount in Rs.)": "Five Lakhs Thirty Nine Thousand Two Hundred and Ei",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2017-18": "Five Crore Seventeen Lakhs Seventy One Thousand Five Hundred and Ninety Four Only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2016-17": "Four Crore Forty Two Lakhs Forty Thousand Three Hundred and Seventy Two Only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2015-16": "Four Crore Twenty Eight Lakhs Sixty Thousand Seven Hundred and Thirteen Only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2017-18": "Nine Crore Eighty Lakhs Five Thousand Seven Hundred and Forty Eight Only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2016-17": "Four Crore Fifty Five Lakhs Ninety One Thousand Two Hundred and Fifty Five Only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2015-16": "Thirteen Crore Twenty Eighty Lakh Sixty One Thousand Four Hundred Thirty Eight Only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2017-18": "Fifty One Crore Ninety Two Lakh Fifty Seven Thousand Nine Hundred and Eight Six Only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2016-17": "Fifty One Crore Ninety Two Lakh Fifty Seven Thousand Nine Hundred and Eight Six Only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2015-16": "Twenty Three Crore Fifty Lakh Ninety Seven Thousand Five Hundred Seventy Seven Only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2017-18": "Four Hundred Ninety Six Crore Thirty Seven Lakhs Thirty Two Thousand Only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2016-17": "Four Hundred Fifty Seven Crore Fifty Three Lakhs Fifty Nine Thousand Only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2015-16": "Three Hundred Seventy Four Crore Twenty Lakhs Only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables, other running expenditures etc.(excluding maintenance of hostels and allied services) | 2017-18": "Five Hundred Seven One Crore Forty Three Lakhs Eighty Three Thousand Only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables, other running expenditures etc.(excluding maintenance of hostels and allied services) | 2016-17": "Five Hundred Twenty Eight Crore Ninety One Lakhs Thirty Thousand Only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables, other running expenditures etc.(excluding maintenance of hostels and allied services) | 2015-16": "Four Hundred and Eighty Nine Crore Eighty Eight Lakhs Fifty Seven Thousand Only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2017-18": "FIVE CRORE THIRTY NINE LAKH FIFTY NINE THOUSAND SIX HUNDRED AND SEVENTY ONE ONLY",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2016-17": "FIVE CRORE THIRTY SEVEN LAKH FIFTEEN THOUSAND ONE HUNDRED AND SEVENTY ONLY",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2015-16": "FIVE CRORE NINETY LAKH FIFTY SIX THOUSAND AND FORTY SEVEN ONLY"
+ },
+ "printed": {
+  "Sanctioned (Approved) Intake | UG [5 Years Program(s)] | 2012-13": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2015-16": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2014-15": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2013-14": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2012-13": "-",
+  "Sanctioned (Approved) Intake | PG [3 Year Program(s)] | 2014-15": "-",
+  "Sanctioned (Approved) Intake | PG [3 Year Program(s)] | 2013-14": "-",
+  "Sanctioned (Approved) Intake | PG [3 Year Program(s)] | 2012-13": "-"
  },
  "parse_issues": []
 }

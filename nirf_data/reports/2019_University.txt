@@ -1,4 +1,4 @@
-NIRF 2019 University - parser v0.10 - 2026-12-14 15:38
+NIRF 2019 University - parser v0.11 - 2026-12-14 19:41
 PDFs: 100   parsed with no PARSE problems: 100   crashes: 0
 PARSE issues: 0   DATA flags: 0   NOTES: 110
 
@@ -34,7 +34,7 @@ IR-O-U-0006  Andhra University  | 294 fields in 12 sections
 IR-O-U-0011  Gandhi Institute of Technology and Management  | 294 fields in 12 sections
 IR-O-U-0014  International Institute of Information Technology Hyderabad  | 165 fields in 9 sections
 IR-O-U-0020  Koneru Lakshmaiah Education Foundation University (K L College of Engineering)  | 120 fields in 8 sections
-IR-O-U-0027  Osmania University  | 291 fields in 12 sections
+IR-O-U-0027  Osmania University  | 294 fields in 12 sections
 IR-O-U-0036  Sri Venkateswara Institute of Medical Sciences  | 294 fields in 12 sections
     NOTE: UG [3 Years Program(s)] batch 2013-14: no placements reported (44 graduated)
     NOTE: UG [3 Years Program(s)] batch 2014-15: no placements reported (54 graduated)
@@ -139,7 +139,7 @@ IR-O-U-0262  Mahatma Gandhi University  | 243 fields in 11 sections
     NOTE: PG-Integrated [5 Years Program(s)] batch 2012-13: no placements reported (14 graduated)
     NOTE: PG-Integrated [5 Years Program(s)] batch 2013-14: no placements reported (14 graduated)
 IR-O-U-0298  Dr. Babasaheb Ambedkar Marathwada University  | 249 fields in 11 sections
-IR-O-U-0304  Homi Bhabha National Institute  | 195 fields in 10 sections
+IR-O-U-0304  Homi Bhabha National Institute  | 198 fields in 10 sections
     NOTE: PG-Integrated [5 Years Program(s)] batch 2011-12: no placements reported (48 graduated)
     NOTE: PG-Integrated [5 Years Program(s)] batch 2012-13: no placements reported (48 graduated)
 IR-O-U-0308  Institute of Chemical Technology  | 120 fields in 8 sections

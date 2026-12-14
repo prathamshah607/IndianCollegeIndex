@@ -1,4 +1,4 @@
-NIRF 2022 Research - parser v0.10 - 2026-12-14 15:38
+NIRF 2022 Research - parser v0.11 - 2026-12-14 19:41
 PDFs: 50   parsed with no PARSE problems: 50   crashes: 0
 PARSE issues: 0   DATA flags: 0   NOTES: 23
 
@@ -25,7 +25,7 @@ Every section heading found, and in how many PDFs:
      1/50  ph.d (student pursuing doctoral program till 2020-21)
 
 IR-R-I-1074  Indian Institute of Technology, Delhi  | 190 fields in 13 sections
-IR-R-I-1075  Indian Institute of Technology Kanpur  | 142 fields in 12 sections
+IR-R-I-1075  Indian Institute of Technology Kanpur  | 145 fields in 12 sections
 IR-R-I-1441  Saveetha Institute of Medical and Technical Sciences  | 274 fields in 15 sections
 IR-R-I-1480  Thapar Institute of Engineering and Technology  | 229 fields in 14 sections
 IR-R-N-15  All India Institute of Medical Sciences, Delhi  | 319 fields in 16 sections

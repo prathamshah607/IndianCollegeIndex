@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "PSG College of Technology",
  "nirf_id": "IR-M-C-37013",
  "ranking_year": 2023,
@@ -117,6 +117,44 @@
   "PCS Facilities: Facilities of Physically Challenged Students | 2. Do your institution have provision for walking aids, including wheelchairs and transportation from one building to another for handicapped students? | value": "Yes",
   "PCS Facilities: Facilities of Physically Challenged Students | 3. Do your institution buildings have specially designed toilets for handicapped students? | value": "Yes, more than 80% of the buildings",
   "Faculty Details | Number of faculty members entered | value": 33
+ },
+ "words": {
+  "PG [2 Years Program(s)]: Placement & Higher Studies for previous 3 years | 2018-19 | Median salary of placed graduates per annum(Amount in Rs.)": "Five Lakh eighty thousand only",
+  "PG [2 Years Program(s)]: Placement & Higher Studies for previous 3 years | 2019-20 | Median salary of placed graduates per annum(Amount in Rs.)": "Six Lakhs Only",
+  "PG [2 Years Program(s)]: Placement & Higher Studies for previous 3 years | 2020-21 | Median salary of placed graduates per annum(Amount in Rs.)": "Six lakhs only",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library ( Books, Journals and e-Resources only) | 2021-22": "Sixteen lakhs sixty one thousand eight hundred and ninety five",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library ( Books, Journals and e-Resources only) | 2020-21": "Twenty Five Lakhs Twenty Six Thousand two hundred and Thirty five",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library ( Books, Journals and e-Resources only) | 2019-20": "Forty four lakhs fifteen thousand nine hundred and fifty five",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Expenditure on setting up/upgradation of laboratory | 2021-22": "Eight lakh seventy four thousand eight hundred and twenty two",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Expenditure on setting up/upgradation of laboratory | 2020-21": "Two Lakhs Seventy Five Thousand Eight Hundred and Eighty Three",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Expenditure on setting up/upgradation of laboratory | 2019-20": "Eleven lakh eighty eight thousand six hundred and ten",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (For setting up classrooms, seminar hall, conference hall , library excluding expenditure on Land ,Building, Roads etc.) | 2021-22": "Six lakh sixty one thousand two hundred and forty nine",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (For setting up classrooms, seminar hall, conference hall , library excluding expenditure on Land ,Building, Roads etc.) | 2020-21": "Eleven lakh thirty eight thousand four hundred and eighty nine",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (For setting up classrooms, seminar hall, conference hall , library excluding expenditure on Land ,Building, Roads etc.) | 2019-20": "Thirty four lakhs eighty six thousand one hundred and thirty eight",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2021-22": "Four crore sixteen lakhs fifty two thousand and thirteen",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2020-21": "Three crore thirty lakhs Sixty five Thousand Three hundred and thirty eight",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2019-20": "Three crore eighty lakh five thousand eight hundred and four",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2021-22": "One crore seventy two lakhs eleven thousand thirty nine",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2020-21": "Eighty nine Lakhs forty four thousand nine hundred and eighteen",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2019-20": "One crore twenty eight lakhs twenty thousand four hundred and five",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2021-22": "fifty four lakh ninety two thousand nine hundred and seven",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2020-21": "Three Lakh eighty nine thousand nine hundred and two",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2019-20": "Twenty five lakhs thirty six thousand one hundred and five",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2021-22": "Six Lakhs",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2020-21": "five lakhs",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2019-20": "five lakhs fifty six thousand",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2021-22": "Ninety five lakhs eighty four thousand six hundred and ninety nine",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2020-21": "Fifty nine lakhs ninety three thousand four hundred and thirty",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2019-20": "Seventy one lakhs twenty thousand nine hundred and ninety six",
+  "Executive Development Program/Management Development Programs | Total Annual Earnings (Amount in Rupees)(Excluding Lodging & Boarding Charges) | 2021-22": "Nine Lakh thirteen thousand nine hundred and thirty two",
+  "Executive Development Program/Management Development Programs | Total Annual Earnings (Amount in Rupees)(Excluding Lodging & Boarding Charges) | 2020-21": "Five Lakhs Fifty Thousand rupees",
+  "Executive Development Program/Management Development Programs | Total Annual Earnings (Amount in Rupees)(Excluding Lodging & Boarding Charges) | 2019-20": "Twelve lakh fifty thousand"
+ },
+ "printed": {
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2017-18": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2016-17": "-"
  },
  "parse_issues": []
 }

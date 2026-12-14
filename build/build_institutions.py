@@ -4,7 +4,10 @@ build/build_institutions.py - link every institution in the dataset to its AISHE
 An institution is identified by the last two parts of its NIRF ID (IR-E-U-0490 -> U-0490), which it keeps
 across categories. Most of those numbers are AISHE codes. Others are matched by name:
 
-  code      the NIRF number is a U/C/S AISHE code, and the AISHE record exists
+  code      the NIRF number is a U/C/S AISHE code, and the AISHE record exists in the same state (a record in
+            another state is a different college that the number points to by mistake, e.g. C-16504: NIRF's
+            SVCET is in Chittoor, Andhra Pradesh, AISHE's C-16504 is a same-named college in Thiruvallur,
+            Tamil Nadu; such a match is left unlinked, with a note, and goes to review)
   upgraded  the NIRF number is an old AISHE code that no longer exists (e.g. IIMs and colleges that became
             universities and got a new U- code); matched by name within the same state
   name      I- and N- type IDs, whose numbers are not AISHE codes; matched by name within the same state
@@ -115,7 +118,8 @@ def load_aishe():
 
 def load_ours():
     """inst key -> names (from PDFs), NIRF IDs, categories, city, state (from ranking pages)."""
-    inst = defaultdict(lambda: {"nirf_ids": set(), "categories": set(), "names": [], "city": "", "state": ""})
+    inst = defaultdict(lambda: {"nirf_ids": set(), "categories": set(), "names": [], "city": "", "state": "",
+                                "listed_as": "", "pdf_names": []})
     for f in glob.glob(str(root / "parsed" / "*" / "*" / "*.json")):
         rec = json.loads(Path(f).read_text(encoding="utf-8"))
         nid = Path(f).stem
@@ -124,6 +128,7 @@ def load_ours():
         inst[k]["categories"].add(f"{Path(f).parts[-3]} {Path(f).parts[-2]}")
         if rec.get("institute"):
             inst[k]["names"].append(rec["institute"])
+            inst[k]["pdf_names"].append((int(rec["ranking_year"]), rec["institute"]))
     # city and state as NIRF prints them: ranking pages first, then band lists
     for f in sorted(glob.glob(str(root / "rankings" / "*" / "*" / "*Ranking.html")), reverse=True):
         for nid, name, city, state in top_rows(Path(f).read_text(encoding="utf-8", errors="replace")):
@@ -131,7 +136,8 @@ def load_ours():
             if k in inst and not inst[k]["city"]:
                 inst[k]["city"], inst[k]["state"] = city, state
                 inst[k]["names"].append(name)
-    for f in glob.glob(str(root / "band_ids_*.csv")):
+                inst[k]["listed_as"] = name
+    for f in sorted(glob.glob(str(root / "band_ids_*.csv")), reverse=True):
         for r in csv.DictReader(open(f, encoding="utf-8")):
             if r["nirf_id"]:
                 k = r["nirf_id"].split("-", 2)[2]
@@ -139,6 +145,20 @@ def load_ours():
                     inst[k]["city"], inst[k]["state"] = r["city"], r["state"]
                     inst[k]["names"].append(r["name"])
     return inst
+
+
+def display_name(info):
+    """The name NIRF printed in the latest top list the institution is in; for one ranked only in bands, the name on
+    its latest PDF (the most common one that year, then alphabetical). Never the most common name overall: colleges
+    rename (College of Engineering, Pune -> COEP Technological University), and ties made the old rule pick a
+    different name on each run."""
+    if info["listed_as"]:
+        return info["listed_as"]
+    if not info["pdf_names"]:
+        return ""
+    latest = max(y for y, _ in info["pdf_names"])
+    names = [n for y, n in info["pdf_names"] if y == latest]
+    return sorted(set(names), key=lambda n: (-names.count(n), n))[0]
 
 
 def best_by_name(info, pool_by_state):
@@ -170,7 +190,7 @@ def main():
     out, review = [], []
     for k in sorted(ours, key=lambda x: (x[0], int(x.split("-")[1]))):
         info = ours[k]
-        name = max(set(info["names"]), key=info["names"].count) if info["names"] else ""
+        name = display_name(info)
         row = {"inst_key": k, "nirf_ids": ";".join(sorted(info["nirf_ids"])), "nirf_name": name,
                "nirf_city": info["city"], "nirf_state": info["state"],
                "categories": ";".join(sorted(c.split(" ", 1)[1] for c in info["categories"]))}
@@ -180,6 +200,10 @@ def main():
             match = by_code.get(key(o["aishe_code"])) if o["aishe_code"] else None
             method, note = "checked by hand", o["reason"]
             sim = round(max(similarity(n, match["aishe_name"]) for n in set(info["names"])), 2) if match else ""
+        elif k[0] in "UCS" and key(k) in by_code and state_key(by_code[key(k)]["state"]) != state_key(info["state"]):
+            a = by_code[key(k)]
+            note = (f"NIRF number is AISHE code {a['aishe_code']}, but that record is {a['aishe_name']} in "
+                    f"{a['district']}, {a['state']}; NIRF lists the college in {info['city']}, {info['state']}")
         elif k[0] in "UCS" and key(k) in by_code:
             match, method = by_code[key(k)], "code"
             sim = round(max(similarity(n, match["aishe_name"]) for n in set(info["names"])), 2)

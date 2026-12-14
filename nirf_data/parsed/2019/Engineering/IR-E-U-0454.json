@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "Hindustan Institute of Technology and Science",
  "nirf_id": "IR-E-U-0454",
  "ranking_year": 2019,
@@ -134,6 +134,43 @@
   "PCS Facilities: Facilities of physically challenged students | 1. Do your institution buildings have Lifts/Ramps? | value": "Yes, more than 80% of the buildings",
   "PCS Facilities: Facilities of physically challenged students | 2. Do your institution have provision for walking aids, includingwheelchairs and transportation from one building to another for handicapped students? | value": "Yes",
   "PCS Facilities: Facilities of physically challenged students | 3. Do your institution buildings have specially designed toilets for handicapped students? | value": "Yes, more than 80% of the buildings"
+ },
+ "words": {
+  "UG [4 Years Program(s)]: Placement & higher studies for previous 3 years | 2012-13 | Median salary of placed graduates(Amount in Rs.)": "THREE LAKH TWENTY THOUSAND",
+  "UG [4 Years Program(s)]: Placement & higher studies for previous 3 years | 2013-14 | Median salary of placed graduates(Amount in Rs.)": "THREE LAKH TWENTY FIVE THOUSAND",
+  "UG [4 Years Program(s)]: Placement & higher studies for previous 3 years | 2014-15 | Median salary of placed graduates(Amount in Rs.)": "TWO LAKH FORTY THOUSAND",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2014-15 | Median salary of placed graduates(Amount in Rs.)": "THREE LAKH EIGHTY THOUSAND",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2015-16 | Median salary of placed graduates(Amount in Rs.)": "FOUR LAKH TWELVE THOUSAND",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2016-17 | Median salary of placed graduates(Amount in Rs.)": "THREE LAKH NINETY EIGHT THOUSAND",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2017-18": "ONE CRORE THIRTY THREE LAKHS TWELVE THOUSAND TWO HUNDRED AND SEVENTY FOUR",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2016-17": "ONE CRORE FORTY LAKHS FORTY SEVEN THOUSAND SIX HUNDRED AND THIRTY FIVE",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2015-16": "ONE CRORE SEVEN LAKHS SIXTY NINE THOUSAND TWO HUNDRED AND SEVENTY",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2017-18": "THREE CRORES TEN LAKHS SIXTY ONE THOUSAND NINE HUNDRED AND SEVENTY THREE",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2016-17": "TWO CRORES THIRTY FIVE LAKHS NINETY SIX THOUSAND FOUR HUNDRED AND SIXTY EIGHT",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2015-16": "TWO CRORES FORTY LAKHS EIGHTY TWO THOUSAND FOUR HUNDRED",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Engineering Workshops | 2017-18": "THREE CRORES SIXTY SIX LAKHS EIGHT THOUSAND SEVEN HUNDRED AND FIFTY FOUR",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Engineering Workshops | 2016-17": "TWO CRORES SEVENTY FOUR LAKHS EIGHTY FIVE THOUSAND NINE HUNDRED AND EIGHTY FIVE",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Engineering Workshops | 2015-16": "TWO CRORES EIGHT LAKHS THIRTY FOUR THOUSAND THREE HUNDRED AND FIFTY",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2017-18": "TWO CRORES NINETY NINE LAKHS FIFTY TWO THOUSAND SIX HUNDRED AND SEVENTEEN",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2016-17": "ONE CRORE EIGHTY SIX LAKHS THIRTY ONE THOUSAND NINE HUNDRED AND SIXTY NINE",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2015-16": "ONE CRORE SIXTY SIX LAKHS FORTY EIGHT THOUSAND THREE HUNDRED AND TWENTY",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2017-18": "THIRTY THREE CRORES NINE LAKHS FORTY TWO THOUSAND EIGHT HUNDRED AND FORTY SIX",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2016-17": "TWENTY THREE CRORES TWENTY NINE LAKHS FORTY NINE THOUSAND FOUR HUNDRED AND EIGHTY THREE",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2015-16": "TWENTY THREE CRORES FORTY ONE LAKHS SEVENTY THREE THOUSAND SEVEN HUNDRED AND FIFTY",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables, other running expenditures etc.(excluding maintenance of hostels and allied services) | 2017-18": "FIFTY TWO CRORES SEVENTY SEVEN LAKHS NINETEEN THOUSAND SIX HUNDRED AND SEVENTY THREE",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables, other running expenditures etc.(excluding maintenance of hostels and allied services) | 2016-17": "ONE CRORE SIXTY FOUR LAKHS THIRTY FOUR THOUSAND TWO HUNDRED AND SIXTY",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables, other running expenditures etc.(excluding maintenance of hostels and allied services) | 2015-16": "SIX CRORE THIRTY LAKHS NINETY THOUSAND SIX HUNDRED AND EIGHTY",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2017-18": "THREE CRORES FIFTY SEVEN LAKHS SEVENTY SEVEN THOUSAND SIX HUNDRED AND FIVE",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2016-17": "SIXTY FIVE LAKHS FIFTY THOUSAND SIX HUNDRED AND TEN",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2015-16": "TWO CRORES NINETY FIVE LAKHS SIXTEEN THOUSAND THREE HUNDRED AND TWENTY"
+ },
+ "printed": {
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2013-14": "-",
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2012-13": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2015-16": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2014-15": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2013-14": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2012-13": "-"
  },
  "parse_issues": []
 }

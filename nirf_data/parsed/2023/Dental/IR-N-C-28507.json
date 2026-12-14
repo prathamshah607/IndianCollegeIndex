@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "Maulana Azad Institute of Dental Sciences",
  "nirf_id": "IR-N-C-28507",
  "ranking_year": 2023,
@@ -139,6 +139,41 @@
   "PCS Facilities: Facilities of Physically Challenged Students | 2. Do your institution have provision for walking aids, including wheelchairs and transportation from one building to another for handicapped students? | value": "Yes",
   "PCS Facilities: Facilities of Physically Challenged Students | 3. Do your institution buildings have specially designed toilets for handicapped students? | value": "Yes, more than 80% of the buildings",
   "Faculty Details | Number of faculty members entered | value": 85
+ },
+ "words": {
+  "UG [5 Years Program(s)]: Placement & Higher Studies for previous 3 years | 2015-16 | Median salary of placed graduates per annum(Amount in Rs.)": "ELEVEN LAKHS SIXTY THREE THOUSAND ONE HUNDRED AND TWELVE",
+  "UG [5 Years Program(s)]: Placement & Higher Studies for previous 3 years | 2016-17 | Median salary of placed graduates per annum(Amount in Rs.)": "ELEVEN LAKHS EIGHTY EIGHT THOUSAND",
+  "UG [5 Years Program(s)]: Placement & Higher Studies for previous 3 years | 2017-18 | Median salary of placed graduates per annum(Amount in Rs.)": "FOURTEEN LAKHS FIFTEEN THOUSAND EIGHT HUNDRED AND EIGHT",
+  "PG [3 Years Program(s)]: Placement & Higher Studies for previous 3 years | 2017-18 | Median salary of placed graduates per annum(Amount in Rs.)": "SIXTEEN LAKHS SIXTY THOUSAND",
+  "PG [3 Years Program(s)]: Placement & Higher Studies for previous 3 years | 2018-19 | Median salary of placed graduates per annum(Amount in Rs.)": "SEVENTEEN LAKHS TWO HUNDRED AND FIFTY SIX",
+  "PG [3 Years Program(s)]: Placement & Higher Studies for previous 3 years | 2019-20 | Median salary of placed graduates per annum(Amount in Rs.)": "SEVENTEEN LAKHS FIFTEEN THOUSAND",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2021-22": "ONE CRORE FIFTY FOUR LAKHS",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2020-21": "ONE CRORE SEVENTY LAKHS",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2019-20": "EIGHTY LAKHS EIGHTY SEVEN THOUSAND FOUR HUNDRED AND FIFTY SEVEN",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2021-22": "SEVEN CRORES FIFTEEN LAKHS TWENTY TWO THOUSAND THREE HUNDRED AND TWENTY",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2020-21": "FIVE CRORES NINETY FOUR LAKHS AND ONE",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2019-20": "FIFTEEN CRORES NINETY NINE LAKHS SIXTEEN THOUSAND SEVEN HUNDRED AND FIFTY FOUR",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2021-22": "SIX CRORES NINETY FOUR LAKHS FOURTEEN THOUSAND ONE HUNDRED AND TWENTY",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2020-21": "THREE CRORES SEVENTY SIX LAKHS EIGHT THOUSAND ONE HUNDRED AND THIRTY NINE",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2019-20": "SEVEN CRORES FIFTY NINE LAKHS EIGHTY ONE THOUSAND SEVEN HUNDRED AND FOURTY",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2021-22": "THIRTY SEVEN CRORES EIGHTY THREE LAKHS FIVE THOUSAND SIX HUNDRED AND SIX",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2020-21": "THIRTY FIVE CRORES SEVENTEEN AKHS THIRTY FOUR THOUSAND SEVEN HUNDRED AND EIGHTY TWO",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2019-20": "THIRTY TWO CRORES NINETY SEVEN LAKHSTHIRTY THREE THOUSAND SIX HUNDRED AND THIRTY SIX",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2021-22": "TWELVE CRORES THIRTY ONE LAKHS SEVENTY SEVEN THOUSAND TWO HUNDRED AND FOURTY ONE",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2020-21": "TEN CRORES FIVE LAKHS SIXTY THREE THOUSAND AND FIFTEEN",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2019-20": "TEN CRORES SEVENTY FIVE LAKHS FIVE THOUSAND SIX HUNDRED AND NINETY FIVE",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2021-22": "SEVEN LAKHS THIRTY THREE THOUSAND TWO HUNDRED AND TWENTY SIX",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2020-21": "FIVE LAKHS FIFTY ONE THOUSAND AND SIXTY",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2019-20": "ONE CRORE NINETEEN LAKHS EIGHTY SIX THOUSAND EIGHT HUNDRED THIRTY ONE",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2021-22": "TWO CRORES SIXTEEN LAKHS FOURTY THOUSAND FOUR HUNDRED AND SIXTEEN",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2020-21": "THREE CRORES TWENTY LAKHS SEVENTY FOUR THOUSAND THREE HUNDRED AND TWENTY FIVE",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2019-20": "FOUR CRORES EIGHTY EIGHT LAKHS TWENTY SEVEN THOUSAND FIVE HUNDRED AND EIGHTY TWO"
+ },
+ "printed": {
+  "Sanctioned (Approved) Intake | UG [5 Years Program(s)] | 2016-17": "-",
+  "Sanctioned (Approved) Intake | PG [3 Year Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | PG [3 Year Program(s)] | 2017-18": "-",
+  "Sanctioned (Approved) Intake | PG [3 Year Program(s)] | 2016-17": "-"
  },
  "parse_issues": []
 }

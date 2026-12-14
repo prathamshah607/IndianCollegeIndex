@@ -11,7 +11,7 @@ national AISHE register, and checks every value twice against the PDF.
 |---|---|
 | Filings | 6,214 (2019: 710 · 2020: 761 · 2021: 845 · 2022: 902 · 2023: 933 · 2024: 1,026 · 2025: 1,037) |
 | Values | 953,818 table values in 362 fields, plus 79,039 list values (startups, patents, programmes …) |
-| Institutions | 860, of which 840 are linked to an AISHE record (the other 20 have no AISHE entry; 4 of these were confirmed by hand) |
+| Institutions | 860, of which 836 are linked to an AISHE record (the other 24 have no AISHE entry we could confirm; 7 of these were checked by hand) |
 | Categories | All 17: Overall, University, College, Research, Engineering, Management, Pharmacy, Medical, Dental, Law, Architecture, Agriculture, Innovation, Open, Skill and State Public Universities, SDG Institutions |
 | Checked | Every value read by two independent methods and found to agree (see [How it was checked](#how-it-was-checked)) |
 
@@ -29,14 +29,14 @@ unpack them with `gunzip -k`.
 
 | File (in `nirf_data/`) | What it holds |
 |---|---|
-| `dataset/long.csv.gz` | **Start here.** One row per value: `nirf_id, inst_key, ranking_year, category, field, period, value, verified` |
+| `dataset/long.csv.gz` | **Start here.** One row per value: `nirf_id, inst_key, ranking_year, category, field, period, value, verified, printed, words, words_value, words_check` |
 | `dataset/wide_<year>.csv` | One row per filing, one column per field, for that ranking year. Good for spreadsheets. |
-| `dataset/lists.csv.gz` | Lists that are not fixed tables (startups, FDPs, new programmes …): `nirf_id, inst_key, ranking_year, category, list, item_no, item, column, value, verified` |
+| `dataset/lists.csv.gz` | Lists that are not fixed tables (startups, FDPs, new programmes …): `nirf_id, inst_key, ranking_year, category, list, item_no, item, column, value, verified, printed, words, words_value, words_check` |
 | `dataset/fields.csv` | The field catalogue: section, row, column, which years report it, how many filings, the wording as printed, and notes |
 | `dataset/submissions.csv` | One row per filing: `nirf_id, inst_key, institute, ranking_year, category, parser_version, values_reported` |
 | `dataset/nirf.sqlite.gz` | All of the above in one SQLite file (tables `submissions`, `fields`, `vals`, `lists`, `institutions`). Unpack before use. |
 | `institutions.csv` | One row per institution, linked to AISHE: code, official name, state, district, type, management, parent university, and how the link was made |
-| `missing.csv` | 1,449 filings that should exist but are not in the data, each with the reason (see [Gaps](#gaps)) |
+| `missing.csv` | 1,458 filings that should exist but are not in the data, each with the reason (see [Gaps](#gaps)) |
 | `manifest.csv` | Every source PDF: URL, size, SHA-256, download time |
 | `accuracy/` | The check results (see [How it was checked](#how-it-was-checked)) |
 | `pdfs/<year>/<category>/<NIRF ID>.pdf` | The 6,214 source PDFs, exactly as downloaded from NIRF |
@@ -58,13 +58,22 @@ unpack them with `gunzip -k`.
   field lines up across years. The actual year goes in `period`.
 - **`period`**: the year a value belongs to, e.g. `2022-23`. **For placement tables it is the year the batch
   *entered*, not the year it graduated.** Empty when the field has no year.
-- **`value`**: the number or text as reported. Commas are removed. "NA", "Nil", "-" and blanks are left out, not
-  stored as zero.
+- **`value`**: the number or text as reported. Commas are removed. A cell that is only a number is a number, even
+  one that looks like a year (1,920 students); it is text only in a column whose header starts with "Year"
+  ("Year of passing"). A cell that only starts with a number ("2 investors") is kept whole, as text. Blank cells
+  are left out. Cells filled with "-", "NA" or "Nil" have an empty `value` (never zero) and the text in `printed`.
+- **`words`, `words_value`, `words_check`**: many amounts are printed twice, in digits and in words
+  ("8400000(Eight Lakh Forty Thousand)"). `value` is the digits; `words` is the text in words; `words_value` is the
+  number the words spell; `words_check` compares them: `agree`; `differ` (under 5x apart, usually a word left out);
+  `differ widely` (5x or more apart, e.g. ₹84 lakh in digits and ₹8.4 lakh in words: one of them is a typo, and
+  nothing says which); `unreadable` (the words could not be read as a number; nothing is guessed). Neither side is
+  ever corrected.
 - **`verified`**: how the value was checked:
   - `read twice`: read by two independent methods, which agree.
   - `hand-checked`: checked one by one against the PDF text (19 values, each listed with a note in
     `accuracy/hand_checked.csv`).
-  - `single-read` or `not checked`: not used in this release. Every value is one of the two above.
+  - `no value`: the cell held "-", "NA" or "Nil" (see `printed`).
+  - `single-read` or `not checked`: not used in this release.
 
 ### Things to watch
 

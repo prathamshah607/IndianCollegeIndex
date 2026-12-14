@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "Indian Institute of Management Udaipur",
  "nirf_id": "IR-M-S-8942",
  "ranking_year": 2025,
@@ -117,6 +117,44 @@
   "PCS Facilities: Facilities of Physically Challenged Students | 2. Do your institution have provision for walking aids, including wheelchairs and transportation from one building to another for handicapped students? | value": "Yes",
   "PCS Facilities: Facilities of Physically Challenged Students | 3. Do your institution buildings have specially designed toilets for handicapped students? | value": "Yes, more than 80% of the buildings",
   "Faculty Details | Number of faculty members entered | value": 61
+ },
+ "words": {
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2020-21 | Median salary of placed graduates per annum(Amount in Rs.)": "SIXTEEN LAKH FIFTY THOUSAND",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2021-22 | Median salary of placed graduates per annum(Amount in Rs.)": "EIGHTEEN LAKH FIFTY THREE THOUSAND TWO HUNDRED FORTY FOUR ONLY",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2022-23 | Median salary of placed graduates per annum(Amount in Rs.)": "Eighteen Lakhs only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library ( Books, Journals and e-Resources only) | 2023-24": "Five Crore Thirty Seven Lakhs Thirty Seven Thousand only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library ( Books, Journals and e-Resources only) | 2022-23": "FIVE CRORE SEVENTY FIVE LAKHS FIFTY TWO THOUSAND FOUR HUNDRED AND FIFTY ONLY",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library ( Books, Journals and e-Resources only) | 2021-22": "TWO CRORE SIXTY TWO LAKH ONE HUNDRED TWENTY",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Expenditure on setting up/upgradation of laboratory | 2023-24": "Eighty One Lakhs Twenty Six Thousand Two Hundred and Ninety Five only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Expenditure on setting up/upgradation of laboratory | 2022-23": "TWENTY SEVEN LAKH NINE HUNDRED FIFTY SIX ONLY",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Expenditure on setting up/upgradation of laboratory | 2021-22": "SEVEN LAKH TWENTY SIX THOUSAND SEVEN HUNDRED NINTY SIX",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (For setting up classrooms, seminar hall, conference hall , library excluding expenditure on Land ,Building, Roads etc.) | 2023-24": "Three crore Eighty Four Lakhs Fifty Five Thousand Eight Hundred and Forty Eight only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (For setting up classrooms, seminar hall, conference hall , library excluding expenditure on Land ,Building, Roads etc.) | 2022-23": "TWO CRORE NINETY FOUR LAKHS FORTY THOUSAND ONE HUNDRED NINETY ONE ONLY",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (For setting up classrooms, seminar hall, conference hall , library excluding expenditure on Land ,Building, Roads etc.) | 2021-22": "FIVE CRORE FIFTY EIGHT LAKH EIGHTY SEVEN THOUSAND TWO HUNDRED SIXTY",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2023-24": "Thirty Five Crore Twenty One Lakhs Ninety Thousand Seven Hundred and Thirty only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2022-23": "THIRTY TWO CRORE SIXTY ONE LAKH FORTY FIVE THOUSAND EIGHT HUNDRED SIXTY EIGHT ONLY",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2021-22": "TWENTY SEVEN CRORE THIRTY EIGHT LAKH NINTY THREE THOUSAND ONE HUNDRED AND SEVEN",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2023-24": "Forty Six Crore Seventy Seven Lakhs Thirty Thousand Four Hundred and Fifty Eight only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2022-23": "FORTY FIVE CRORE FIFTY FIVE LAKH SIXTY THREE THOUSAND FIVE HUNDRED SEVENTY ONLY",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2021-22": "THIRTY FOUR CRORE FIFTY SIX LAKH NINTY EIGHT THOUSAND TWO HUNDRED THIRTY NINE",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2023-24": "Seventy One Lakhs Seven Thousand Four Hundred Sixty Four only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2022-23": "FIFTY SIX LAKHS NINETY THOUSAND SEVEN HUNDRED AND FIFTY ONLY",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2021-22": "THREE LAKH NINTY THOUSAND ONE HUNDRED THIRTY SIX",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2023-24": "Eighty Eight Lakhs Seventy Thousand only",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2022-23": "TWO LAKH TWENTY THOUSAND ONLY",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2021-22": "FORTY SIX LAKH NINETY THOUSAND SIX HUNDRED SEVENTY EIGHT ONLY",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2023-24": "Forty Four lakhs Sixty Four Thousand Six hundred and Eighty Seven only",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2022-23": "FORTY FIVE LAKH SEVENTY FIVE THOUSAND ONLY",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2021-22": "NINETEEN LAKH FIFTY THREE THOUSAND",
+  "Executive Development Program/Management Development Programs | Total Annual Earnings (Amount in Rupees)(Excluding Lodging & Boarding Charges) | 2023-24": "Fifteen Crore Twenty Three lakhs and Ninety Thousand only",
+  "Executive Development Program/Management Development Programs | Total Annual Earnings (Amount in Rupees)(Excluding Lodging & Boarding Charges) | 2022-23": "SEVEN CRORE SEVENTY SIX LAKHS TWENTY THOUSAND TWO HUNDRED THIRTY NINE ONLY",
+  "Executive Development Program/Management Development Programs | Total Annual Earnings (Amount in Rupees)(Excluding Lodging & Boarding Charges) | 2021-22": "Two Crore Forty Four Lakh ninety Five thousand"
+ },
+ "printed": {
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2021-22": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2020-21": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2018-19": "-"
  },
  "parse_issues": []
 }

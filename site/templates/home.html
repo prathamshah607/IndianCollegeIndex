@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block topsearch %}<span></span>{% endblock %}
+{% block main %}
+<h1>What did the college actually report?</h1>
+<p>Placements, median salaries, students, Ph.D and research figures of <b>{{ n_colleges | indian }} Indian colleges and
+universities</b>, as they reported them to <b>NIRF</b>, the Government of India's ranking framework, from {{ years[0] }}
+to {{ years[-1] }}. Free, with every figure linked to the college's own filing.</p>
+
+<form class="search" action="/colleges/" method="get" role="search" style="padding:.4rem 0 1rem">
+<input type="search" name="q" placeholder="Type a college name or city" aria-label="Search a college" style="border:2px solid #0a4d8c">
+<button type="submit" class="go">Search</button>
+</form>
+
+<p><a class="maplink" href="/map/">See colleges on a map, or find ones near you</a></p>
+
+<h2>Browse by subject</h2>
+<ul class="links cols">
+{% for cat, (slug, name, about), latest in cats %}
+<li><a href="/{{ slug }}/{{ latest }}/"><b>{{ name }}</b><small>{{ about }} · {{ latest }} list</small></a></li>
+{% endfor %}
+</ul>
+
+<h2>Browse by state</h2>
+<ul class="chips">
+{% for st in states %}<li><a href="/state/{{ st | slug }}/">{{ st }}</a></li>{% endfor %}
+</ul>
+
+<h2>Good to know</h2>
+<ul>
+<li>A <b>batch</b> is the students who joined in one year. Placement figures are for each batch when it graduated.</li>
+<li>The <b>median salary</b> is the middle salary: half the placed students got more, half got less.</li>
+<li>These are the college's own figures. Nobody audits them. <a href="/how-to-read/">More on reading the figures</a>.</li>
+</ul>
+<p class="muted">{{ n_filings | indian }} filings · {{ n_values | indian }} figures, each checked twice against the original PDF.
+<a href="/methodology/">How</a>.</p>
+{% endblock %}

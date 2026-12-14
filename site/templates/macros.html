@@ -1,0 +1,19 @@
+{% macro stat(value, label) %}{% if value %}<div class="stat"><b>{{ value }}</b><span>{{ label }}</span></div>{% endif %}{% endmacro %}
+
+{% macro pdf_link(f) %}{% if f.pdf %}<a href="{{ f.pdf }}" rel="nofollow noopener">original PDF on nirfindia.org</a>{% endif %}{% endmacro %}
+
+{% macro source(f) %}<p class="source">Source: {{ f.college.name }}'s NIRF {{ f.year }} {{ CATS[f.category][1] }} filing
+({{ pdf_link(f) }}{% if f.pdf %} · {% endif %}<a href="{{ f.url }}">every table</a>).</p>{% endmacro %}
+
+{% macro college_li(c, extra="") %}<li><a href="{{ c.url }}"><b>{{ c.name }}</b><small>{{ c.city }}{% if c.city and c.state %}, {% endif %}{{ c.state }}{% if extra %} · {{ extra }}{% endif %}</small></a></li>{% endmacro %}
+
+{% macro chart_block(b) %}<figure class="chartbox">
+<figcaption><b>{{ b.title }}</b><small>{{ b.explain }}</small></figcaption>
+{{ b.svg | safe }}
+<details class="tbl"><summary>See the numbers</summary>
+<table><thead><tr>{% for col in b.cols %}<th>{{ col }}</th>{% endfor %}</tr></thead>
+<tbody>{% for r in b.rows %}<tr>{% for v in r %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+</details>
+</figure>{% endmacro %}
+
+{% macro chart_group(blocks, group) %}{% set bs = blocks | selectattr(0, "equalto", group) | map(attribute=1) | list %}{% if bs %}<div class="charts">{% for b in bs %}{{ chart_block(b) }}{% endfor %}</div>{% endif %}{% endmacro %}

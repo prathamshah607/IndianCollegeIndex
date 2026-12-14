@@ -9,8 +9,16 @@ Every table is handled the same way. No list of known sections:
   * Header rows (the first row of a 3+ column table, a row with a blank first cell,
     or a row of years) set the column names.
 
-Two deliberate exceptions:
-  * "Amount ... in Words" rows are dropped, because the same amount is kept as a number.
+Values (v0.11, every rule measured on all 6,214 filings; see CHANGELOG):
+  * A cell of digits is a number. "1,920" -> 1920. A bare 4-digit cell (1920) is a number too, unless its column
+    header starts with "Year" ("Year of passing"): only there is it a year, kept as text. A year range ("2021-22")
+    is always text.
+  * "250000(Two Lakh Fifty Thousand)" -> 250000, and the words are kept in "words" so build_dataset.py can check
+    them against the digits. "Amount ... in Words" rows are kept the same way, for the amounts in the row above.
+  * Anything else that merely starts with a number ("2 investors", "5 Days FDP on ...") is text, kept whole.
+  * "-", "NA", "Nil" are no value; the text as printed is kept in "printed".
+
+One deliberate exception:
   * A table of people (a "Faculty" table with more than 40 data rows, e.g. the 2026 roster) is reduced
     to counts and medians. Names, dates and other per-person values are never stored.
 
@@ -24,10 +32,14 @@ from collections import Counter, OrderedDict
 
 import pdfplumber
 
-PARSER_VERSION = "0.10"
+PARSER_VERSION = "0.11"
 YEAR = re.compile(r"^(19|20)\d{2}(-\d{2,4})?$")
 DATE = re.compile(r"^\d{1,2}[-/.]\d{1,2}[-/.](19|20)\d{2}$")
-NUMBER = re.compile(r"^-?\d+(\.\d+)?(?=$|\s*\(|\s)")
+YEAR_RANGE = re.compile(r"^(19|20)\d{2}-\d{2,4}$")
+YEAR_COLUMN = re.compile(r"^((academic|financial|calendar)\s+)?year\b", re.I)   # "Year of passing"
+# a number, optionally followed by the same amount in words in brackets: "8400000(Eight Lakh Forty Thousand )"
+AMOUNT = re.compile(r"^(-?[\d,]*\d(?:\.\d+)?)\s*(?:\((.*?)\)?)?$", re.S)
+GROUPED = re.compile(r"^-?\d{1,3}(?:,\d{2})*,\d{3}(?:\.\d+)?$|^-?\d{1,3}(?:,\d{3})+(?:\.\d+)?$")
 NULLS = {"", "-", "--", "na", "n/a", "nil", "none", "not applicable"}
 ROSTER_ROWS = 40          # a FACULTY table with more data rows than this is a list of people
 ROSTER_SECTION = re.compile(r"faculty", re.I)   # v0.10: only staff tables. Long Innovation lists (startups,
@@ -39,18 +51,78 @@ def clean(cell):
     return re.sub(r"\s+", " ", cell or "").strip()
 
 
-def value(cell):
-    """Number if the cell starts with one (\"888250(Eight Lakhs)\" -> 888250), else text, else None."""
+def amount(c):
+    """(digits, words or None) if the cell is a number, optionally followed by words in brackets; else None.
+    Commas must be thousands/lakh grouping ("1,23,456", "123,456"), not a list ("12,15")."""
+    m = AMOUNT.match(c)
+    if not m:
+        return None
+    digits = m.group(1)
+    if "," in digits and not GROUPED.match(digits):
+        return None
+    words = clean(m.group(2)) if m.group(2) is not None else None
+    return digits.replace(",", ""), (words or None)
+
+
+def value(cell, col=""):
+    """Number for a numeric cell ("1,920" -> 1920, "250000(Two Lakh Fifty Thousand)" -> 250000), else the text
+    as printed, else None for an empty or "-" / "NA" cell. A bare 4-digit cell is a year (text) only in a column
+    whose header starts with "Year"."""
     c = clean(cell)
     if c.lower() in NULLS:
         return None
-    if YEAR.match(c):
+    if YEAR_RANGE.match(c):
         return c
-    m = NUMBER.match(c.replace(",", ""))
-    if m:
-        n = float(m.group(0))
-        return int(n) if n.is_integer() else n
-    return c
+    if re.fullmatch(r"(19|20)\d{2}", c) and YEAR_COLUMN.match(clean(col)):
+        return c
+    a = amount(c)
+    if a is None:
+        return c
+    n = float(a[0])
+    return int(n) if n.is_integer() else n
+
+
+def words_of(cell):
+    """The amount-in-words part of "250000(Two Lakh Fifty Thousand)", or None."""
+    a = amount(clean(cell))
+    return a[1] if a else None
+
+
+UNITS = {w: i for i, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+    "seventeen eighteen nineteen".split())}
+UNITS.update({"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80,
+              "ninety": 90,
+              # misspellings seen in the filings
+              "ninteen": 19, "fourty": 40, "ninty": 90})
+SCALES = {"thousand": 10**3, "thousands": 10**3, "lakh": 10**5, "lakhs": 10**5, "lac": 10**5, "lacs": 10**5,
+          "crore": 10**7, "crores": 10**7, "million": 10**6, "billion": 10**9}
+FILLER = {"rs", "rupees", "rupee", "inr", "only", "and", "zero paisa", "paise", "paisa"}
+
+
+def words_to_number(text):
+    """Indian-English number words -> int ("Two Crore Ninety Lakh Five Hundred and Six Only" -> 29000506).
+    None when any word is not understood: never a guess."""
+    t = re.sub(r"\band zero paisa\b|\bzero paisa\b", " ", text.lower())
+    toks = re.findall(r"[a-z]+|\d+", t.replace("-", " "))
+    toks = [x for x in toks if x not in FILLER]
+    if not toks:
+        return None
+    total, cur, seen = 0, 0, False
+    for x in toks:
+        if x.isdigit():
+            cur += int(x)
+        elif x in UNITS:
+            cur += UNITS[x]
+        elif x == "hundred":
+            cur = (cur or 1) * 100
+        elif x in SCALES:
+            total += (cur or 1) * SCALES[x]
+            cur = 0
+        else:
+            return None
+        seen = True
+    return total + cur if seen else None
 
 
 def is_year(cell):
@@ -122,13 +194,28 @@ def is_record_header(row, nxt):
             and not any(is_date(c) or is_year(c) for c in row if c))
 
 
+def has_number(row):
+    """A cell holding a count or amount (a year range like "2021-22" is a label, not a number)."""
+    return any(c and not YEAR_RANGE.match(c) and amount(c) is not None for c in row[1:])
+
+
+def is_two_column_header(row, nxt):
+    """v0.11: "Total Number of Programs | No. of Programs where ..." over "6 | 6" (Skill Universities 2025).
+    A 2-column first row is otherwise read as a question and its answer."""
+    return (len(row) == 2 and all(row) and not is_question(row) and not any(re.search(r"\d", c) for c in row)
+            and nxt is not None and amount(clean(nxt[0])) is not None)
+
+
 def is_header(row, first):
     rest = [c for c in row[1:] if c]
     if first and len(row) >= 3 and not is_question(row):
         return True
     if not row[0] and rest:
-        return True
-    return bool(rest) and all(is_year(c) for c in rest)
+        # v0.11: a row holding numbers is data even without a label (open universities: | 15901 | 15901 | ...)
+        return not has_number(row)
+    # a row of years is a header only when it has no label of its own ("2020-21 | 2019-20 | ..."). v0.10 also
+    # took "Full Time | 1900" and "Number of faculty members entered | 2031" for headers and lost the numbers.
+    return bool(rest) and is_year(row[0]) and all(is_year(c) for c in rest)
 
 
 def unique(labels):
@@ -139,11 +226,18 @@ def unique(labels):
     return out
 
 
-def flatten(section, rows, fields, issues):
-    cols, prefix, data = None, "", []
+def flatten(section, rows, fields, issues, words=None, printed=None):
+    """words: {field: amount in words as printed}; printed: {field: cell text} for cells read as no value."""
+    words = {} if words is None else words
+    printed = {} if printed is None else printed
+    cols, prefix, data, word_rows = None, "", [], []
+    value_headers = set()     # id(cols) of headers over rows whose first cell is a value, not a label
     for i, row in enumerate(rows):
         nxt = rows[i + 1] if i + 1 < len(rows) else None
-        if is_subheading(row):
+        if i == 0 and is_two_column_header(row, nxt):
+            cols = unique(row)
+            value_headers.add(id(cols))
+        elif is_subheading(row):
             prefix = row[0]
         elif is_record_header(row, nxt):
             cols = unique(row)
@@ -153,7 +247,7 @@ def flatten(section, rows, fields, issues):
                 continue        # e.g. "Utilised Amount" over every year column: a units row, keep the years
             cols = unique(row)
         elif "in words" in row[0].lower():
-            continue
+            word_rows.append((len(data), cols, row))   # the amounts of the data row just above, in words
         else:
             data.append((prefix, cols, row))
 
@@ -163,9 +257,12 @@ def flatten(section, rows, fields, issues):
 
     records = Counter()
     used = {}                 # row key -> columns already written
+    written = {}              # data row index -> {column: field}
     for n, (prefix, cols, row) in enumerate(data, 1):
         record = bool(cols and cols[0] and is_date(row[0]))  # no row label: number the rows instead
         yearcols = bool(cols and cols[0] and is_year(cols[0]) and row[0] and not is_year(row[0]))
+        under_value_header = id(cols) in value_headers
+        yearcols = yearcols or (under_value_header and amount(clean(row[0])) is not None)
         if yearcols:
             # header starts with a year, so the rows carry no label: every cell is a value
             # (Medical "No. of students Graduating in Super Speciality program (DM/MCH)": 2018-19 | 2017-18 | ...)
@@ -181,7 +278,8 @@ def flatten(section, rows, fields, issues):
         else:
             label = row[0] or f"row {n}"
         rowkey = (f"{prefix} / {label}" if label else prefix) if prefix else (label or "value")
-        if is_question(row) or (len(row) == 2 and not (cols and cols[1])):   # question | answer, label | number
+        if is_question(row) or (len(row) == 2 and not (cols and cols[1])) or (under_value_header and not yearcols):
+            # question | answer, label | number
             cells = [("value", next((c for c in row[1:] if c), None))]
         else:
             cells = []
@@ -207,13 +305,25 @@ def flatten(section, rows, fields, issues):
             rowkey, k = f"{base} ({k})", k + 1
         used.setdefault(rowkey, set()).update(cols_here)
         for col, cell in cells:
-            key, v = f"{section} | {rowkey} | {col}", value(cell)
+            key, v = f"{section} | {rowkey} | {col}", value(cell, col)
+            written.setdefault(n, {})[col] = key
+            if v is None and clean(cell):
+                printed[key] = clean(cell)          # "-", "NA", "Nil": no value, but not a blank cell
+            w = words_of(cell)
+            if w and isinstance(v, (int, float)):
+                words[key] = w
             old = fields.get(key)
             if old is not None and v is None:
                 continue                  # an empty cell never replaces a value (merged-cell layouts)
             if old is not None and old != v:
                 issues.append(f"PARSE: {key!r} given two values in one row ({old!r}, {v!r}); kept the second")
             fields[key] = v
+    for after, cols, row in word_rows:
+        above = written.get(after, {})
+        for j, cell in enumerate(row[1:], 1):
+            col = cols[j] if cols and j < len(cols) else ""
+            if clean(cell) and col in above:
+                words.setdefault(above[col], clean(cell))
 
 
 def roster(section, data, fields):
@@ -223,7 +333,7 @@ def roster(section, data, fields):
     for j, col in enumerate(cols):
         if not col or ROSTER_DROP.search(col):
             continue
-        vals = [value(r[j]) for _, _, r in data if j < len(r)]
+        vals = [value(r[j], col) for _, _, r in data if j < len(r)]
         vals = [v for v in vals if v is not None]
         nums = [v for v in vals if isinstance(v, (int, float))]
         if nums and len(nums) >= len(vals) * 0.9:
@@ -246,11 +356,13 @@ def parse(path):
         "ranking_year": int(y.group(1) or y.group(2)) if y else None,
         "sections": {},
         "fields": {},
+        "words": {},
+        "printed": {},
         "parse_issues": [],
     }
     for section, rows in sections.items():
         before = len(rec["fields"])
-        flatten(section, rows, rec["fields"], rec["parse_issues"])
+        flatten(section, rows, rec["fields"], rec["parse_issues"], rec["words"], rec["printed"])
         rec["sections"][section] = len(rec["fields"]) - before
     return rec
 

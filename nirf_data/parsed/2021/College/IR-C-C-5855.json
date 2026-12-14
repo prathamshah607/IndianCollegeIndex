@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "St. Xavier's College",
  "nirf_id": "IR-C-C-5855",
  "ranking_year": 2021,
@@ -114,6 +114,41 @@
   "PCS Facilities: Facilities of Physically Challenged Students | 2. Do your institution have provision for walking aids, including wheelchairs and transportation from one building to another for handicapped students? | value": "Yes",
   "PCS Facilities: Facilities of Physically Challenged Students | 3. Do your institution buildings have specially designed toilets for handicapped students? | value": "Yes, more than 80% of the buildings",
   "Faculty Details | Number of faculty members entered | value": 97
+ },
+ "words": {
+  "UG [3 Years Program(s)]: Placement & higher studies for previous 3 years | 2015-16 | Median salary of placed graduates(Amount in Rs.)": "TWO LAKHS SIXTEEN THOUSAND",
+  "UG [3 Years Program(s)]: Placement & higher studies for previous 3 years | 2016-17 | Median salary of placed graduates(Amount in Rs.)": "TWO LAKHS FORTY THOUSAND",
+  "UG [3 Years Program(s)]: Placement & higher studies for previous 3 years | 2017-18 | Median salary of placed graduates(Amount in Rs.)": "TWO LAKHS TWENTY TWO THOUSAND",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2016-17 | Median salary of placed graduates(Amount in Rs.)": "TWO LAKHS SIXTEEN THOUSAND",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2017-18 | Median salary of placed graduates(Amount in Rs.)": "TWO LAKHS SIXTEEN THOUSAND",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2018-19 | Median salary of placed graduates(Amount in Rs.)": "FOUR LAKHS NINETY FIVE THOUSAND",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2019-20": "SIX LAKHS SEVENTY SIX THOUSAND FOUR HUNDERED NINETY SIX",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2018-19": "SEVENTEEN LAKHS SEVENTY SIX THOUSAND SIX HUNDRED NINETY FOUR",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2017-18": "TWO LAKHS NINETY THREE THOUSAND FOUR HUNDRED THREE",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2019-20": "TWENTY TWO LAKHS FORTY TWO THOUSAND SIX HUNDRED EIGHTY FIVE",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2018-19": "THIRTY EIGHT LAKHS FORTY SIX THOUSAND SEVENTY SEVEN",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2017-18": "THIRTY FOUR LAKHS SIXTY SIX THOUSAND THREE HUNDRED FORTY EIGHT",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2019-20": "THIRTY NINE LAKHS SIXTY ONE THOUSAND FOUR HUNDRED ELEVEN",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2018-19": "TWENTY EIGHT LAKHS SIXTY SEVEN THOUSAND SIX HUNDRED EIGHTY ONE",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2017-18": "THIRTY FOUR LAKHS SIXTY EIGHT THOUSAND EIGHT HUNDRED FORTY EIGHT",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2019-20": "THIRTEEN CRORES FORTY SIX LAKHS SEVENTEEN THOUSAND THREE HUNDRED SEVENTY FIVE",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2018-19": "TWELVE CRORES FORTY LAKHS SIXTY ONE THOUSAND NINE HUNDRED THIRTY TWO",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2017-18": "TEN CRORES FIFTY FOUR LAKHS NINETY FOUR THOUSAND SEVEN HUNDRED FORTY ONE",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2019-20": "SEVEN CRORES NINETY THREE LAKHS SIXTY THREE THOUSAND NINE HUNDRED NINETEEN",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2018-19": "TWO CRORES TWENTY NINE LAKHS SEVENTEEN THOUSAND EIGHT HUNDRED THIRTY NINE",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2017-18": "ONE CRORE FIFTY TWO LAKHS FORTY TWO THOUSAND SEVEN HUNDRED FIFTY EIGHT",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2019-20": "SEVENTEEN LAKHS FIFTY SIX THOUSAND SEVEN HUNDRED",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2018-19": "TWENTY ONE LAKHS SEVENTY SEVEN THOUSAND TWO HUNRED ONE",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2017-18": "SIX LAKHS THIRTY TWO THOUSAND SEVEN HUNDRED NINETY EIGHT"
+ },
+ "printed": {
+  "Sanctioned (Approved) Intake | UG [3 Years Program(s)] | 2016-17": "-",
+  "Sanctioned (Approved) Intake | UG [3 Years Program(s)] | 2015-16": "-",
+  "Sanctioned (Approved) Intake | UG [3 Years Program(s)] | 2014-15": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2017-18": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2016-17": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2015-16": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2014-15": "-"
  },
  "parse_issues": []
 }

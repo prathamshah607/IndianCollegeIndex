@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "C.U.Shah College of Pharmacy",
  "nirf_id": "IR-P-C-44200",
  "ranking_year": 2023,
@@ -153,6 +153,46 @@
   "PCS Facilities: Facilities of Physically Challenged Students | 2. Do your institution have provision for walking aids, including wheelchairs and transportation from one building to another for handicapped students? | value": "Yes",
   "PCS Facilities: Facilities of Physically Challenged Students | 3. Do your institution buildings have specially designed toilets for handicapped students? | value": "Yes, more than 80% of the buildings",
   "Faculty Details | Number of faculty members entered | value": 25
+ },
+ "words": {
+  "UG [4 Years Program(s)]: Placement & Higher Studies for previous 3 years | 2016-17 | Median salary of placed graduates per annum(Amount in Rs.)": "Two lakhs sixteen thousand only",
+  "UG [4 Years Program(s)]: Placement & Higher Studies for previous 3 years | 2017-18 | Median salary of placed graduates per annum(Amount in Rs.)": "Two lakhs eleven thousand three hundred ninety two only",
+  "UG [4 Years Program(s)]: Placement & Higher Studies for previous 3 years | 2018-19 | Median salary of placed graduates per annum(Amount in Rs.)": "Three lakhs only",
+  "PG [2 Years Program(s)]: Placement & Higher Studies for previous 3 years | 2018-19 | Median salary of placed graduates per annum(Amount in Rs.)": "Two lakhs seventy thousand only",
+  "PG [2 Years Program(s)]: Placement & Higher Studies for previous 3 years | 2019-20 | Median salary of placed graduates per annum(Amount in Rs.)": "Three lakhs three thousand eight hundred forty only",
+  "PG [2 Years Program(s)]: Placement & Higher Studies for previous 3 years | 2020-21 | Median salary of placed graduates per annum(Amount in Rs.)": "Three lakhs only",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2021-22": "Six lakhs twenty two thousand three hundred seventy one only",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2020-21": "Eight lakhs eighty thousand five hundred and five only",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2019-20": "Five lakhs seventy two thousand eight hundred fifty four only",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2021-22": "Four lakhs twenty eight thousand seven hundred eighty one only",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2020-21": "One lakh fifty nine thousand only",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2019-20": "Two lakhs seventeen thousand five hundred only",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2021-22": "One lakh forty nine thousand six hundred and fifteen only",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2020-21": "Three lakhs twenty four thousand only",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2019-20": "Three lakhs seventy three thousand eight hundred only",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2021-22": "Two crores forty eight lakhs eighteen thousand eight hundred eighty only",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2020-21": "Two crores twenty six lakhs ninety thousand two hundred seven only",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2019-20": "Two crores fifteen lakhs thirty one thousand only",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2021-22": "Seventeen lakhs twenty eight thousand six hundred eighty only",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2020-21": "Thirteen lakhs seventy thousand six hundred ten only",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2019-20": "Seventeen lakhs forty five thousand only",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2021-22": "Seventy one thousand only",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2020-21": "Sixty six thousand eight hundred thirty only",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2019-20": "Six lakhs ninety thousand only",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2021-22": "Forty three lakhs ninety two thousand only",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2020-21": "Forty one lakhs ninety seven thousand two hundred twelve only",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2019-20": "Twenty one lakhs twenty thousand only",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2021-22": "One lakh fifty one thousand one hundred twenty only",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2020-21": "One lakh fifty one thousand one hundred twenty only",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2019-20": "Two lakhs sixty six thousand one hundred five only"
+ },
+ "printed": {
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2017-18": "-",
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2016-17": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2017-18": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2016-17": "-"
  },
  "parse_issues": []
 }

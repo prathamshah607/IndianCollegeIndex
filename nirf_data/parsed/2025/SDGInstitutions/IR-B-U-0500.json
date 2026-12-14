@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "Banaras Hindu University",
  "nirf_id": "IR-B-U-0500",
  "ranking_year": 2025,
@@ -15,7 +15,7 @@
   "Details Related to Environment": 15,
   "Details of Waste generated, recycled and reused": 21,
   "Sustainable Living Practices": 0,
-  "Faculty Details": 0
+  "Faculty Details": 1
  },
  "fields": {
   "Sanctioned (Approved) Intake | UG [3 Years Program(s)] | 2023-24": 5131,
@@ -62,7 +62,7 @@
   "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [3 Years Program(s)] | No. of students who are not receiving full tuition fee reimbursement": 1201,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [4 Years Program(s)] | No. of Male Students": 1064,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [4 Years Program(s)] | No. of Female Students": 982,
-  "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [4 Years Program(s)] | Total Students": "2046",
+  "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [4 Years Program(s)] | Total Students": 2046,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [4 Years Program(s)] | Within State (Including male & female)": 993,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [4 Years Program(s)] | Outside State (Including male & female)": 927,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [4 Years Program(s)] | Outside Country (Including male & female)": 126,
@@ -200,7 +200,31 @@
   "Details of Waste generated, recycled and reused | Volume of Food Waste Converted to Biogas Energy (in KG) | 2021-22": 0,
   "Details of Waste generated, recycled and reused | Amount of Biogas generated from the Food Waste (in KWH) | 2023-24": 0,
   "Details of Waste generated, recycled and reused | Amount of Biogas generated from the Food Waste (in KWH) | 2022-23": 0,
-  "Details of Waste generated, recycled and reused | Amount of Biogas generated from the Food Waste (in KWH) | 2021-22": 0
+  "Details of Waste generated, recycled and reused | Amount of Biogas generated from the Food Waste (in KWH) | 2021-22": 0,
+  "Faculty Details | Number of faculty members entered | value": 1907
+ },
+ "words": {
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2023-24": "One Hundred Ninety Nine Crore Eighty Seven Lakh Eighty Four Thousand Four Hundred Thirty Three Rupees Only",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2022-23": "Two Hundred Six Crore Ninety Four Lakh Thirty Five Thousand Six Hundred Six",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2021-22": "Three Fifty eight crore ninety one lakh forty nine thousand eight hundred eighty seven",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2023-24": "Eight Crore Forty Four Lakh Four Thousand Six Hundred Fifty Eight Rupees Only",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2022-23": "One Crore Sixty Seven Lakh Fifty Three Thousand Three Hundred And Forty Two",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2021-22": "One Crore twenty three Lakh sixty Thousand"
+ },
+ "printed": {
+  "Sanctioned (Approved) Intake | UG [3 Years Program(s)] | 2020-21": "-",
+  "Sanctioned (Approved) Intake | UG [3 Years Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | UG [3 Years Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | UG [5 Years Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2021-22": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2020-21": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | PG [3 Year Program(s)] | 2020-21": "-",
+  "Sanctioned (Approved) Intake | PG [3 Year Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | PG [3 Year Program(s)] | 2018-19": "-"
  },
  "parse_issues": []
 }

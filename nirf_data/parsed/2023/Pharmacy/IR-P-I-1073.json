@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "National Institute of Pharmaceutical Education and Research Guwahati",
  "nirf_id": "IR-P-I-1073",
  "ranking_year": 2023,
@@ -107,6 +107,41 @@
   "PCS Facilities: Facilities of Physically Challenged Students | 2. Do your institution have provision for walking aids, including wheelchairs and transportation from one building to another for handicapped students? | value": "Yes",
   "PCS Facilities: Facilities of Physically Challenged Students | 3. Do your institution buildings have specially designed toilets for handicapped students? | value": "Yes, more than 80% of the buildings",
   "Faculty Details | Number of faculty members entered | value": 36
+ },
+ "words": {
+  "PG [2 Years Program(s)]: Placement & Higher Studies for previous 3 years | 2018-19 | Median salary of placed graduates per annum(Amount in Rs.)": "Four Lakhs Twenty Thousands",
+  "PG [2 Years Program(s)]: Placement & Higher Studies for previous 3 years | 2019-20 | Median salary of placed graduates per annum(Amount in Rs.)": "Four Lakhs Forty Thousands",
+  "PG [2 Years Program(s)]: Placement & Higher Studies for previous 3 years | 2020-21 | Median salary of placed graduates per annum(Amount in Rs.)": "Four Lakhs Fifty Thousands Only",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2021-22": "FIFTY ONE LAKHS TWELVE THOUSANDS EIGHT HUNDRED EIGHTY EIGHT ONLY",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2020-21": "SEVEN LAKHS THIRTY EIGHT THOUSANDS FOUR HUNDRED SEVENTYONLY",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2019-20": "SEVENTEEN LAKHS FIFTY THOUSANDS TWO HUNDRED AND NINETY EIGHT ONLY",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2021-22": "TWNTY THREE CRORE FIFTY ONE LAKHS EIGHTEEN THOUSANDS EIGHT HUNDRED AND EIGHTY TWO ONLY",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2020-21": "THREE CRORES FIFTY SIX LAKHS SEVENTY THOUSANDS FIFTY FIVE ONLY",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2019-20": "TWO CRORES NINETY NINE LAKHS THIRTY FIVE THOUSANDS NINE HUNDRED AND EIGHTY THREE ONLY",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2021-22": "SEVEN CRORE THIRTY SIX LAKHS EIGHTY ONE THOUSANDS TWO HUNDRED AND SEVENTY ONE ONLY",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2020-21": "THREE CRORES FOURTY SIX LAKHS THIRTY SIX THOUSANDS SIX HUNDRED AND EIGHTY TWO ONLY",
+  "Financial Resources: Utilised Amount for the Capital Expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2019-20": "TWO CRORES FOURTY SIX LAKHS EIGHT THOUSANDS FOUR HUNDRED AND THIRTY SIX ONLY",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2021-22": "SEVEN CRORE SIXTY LAKHS TWELVE THOUSANDS EIGHT HUNDRED AND SEVENTY TWO ONLY",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2020-21": "FIVE CRORES SIXTY FOUR LAKHS SIXTY NINE THOUSANDS FFOUR HUNDRED AND SEVENTY TWO ONLY",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2019-20": "FOUR CRORES FOURTY FOUR LAKHS THIRTY FIVE THOUSANDS FIFTY FIVE ONLY",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2021-22": "SEVEN CRORE NINETY ONE LAKHS FIFTY THREE THOUSANDS FIVE HUNDRED AND SEVENTY FIVE ONLY",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2020-21": "SIX CRORE FOURTY LAKHS EIGHTEEN THOUSANDS SEVEN HUNDRED AND SEVENTY FOUR ONLY",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2019-20": "ONE CRORE SIXTY TWO LAKHS TWENTY TWO THOUSANDS SIX HUNDRED AND NINETY THREE ONLY",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2021-22": "SIX LAKHS THIRTY THREE THOUSANDS FIVE HUNDRED FIFTY ONLY",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2020-21": "TEN LAKHS THIRTY THOUSANDS NINE HUNDRED THIRTY SEVEN ONLY",
+  "Financial Resources: Utilised Amount for the Operational Expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2019-20": "NINE LAKHS NINE THOUSANDS EIGHT HUNDRED AND THIRTY EIGHT ONLY",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2021-22": "Nine Crores Twenty Seven Lakhs Fifty Nine Thousands Nine Hundred and Ninety Six",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2020-21": "Thirteen Crores Ninety Six Lakhs Seventy Nine Thousands One Hundred and Fifty Five",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2019-20": "Eight Crores Twenty Six Lakhs Fifty Four Thousands Three Hundred and Fifty One",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2021-22": "Fourteen Lakhs Eighty Seven Thousands one Hundred and Ten",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2020-21": "One Lakh Eighty Thousands",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2019-20": "Zero"
+ },
+ "printed": {
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2017-18": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2016-17": "-"
  },
  "parse_issues": []
 }

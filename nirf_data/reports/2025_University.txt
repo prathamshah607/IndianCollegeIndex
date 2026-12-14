@@ -1,4 +1,4 @@
-NIRF 2025 University - parser v0.10 - 2026-12-14 15:38
+NIRF 2025 University - parser v0.11 - 2026-12-14 19:41
 PDFs: 100   parsed with no PARSE problems: 100   crashes: 0
 PARSE issues: 0   DATA flags: 4   NOTES: 37
 
@@ -36,7 +36,7 @@ IR-O-I-1486  Sri Ramachandra Institute of Higher Education and Research  | 373 f
 IR-O-N-10  SVKM`s Narsee Monjee Institute of Management Studies  | 289 fields in 18 sections
 IR-O-U-0003  Acharya Nagarjuna University  | 211 fields in 16 sections
 IR-O-U-0006  Andhra University, Visakhapatnam  | 343 fields in 19 sections
-IR-O-U-0011  Gandhi Institute of Technology And Management (GITAM)  | 372 fields in 20 sections
+IR-O-U-0011  Gandhi Institute of Technology And Management (GITAM)  | 373 fields in 20 sections
     DATA: UG [3 Years Program(s)]: male 2564 + female 2693 != total 5258
 IR-O-U-0014  International Institute of Information Technology Hyderabad  | 211 fields in 16 sections
 IR-O-U-0017  Jawaharlal Nehru Technological University  | 166 fields in 15 sections
@@ -102,14 +102,14 @@ IR-O-U-0329  Symbiosis International  | 295 fields in 18 sections
 IR-O-U-0331  Tata Institute of Social Sciences  | 328 fields in 19 sections
     NOTE: UG [3 Years Program(s)] batch 2020-21: no placements reported (80 graduated)
 IR-O-U-0345  Mizoram University  | 205 fields in 16 sections
-IR-O-U-0356  Kalinga Institute of Industrial Technology  | 333 fields in 19 sections
+IR-O-U-0356  Kalinga Institute of Industrial Technology  | 334 fields in 19 sections
 IR-O-U-0363  Siksha `O` Anusandhan  | 373 fields in 20 sections
 IR-O-U-0370  Sri Balaji Vidyapeeth Mahatma Gandhi Medical College Campus  | 298 fields in 18 sections
     DATA: PG [2 Year Program(s)]: male 37 + female 131 != total 169
 IR-O-U-0372  Central University of Punjab  | 115 fields in 14 sections
 IR-O-U-0373  Chitkara University  | 334 fields in 19 sections
     NOTE: PG [3 Years Program(s)] batch 2021-22: admitted 16 vs sanctioned intake 10
-IR-O-U-0379  Lovely Professional University  | 372 fields in 20 sections
+IR-O-U-0379  Lovely Professional University  | 373 fields in 20 sections
 IR-O-U-0381  Punjab Agricultural University  | 235 fields in 17 sections
     NOTE: UG [6 Years Program(s)] batch 2016-17: no placements reported (110 graduated)
 IR-O-U-0384  Sant Longowal Institute of Engineering & Technology  | 160 fields in 15 sections
@@ -146,12 +146,12 @@ IR-O-U-0490  Vellore Institute of Technology  | 328 fields in 19 sections
     NOTE: UG [3 Years Program(s)] batch 2020-21: admitted 1113 vs sanctioned intake 860
     NOTE: PG [1 Years Program(s)] batch 2021-22: no placements reported (17 graduated)
 IR-O-U-0496  Aligarh Muslim University  | 334 fields in 19 sections
-IR-O-U-0497  Amity University  | 370 fields in 20 sections
+IR-O-U-0497  Amity University  | 373 fields in 20 sections
     DATA: UG [3 Years Program(s)]: male 5457 + female 5995 != total 11453
     NOTE: PG [3 Years Program(s)] batch 2020-21: no placements reported (7 graduated)
     NOTE: PG [3 Years Program(s)] batch 2021-22: no placements reported (5 graduated)
 IR-O-U-0498  Babasheb Bhimrao Ambedkar University  | 199 fields in 16 sections
-IR-O-U-0500  Banaras Hindu University  | 290 fields in 18 sections
+IR-O-U-0500  Banaras Hindu University  | 291 fields in 18 sections
 IR-O-U-0523  King George`s Medical University  | 214 fields in 16 sections
 IR-O-U-0524  University of Lucknow  | 289 fields in 18 sections
 IR-O-U-0541  Sharda University  | 376 fields in 20 sections

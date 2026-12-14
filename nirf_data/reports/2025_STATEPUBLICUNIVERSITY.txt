@@ -1,6 +1,6 @@
-NIRF 2025 STATEPUBLICUNIVERSITY - parser v0.10 - 2026-12-14 15:38
+NIRF 2025 STATEPUBLICUNIVERSITY - parser v0.11 - 2026-12-14 19:41
 PDFs: 50   parsed with no PARSE problems: 50   crashes: 0
-PARSE issues: 0   DATA flags: 0   NOTES: 17
+PARSE issues: 0   DATA flags: 1   NOTES: 17
 
 Every section heading found, and in how many PDFs:
     50/50  sanctioned (approved) intake
@@ -63,6 +63,7 @@ IR-O-U-0318  Mumbai University  | 309 fields in 17 sections
 IR-O-U-0323  Savitribai Phule Pune University  | 309 fields in 17 sections
     NOTE: PG [1 Years Program(s)] batch 2022-23: no placements reported (20 graduated)
 IR-O-U-0325  Shivaji University  | 309 fields in 17 sections
+    DATA: PG [2 Year Program(s)]: male 1449 + female 2023 != total 3473
     NOTE: PG-Integrated [5 Years Program(s)] batch 2017-18: no placements reported (60 graduated)
 IR-O-U-0366  Utkal University  | 225 fields in 15 sections
 IR-O-U-0381  Punjab Agricultural University, Ludhiana  | 219 fields in 15 sections

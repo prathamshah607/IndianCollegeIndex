@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "Shivaji College",
  "nirf_id": "IR-C-C-6366",
  "ranking_year": 2020,
@@ -28,7 +28,7 @@
   "Total Actual Student Strength (Program(s) Offered by Your Institution) | UG [3 Years Program(s)] | No. of Male Students": 2329,
   "Total Actual Student Strength (Program(s) Offered by Your Institution) | UG [3 Years Program(s)] | No. of Female Students": 1297,
   "Total Actual Student Strength (Program(s) Offered by Your Institution) | UG [3 Years Program(s)] | Total Students": 3626,
-  "Total Actual Student Strength (Program(s) Offered by Your Institution) | UG [3 Years Program(s)] | Within State (Including male & female)": "2047",
+  "Total Actual Student Strength (Program(s) Offered by Your Institution) | UG [3 Years Program(s)] | Within State (Including male & female)": 2047,
   "Total Actual Student Strength (Program(s) Offered by Your Institution) | UG [3 Years Program(s)] | Outside State (Including male & female)": 1559,
   "Total Actual Student Strength (Program(s) Offered by Your Institution) | UG [3 Years Program(s)] | Outside Country (Including male & female)": 20,
   "Total Actual Student Strength (Program(s) Offered by Your Institution) | UG [3 Years Program(s)] | Economically Backward (Including male & female)": 1446,
@@ -112,6 +112,41 @@
   "PCS Facilities: Facilities of physically challenged students | 1. Do your institution buildings have Lifts/Ramps? | value": "Yes, more than 60% of the buildings",
   "PCS Facilities: Facilities of physically challenged students | 2. Do your institution have provision for walking aids, includingwheelchairs and transportation from one building to another for handicapped students? | value": "Yes",
   "PCS Facilities: Facilities of physically challenged students | 3. Do your institution buildings have specially designed toilets for handicapped students? | value": "Yes, more than 80% of the buildings"
+ },
+ "words": {
+  "UG [3 Years Program(s)]: Placement & higher studies for previous 3 years | 2014-15 | Median salary of placed graduates(Amount in Rs.)": "Two Lakhs and Twenty Eight Thousand",
+  "UG [3 Years Program(s)]: Placement & higher studies for previous 3 years | 2015-16 | Median salary of placed graduates(Amount in Rs.)": "Three Lakhs and Fourty Five Thousand",
+  "UG [3 Years Program(s)]: Placement & higher studies for previous 3 years | 2016-17 | Median salary of placed graduates(Amount in Rs.)": "Two Lakhs and Twenty Thousand",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2015-16 | Median salary of placed graduates(Amount in Rs.)": "Zero",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2016-17 | Median salary of placed graduates(Amount in Rs.)": "Zero",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2017-18 | Median salary of placed graduates(Amount in Rs.)": "Zero",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2018-19": "TWENTY LAKH SEVENTY FIVE THOUSAND FOUR HUNDRED THIRTY",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2017-18": "FOURTEEN LAKH TWENTY FOUR THOUSAND SEVEN HUNDRED NINETEEN",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2016-17": "FIFTEEN LAKH NINETEEN THOUSAND EIGHT HUNDRED FORTY FOUR",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2018-19": "TWELVE LAKH SIXTY FIVE THOUSAND FOUR HUNDRED FIFTY SEVEN",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2017-18": "TEN LAKH SEVENTY FOUR THOUSAND FIVE HUNDRED SIXTY TWO",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2016-17": "ELEVEN LAKH TWENTY SIX THOUSAND FORTY FIVE",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2018-19": "EIGHTEEN LAKH THIRTY THOUSAND ONE HUNDRED AND FIFTY SEVEN ONLY",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2017-18": "THIRTY LAKH SEVENTY THOUSAND THREE HUNDRED SEVENTY ONE",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2016-17": "FORTY NINE LAKH TWENTY ONE THOUSAND SIX HUNDRED FOURTEEN",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2018-19": "FOURTY CRORE ELEVEN LAKH EIGHTEEN THOUSAND TWO HUNDRED TWELVE",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2017-18": "TWENTY EIGHT CRORE FORTY LAKH FORTY THREE THOUSAND EIGHT HUNDRED THIRTY",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2016-17": "TWENTY SIX CRORE FIFTY NINE LAKH FIFTY THOUSAND",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables, other running expenditures etc.(excluding maintenance of hostels and allied services) | 2018-19": "ONE CRORE TWELVE LAKH THIRTY FIVE THOUSAND ONE HUNDRED TWELVE",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables, other running expenditures etc.(excluding maintenance of hostels and allied services) | 2017-18": "NINETY TWO LAKH TWEN TY NINE THOUSAND FOUR HUNDR ED SIXTY ONE",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables, other running expenditures etc.(excluding maintenance of hostels and allied services) | 2016-17": "ONE CRORE SIX LAKH F OURTEEN THOUSAND SIX HUNDRE D SIXTY THREE",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2018-19": "TWENTY EIGHT LAKH THIRTY SIX THOUSAND NINTY EIGHT",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2017-18": "TWENTY LAKH EIGHTY F OUR THOUSAND TWO HUNDRED FIVE",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2016-17": "THIRTY SEVEN LAKH FIFTY SIX THOUSAND SEVENTY FIVE"
+ },
+ "printed": {
+  "Sanctioned (Approved) Intake | UG [3 Years Program(s)] | 2015-16": "-",
+  "Sanctioned (Approved) Intake | UG [3 Years Program(s)] | 2014-15": "-",
+  "Sanctioned (Approved) Intake | UG [3 Years Program(s)] | 2013-14": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2016-17": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2015-16": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2014-15": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2013-14": "-"
  },
  "parse_issues": []
 }

@@ -1,0 +1,57 @@
+{% import "macros.html" as m %}
+{# A college ranked in several subjects: each tab shows the latest figures for every subject,
+   with a link to that subject's page (charts, every year) opened on the same tab. #}
+{% for id, label in tabs if id != "questions" %}
+<section class="panel" id="{{ id }}" role="tabpanel" aria-labelledby="tab-{{ id }}">
+<h2>{{ "Teachers and research" if id == "teachers" else label }}</h2>
+{% for s in sections if s.has[id] %}{% set f = s.f %}{% set t = f._tot %}
+<div class="subj">
+<h3><a href="{{ s.url }}">{{ CATS[s.cat][1] }}</a> <small class="muted">· NIRF {{ f.year }} filing</small></h3>
+{% if id == "placements" %}
+{% for p in s.progs %}{% set b = p.now %}{% if b %}
+<p class="sub">{{ p.name | capitalize }} programmes · graduated {{ b.grad_year or b.entry }}</p>
+<div class="stats">
+{{ m.stat(b.graduated | num, "graduated on time") }}
+{{ m.stat(pct_of(b.placed, b.graduated), "placed") if b.placed is number }}
+{{ m.stat(b.median | money if b.median else "", "median salary a year") }}
+{{ m.stat(b.higher | num, "went on to higher studies") }}
+</div>
+{% endif %}{% endfor %}
+{% elif id == "students" %}
+<div class="stats">
+{{ m.stat(t.total | num if t.total else "", "students") }}
+{{ m.stat(t.women_pct | pct if t.women_pct is defined else "", "women") }}
+{{ m.stat(t.other_state_pct | pct if t.other_state_pct is defined else "", "from other states") }}
+{{ m.stat(t.outside_country | num if t.outside_country else "", "from other countries") }}
+</div>
+{% elif id == "teachers" %}
+<div class="stats">
+{{ m.stat(f._faculty | num if f._faculty else "", "faculty members") }}
+{{ m.stat("%.1f"|format(t.total / f._faculty) if f._faculty and t.total else "", "students per faculty member") }}
+{% set gy, gv = latest(f._phd.graduated) %}
+{{ m.stat(gv | num if gv else "", "Ph.D degrees awarded in " ~ gy) }}
+{% set ry, rv = latest(f._research) %}
+{{ m.stat(rv | money if rv else "", "research funding, " ~ ry) }}
+</div>
+{% elif id == "spending" %}
+{% include "spend_stats.html" %}
+{% elif id == "hospital" and f._hosp %}{% set hy = f._hosp | list | last %}{% set h = f._hosp[hy] %}
+<div class="stats">
+{{ m.stat(h.beds | num if h.beds is defined else "", "hospital beds, " ~ hy) }}
+{{ m.stat(h.opd | num if h.opd is defined else "", "average OPD attendance, " ~ hy) }}
+</div>
+{% elif id == "innovation" and f._innov %}{% set iy = f._innov | list | last %}{% set i = f._innov[iy] %}
+<div class="stats">
+{{ m.stat(i.published | num if i.published is defined else "", "patents published, " ~ iy) }}
+{{ m.stat(i.granted | num if i.granted is defined else "", "patents granted, " ~ iy) }}
+</div>
+{% elif id == "sustainability" and f._sdg %}{% set sy = f._sdg | list | last %}{% set g = f._sdg[sy] %}
+<div class="stats">
+{{ m.stat(g.trees | num if g.trees is defined else "", "trees on campus, " ~ sy) }}
+</div>
+{% endif %}
+<p><a class="more" href="{{ s.url }}#{{ id }}">{{ CATS[s.cat][1] }}: charts and every year →</a></p>
+</div>
+{% endfor %}
+</section>
+{% endfor %}

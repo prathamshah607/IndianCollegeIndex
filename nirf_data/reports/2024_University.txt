@@ -1,4 +1,4 @@
-NIRF 2024 University - parser v0.10 - 2026-12-14 15:38
+NIRF 2024 University - parser v0.11 - 2026-12-14 19:41
 PDFs: 100   parsed with no PARSE problems: 100   crashes: 0
 PARSE issues: 0   DATA flags: 1   NOTES: 42
 
@@ -103,12 +103,12 @@ IR-O-U-0329  Symbiosis International  | 297 fields in 17 sections
 IR-O-U-0331  Tata Institute of Social Sciences  | 330 fields in 18 sections
     NOTE: UG [3 Years Program(s)] batch 2020-21: no placements reported (80 graduated)
 IR-O-U-0345  Mizoram University  | 207 fields in 15 sections
-IR-O-U-0356  Kalinga Institute of Industrial Technology  | 335 fields in 18 sections
+IR-O-U-0356  Kalinga Institute of Industrial Technology  | 336 fields in 18 sections
 IR-O-U-0363  Siksha `O` Anusandhan  | 375 fields in 19 sections
 IR-O-U-0370  Sri Balaji Vidyapeeth Mahatma Gandhi Medical College  | 300 fields in 17 sections
 IR-O-U-0372  Central University of Punjab  | 117 fields in 13 sections
 IR-O-U-0373  Chitkara University  | 336 fields in 18 sections
-IR-O-U-0379  Lovely Professional University  | 374 fields in 19 sections
+IR-O-U-0379  Lovely Professional University  | 375 fields in 19 sections
 IR-O-U-0381  Punjab Agricultural University  | 237 fields in 16 sections
     NOTE: UG [6 Years Program(s)] batch 2015-16: no placements reported (102 graduated)
     NOTE: UG [6 Years Program(s)] batch 2016-17: no placements reported (110 graduated)
@@ -124,7 +124,7 @@ IR-O-U-0435  Alagappa University  | 330 fields in 18 sections
     NOTE: PG [3 Years Program(s)] batch 2018-19: no placements reported (56 graduated)
     NOTE: PG-Integrated [5 Years Program(s)] batch 2016-17: no placements reported (3 graduated)
     NOTE: PG-Integrated [5 Years Program(s)] batch 2018-19: no placements reported (39 graduated)
-IR-O-U-0436  Amrita Vishwa Vidyapeetham  | 374 fields in 19 sections
+IR-O-U-0436  Amrita Vishwa Vidyapeetham  | 375 fields in 19 sections
     NOTE: UG [3 Years Program(s)] batch 2020-21: admitted 1058 vs sanctioned intake 700
     NOTE: UG [5 Years Program(s)] batch 2018-19: admitted 220 vs sanctioned intake 160
 IR-O-U-0439  Anna University  | 246 fields in 16 sections
@@ -139,7 +139,7 @@ IR-O-U-0458  Kalasalingam Academy of Research and Education  | 252 fields in 16 
 IR-O-U-0463  Madurai Kamaraj University  | 156 fields in 14 sections
 IR-O-U-0464  Manonmaniam Sundaranar University, Tirunelveli  | 156 fields in 14 sections
 IR-O-U-0470  Periyar University  | 207 fields in 15 sections
-IR-O-U-0473  S.R.M. Institute of Science and Technology  | 372 fields in 19 sections
+IR-O-U-0473  S.R.M. Institute of Science and Technology  | 375 fields in 19 sections
 IR-O-U-0474  Sathyabama Institute of Science and Technology  | 297 fields in 17 sections
 IR-O-U-0476  Shanmugha Arts Science Technology and Research Academy  | 287 fields in 17 sections
 IR-O-U-0485  Tamil Nadu Agricultural University  | 159 fields in 14 sections

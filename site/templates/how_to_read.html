@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>How to read these figures</h1>
+<p>Every year, colleges that take part in NIRF (National Institutional Ranking Framework, run by the Ministry of
+Education) file a form with figures about themselves. NIRF publishes each form as a PDF. This site shows those
+figures in plain words.</p>
+
+<h2>Batches</h2>
+<p>A batch is the group of students who joined in the same year. For a 4-year B.Tech, the batch that joined in
+2020-21 graduated in 2023-24. Placement figures are given per batch, at the time it graduated.</p>
+
+<h2>Placed, median salary, higher studies</h2>
+<ul>
+<li><b>Graduated on time</b>: students who finished in the normal number of years.</li>
+<li><b>Placed</b>: students who got a job through the college. The percentage is placed ÷ graduated on time.</li>
+<li><b>Median salary</b>: the middle salary of the placed students, per year. Half got more, half got less. It is
+not the highest salary, and not the average.</li>
+<li><b>Higher studies</b>: students who went on to further study (for example an M.Tech, MBA or a degree abroad).</li>
+</ul>
+<p>Placed and higher studies together rarely add up to everyone. Some graduates start a business, prepare for
+exams, or don't report.</p>
+
+<h2>Why the same college shows different numbers</h2>
+<ul>
+<li><b>Different lists.</b> A university can file separately for Engineering, Management, Overall and more. Each
+filing covers different students. Don't add them up.</li>
+<li><b>Revised figures.</b> Each batch appears in three filings in a row. Colleges sometimes change a batch's
+figures from one year to the next. We show the most recent figures and mark the batch with a *.</li>
+<li><b>Ranking year vs data year.</b> The NIRF 2025 list uses data from earlier years, mostly 2021-22 to 2023-24.</li>
+</ul>
+
+<h2>What these figures are not</h2>
+<p>They are not NIRF's ranking or score, and they are not checked by anyone outside the college. We copy them
+exactly, and we checked our copy twice against each PDF (<a href="/methodology/">how</a>). Use them alongside
+other information, such as visiting the college and talking to students.</p>
+{% endblock %}

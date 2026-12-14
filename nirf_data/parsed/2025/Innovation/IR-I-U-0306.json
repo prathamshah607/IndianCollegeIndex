@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "Indian Institute of Technology Bombay",
  "nirf_id": "IR-I-U-0306",
  "ranking_year": 2025,
@@ -3332,7 +3332,7 @@
   "Innovation grant received from govt. organization in previous 3 years | Department of Science Technology (96) | Amount of Grant received": 15388073,
   "Innovation grant received from govt. organization in previous 3 years | Department of Science Technology (96) | Year of receiving grant": "2021-22",
   "Innovation grant received from govt. organization in previous 3 years | Department of Science Technology (97) | Name of the Program or Scheme": "FSER (Fund for Sceince & Engineering Research) (PAC – Mathematical Sciences)",
-  "Innovation grant received from govt. organization in previous 3 years | Department of Science Technology (97) | Amount of Grant received": "2063",
+  "Innovation grant received from govt. organization in previous 3 years | Department of Science Technology (97) | Amount of Grant received": 2063,
   "Innovation grant received from govt. organization in previous 3 years | Department of Science Technology (97) | Year of receiving grant": "2021-22",
   "Innovation grant received from govt. organization in previous 3 years | Department of Science Technology (98) | Name of the Program or Scheme": "Grant-in-Aid",
   "Innovation grant received from govt. organization in previous 3 years | Department of Science Technology (98) | Amount of Grant received": 46165,
@@ -5066,7 +5066,7 @@
   "Innovations at various stages of Technology Readiness Level | Ixar Robotic Solutions Pvt Ltd | Innovation Name": "Underwater ROV",
   "Innovations at various stages of Technology Readiness Level | Ixar Robotic Solutions Pvt Ltd | Stage of technology": "Actual system proven through successful mission operations.",
   "Innovations at various stages of Technology Readiness Level | 3 D Holographic Learning tool | DPIIT No.": "DIPP0",
-  "Innovations at various stages of Technology Readiness Level | 3 D Holographic Learning tool | Innovation Name": 3,
+  "Innovations at various stages of Technology Readiness Level | 3 D Holographic Learning tool | Innovation Name": "3 D Holographic Learning tool",
   "Innovations at various stages of Technology Readiness Level | 3 D Holographic Learning tool | Stage of technology": "Actual system completed and qualified through test and demonstration.",
   "Innovations at various stages of Technology Readiness Level | Clairvoyance Mindware Pvt Ltd | DPIIT No.": "DIPP51957",
   "Innovations at various stages of Technology Readiness Level | Clairvoyance Mindware Pvt Ltd | Innovation Name": "leveraging conversational AI to revolutionize mental health assessments",
@@ -8858,6 +8858,16 @@
   "Academic Courses in Innovation, Entrepreneurship and IPR | 2023-24 (9) | Course Offering Department/Centre/ UnitName": "Desai Sethi School of Entrepreneurship",
   "Academic Courses in Innovation, Entrepreneurship and IPR | 2023-24 (9) | Total Credit Score": 6,
   "Faculty Details | Number of faculty members entered | value": 833
+ },
+ "words": {},
+ "printed": {
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | UG [5 Years Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2021-22": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2020-21": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2018-19": "-"
  },
  "parse_issues": []
 }

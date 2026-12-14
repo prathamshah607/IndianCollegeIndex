@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block main %}
+<h1>{{ c.name }}: NIRF {{ f.year }} {{ cat }} data</h1>
+<p>Everything {{ c.name }} reported to NIRF in its {{ f.year }} {{ cat }} filing, table by table, exactly as filed.
+Figures are in the units the college used; amounts are in rupees.</p>
+<p>{% if f.pdf %}<a href="{{ f.pdf }}" rel="nofollow noopener">Open the original PDF on nirfindia.org</a> · {% endif %}<a href="{{ c.url }}">Summary page for {{ c.name }}</a></p>
+
+<div class="toc">
+<b>Tables in this filing</b>
+<ul>
+{% for name, note, cols, rows in tables %}<li><a href="#t{{ loop.index }}">{{ name }}</a></li>{% endfor %}
+{% for name, cols, rows in lists %}<li><a href="#l{{ loop.index }}">{{ name }}</a></li>{% endfor %}
+</ul>
+</div>
+
+{% for name, note, cols, rows in tables %}
+<h2 id="t{{ loop.index }}">{{ name }}</h2>
+{% if note %}<p class="note">{{ note }}</p>{% endif %}
+<div class="scroll">
+<table class="wide">
+{% if cols != ["value"] %}<thead><tr><th></th>{% for col in cols %}<th>{{ col }}</th>{% endfor %}</tr></thead>{% endif %}
+<tbody>
+{% for row, cells in rows %}
+<tr><td>{{ row }}</td>{% for v in cells %}<td>{{ v }}</td>{% endfor %}</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endfor %}
+
+{% for name, cols, rows in lists %}
+<h2 id="l{{ loop.index }}">{{ name }}</h2>
+<div class="scroll">
+<table class="wide">
+<thead><tr><th></th>{% for col in cols %}<th>{{ col }}</th>{% endfor %}</tr></thead>
+<tbody>
+{% for item, cells in rows %}
+<tr><td>{{ item }}</td>{% for v in cells %}<td>{{ v }}</td>{% endfor %}</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endfor %}
+
+{% if others %}
+<h2>Other filings by {{ c.name }}</h2>
+<ul class="chips">
+{% for x in others %}<li><a href="{{ x.url }}">{{ CATS[x.category][1] }} {{ x.year }}</a></li>{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

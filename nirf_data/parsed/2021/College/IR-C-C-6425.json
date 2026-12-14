@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "Hans Raj College",
  "nirf_id": "IR-C-C-6425",
  "ranking_year": 2021,
@@ -33,7 +33,7 @@
   "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [3 Years Program(s)] | Outside State (Including male & female)": 3383,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [3 Years Program(s)] | Outside Country (Including male & female)": 41,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [3 Years Program(s)] | Economically Backward (Including male & female)": 540,
-  "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [3 Years Program(s)] | Socially Challenged (SC+ST+OBC Including male & female)": "2012",
+  "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [3 Years Program(s)] | Socially Challenged (SC+ST+OBC Including male & female)": 2012,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [3 Years Program(s)] | No. of students receiving full tuition fee reimbursement from the State and Central Government": 251,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [3 Years Program(s)] | No. of students receiving full tuition fee reimbursement from Institution Funds": 1493,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [3 Years Program(s)] | No. of students receiving full tuition fee reimbursement from the Private Bodies": 28,
@@ -114,6 +114,41 @@
   "PCS Facilities: Facilities of Physically Challenged Students | 2. Do your institution have provision for walking aids, including wheelchairs and transportation from one building to another for handicapped students? | value": "Yes",
   "PCS Facilities: Facilities of Physically Challenged Students | 3. Do your institution buildings have specially designed toilets for handicapped students? | value": "Yes, more than 80% of the buildings",
   "Faculty Details | Number of faculty members entered | value": 280
+ },
+ "words": {
+  "UG [3 Years Program(s)]: Placement & higher studies for previous 3 years | 2015-16 | Median salary of placed graduates(Amount in Rs.)": "Five Lakh Sixty Seven Thousand Five Hundred",
+  "UG [3 Years Program(s)]: Placement & higher studies for previous 3 years | 2016-17 | Median salary of placed graduates(Amount in Rs.)": "Five Lakh Rupees only",
+  "UG [3 Years Program(s)]: Placement & higher studies for previous 3 years | 2017-18 | Median salary of placed graduates(Amount in Rs.)": "Five Lakh Rupees Only",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2016-17 | Median salary of placed graduates(Amount in Rs.)": "Nine Lakhs Seventy Five Thousand",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2017-18 | Median salary of placed graduates(Amount in Rs.)": "Nine Lakhs Seventy Five Thousand",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2018-19 | Median salary of placed graduates(Amount in Rs.)": "seven lakhs rupees only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2019-20": "Ten Lakh Ninety Seven Thousand",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2018-19": "Twelve Lakh One Thousand Four Hundred Sixty Seven",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2017-18": "Twelve Lakh Eighty Three Thousand Four Hundred One",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2019-20": "Sixty Seven Lakh Ninety Thousand Five Hundred Eighty Eight",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2018-19": "Seventy Seven Lakh Nine Thousand Nine Hundred",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2017-18": "Twenty Lakh Thirty One Thousand Four Hundred Fourteen",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2019-20": "Seventy Two Lakh Seventy Four Thousand Four Hundred and Seventy Two",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2018-19": "Ninety Four Lakh Forty Five Thousand Eight Hundred and Eighty Seven",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2017-18": "Two Crore Nine Lakhs Four Thousand Two hundred and Sixty Three",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2019-20": "Fifty Nine Crore Ninety Three Lakh Forty One Thousand Nine Hundred Fifty",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2018-19": "Thirty Seven Crore Forty Seven lakh Seventy Nine Thousand Eight Hundred Sixty Two",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2017-18": "Thirty Three Crore Thirty Three Lakh Eighty Six Thousand Two Hundred And Forty Six",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2019-20": "Three Crore Sixty Four Lakh Eighty Five Thousand Seventy Six",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2018-19": "One Crore Twenty One Lakh Thirty Thousand Five Hundred and Twenty Nine",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2017-18": "Two Crore Nine Lakh Seventy One Thousand Six Hundred and Fifteen",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2019-20": "Seventy Two Lakh Thirty Five thousand Nine Hundred Fifty Three",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2018-19": "Eighteen lakh Ninety Thousand Six Hundred",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2017-18": "Twenty Five Lakh Fifty Two Thousand Five Hundred and Fifty Eight"
+ },
+ "printed": {
+  "Sanctioned (Approved) Intake | UG [3 Years Program(s)] | 2016-17": "-",
+  "Sanctioned (Approved) Intake | UG [3 Years Program(s)] | 2015-16": "-",
+  "Sanctioned (Approved) Intake | UG [3 Years Program(s)] | 2014-15": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2017-18": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2016-17": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2015-16": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2014-15": "-"
  },
  "parse_issues": []
 }

@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "National Law University, Jodhpur",
  "nirf_id": "IR-L-U-0414",
  "ranking_year": 2022,
@@ -153,6 +153,46 @@
   "PCS Facilities: Facilities of Physically Challenged Students | 2. Do your institution have provision for walking aids, including wheelchairs and transportation from one building to another for handicapped students? | value": "Yes",
   "PCS Facilities: Facilities of Physically Challenged Students | 3. Do your institution buildings have specially designed toilets for handicapped students? | value": "Yes, more than 60% of the buildings",
   "Faculty Details | Number of faculty members entered | value": 37
+ },
+ "words": {
+  "UG [5 Years Program(s)]: Placement & higher studies for previous 3 years | 2014-15 | Median salary of placed graduates(Amount in Rs.)": "FOURTEEN LAKH FIFTY THOUSAND",
+  "UG [5 Years Program(s)]: Placement & higher studies for previous 3 years | 2015-16 | Median salary of placed graduates(Amount in Rs.)": "FOURTEEN LAKH FIFTY THOUSAND",
+  "UG [5 Years Program(s)]: Placement & higher studies for previous 3 years | 2016-17 | Median salary of placed graduates(Amount in Rs.)": "FOURTEEN LAKH FIFTY THOUSAND",
+  "PG [1 Years Program(s)]: Placement & higher studies for previous 3 years | 2018-19 | Median salary of placed graduates(Amount in Rs.)": "Zero",
+  "PG [1 Years Program(s)]: Placement & higher studies for previous 3 years | 2019-20 | Median salary of placed graduates(Amount in Rs.)": "Zero",
+  "PG [1 Years Program(s)]: Placement & higher studies for previous 3 years | 2020-21 | Median salary of placed graduates(Amount in Rs.)": "Zero",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2020-21": "THIRTY FOUR LAKH FORTY SIX THOUSAND TWO HUNDRED THIRTY FIVE",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2019-20": "TWENTY SEVEN LAKH SIX THOUSAND SEVEN HUNDRED THIRTY EIGHT",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2018-19": "SEVENTY LAKH THIRTY FIVE THOUSAND SIX HUNDRED SEVENTY NINE",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2020-21": "ZERO",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2019-20": "ZERO",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2018-19": "ZERO",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2020-21": "FORTY FIVE LAKH FIFTY FOUR THOUSAND SEVENTY FIVE",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2019-20": "SEVENTEEN LAKH SEVENTY THOUSAND FIVE HUNDRED NINETEEN",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2018-19": "FIFTY ONE LAKH EIGHTY TWO THOUSAND ONE HUNDRED EIGHTY EIGHT",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2020-21": "TWELVE CRORE SEVENTY TWO LAKH SIXTY FIVE THOUSAND TWO HUNDRED FORTY EIGHT",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2019-20": "ELEVEN CRORE FIFTY THREE LAKH THIRTY TWO THOUSAND TWO HUNDRED SEVENTY NINE",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2018-19": "TEN CRORE FIFTY THREE LAKH EIGHTY FOUR THOUSAND EIGHT HUNDRED FORTY TWO",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2020-21": "ONE CRORE TWENTY SIX LAKH SEVENTY THREE THOUSAND ONE HUNDRED TWENTY TWO",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2019-20": "TWO CRORE SEVENTY FIVE LAKH NINETY FIVE THOUSAND EIGHT HUNDRED FORTY",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2018-19": "TWO CRORE NINETY THOUSAND EIGHTY SEVEN THOUSAND TWO HUNDRED EIGHTY ONE",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2020-21": "TWENTY NINE LAKH FOUR HUNDRED EIGHTY ONE",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2019-20": "THIRTY FIVE LAKH SIXTY EIGHT THOUSAND EIGHT HUNDRED THIRTY NINE",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2018-19": "TWENTY EIGHT LAKH EIGHTY ONE THOUSAND THREE HUNDRED FIFTY FIVE",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2020-21": "ONE LAKH EIGHTY TWO THOUSAND EIGHT HUNDRED SEVENTY THREE",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2019-20": "SEVENTY THOUSAND",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2018-19": "ONE LAKH TEN THOUSAND",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2020-21": "FIFTEEN LAKH NINETY ONE THOUSAND",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2019-20": "TWENTY TWO LAKH FIFTY THOUSAND",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2018-19": "FIFTEEN LAKH"
+ },
+ "printed": {
+  "Sanctioned (Approved) Intake | UG [5 Years Program(s)] | 2015-16": "-",
+  "Sanctioned (Approved) Intake | PG [1 Year Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | PG [1 Year Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | PG [1 Year Program(s)] | 2017-18": "-",
+  "Sanctioned (Approved) Intake | PG [1 Year Program(s)] | 2016-17": "-",
+  "Sanctioned (Approved) Intake | PG [1 Year Program(s)] | 2015-16": "-"
  },
  "parse_issues": []
 }

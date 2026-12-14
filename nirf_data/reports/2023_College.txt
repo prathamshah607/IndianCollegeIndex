@@ -1,6 +1,6 @@
-NIRF 2023 College - parser v0.10 - 2026-12-14 15:38
+NIRF 2023 College - parser v0.11 - 2026-12-14 19:41
 PDFs: 100   parsed with no PARSE problems: 100   crashes: 0
-PARSE issues: 0   DATA flags: 0   NOTES: 53
+PARSE issues: 0   DATA flags: 0   NOTES: 54
 
 Every section heading found, and in how many PDFs:
    100/100  sanctioned (approved) intake
@@ -157,6 +157,7 @@ IR-C-C-6426  Shaheed Rajguru College of Applied Sciences for Women  | 61 fields 
 IR-C-C-6429  Gargi College  | 145 fields in 9 sections
 IR-C-C-6431  Ramanujan College  | 61 fields in 7 sections
 IR-C-C-6432  Dyal Singh College  | 100 fields in 8 sections
+    NOTE: UG [3 Years Program(s)] batch 2018-19: admitted 2088 vs sanctioned intake 1636
     NOTE: PG [2 Years Program(s)] batch 2018-19: no placements reported (12 graduated)
     NOTE: PG [2 Years Program(s)] batch 2019-20: no placements reported (20 graduated)
 IR-C-C-6502  Kanchi Mamunivar Govt. Institute for Postgraduate Studies and Research  | 61 fields in 7 sections

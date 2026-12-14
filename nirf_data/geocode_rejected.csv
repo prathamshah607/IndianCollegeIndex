@@ -1,0 +1,20 @@
+inst_key,rejected_match,reason
+U-0548,"Indian Institute of Information Technology Allahabad, IIITA Rd, Jhalwa, Peepal Gaon, Allahabad, Prayagraj, Uttar Pradesh, 211015, India",different institution: pin is on IIIT Allahabad
+U-0570,"Calcutta Institute of Engineering and Management, Putiary Banerjee Para Road, Paschim Putiary, Ashok Nagar, Kolkata, Greater Kolkata, Kolkata, West Bengal, 700041, India",different institution: Calcutta Institute of Engineering and Management
+U-0747,"CGC University, Mohali, State Highway,, landran chandigarh, Jhanjeri, Kharar Tahsil, Sahibzada Ajit Singh Nagar, Punjab, 140307, India",different institution: CGC University
+U-0617,"National Institute of Electronics & Information Technology(NIELIT), NH6, Aizawl, Tlangnuam, Aizawl, Mizoram, 796017, India",different institution: NIELIT
+C-19103,"Midnapore Medical College, Keranitola-KshudiramStatue-PachhurChawk, Medinipur, Midnapore, Paschim Medinipur, West Bengal, 721101, India",different institution: Midnapore Medical College
+C-18938,"NKP Salve Institute of Medical Science and Research Center (Lata Mangeshkar Hospital) Blood Bank, Mechanical/Admin, Digdoh, Nagpur City, Nagpur Urban Taluka, Nagpur, Maharashtra, 440019, India",different institution: blood bank of a medical college
+U-0250,"Yenepoya Pre University College, Mangalore-Kasaragodu Road, Jeppinamogaru, Bajal, Mangaluru, Mangaluru taluk, Dakshina Kannada, Karnataka, 575001, India",different institution: a pre-university college
+C-48124,"Government Medical College, parippally road, Meenambalam, Onninmoodu, Paripally, Kollam, Kerala, 691574, India","same name, other city: the medical college at Paripally, Kollam"
+I-1322,"st joseph's college, Chavakkad-Kanjani Road, Puvathoor, Chavakkad, Thrissur, Kerala, 680507, India","same name, other town: AISHE says Irinjalakuda, pin is at Puvathoor, Chavakkad"
+U-0013,"Indian Institute Of Technology, Dr. Zaheer Marg, Nagendra Nagar, Nacharam, Ward 6 Nacharam, Greater Hyderabad Municipal Corporation East Zone, Hyderabad, Uppal mandal, Medchal–Malkajgiri, Telangana, 5","different institution: pin is at Nacharam, Hyderabad; IIT Hyderabad is at Kandi, Sangareddy"
+U-0233,"University College Mangalore, Maidan Road, Pandeshwara, Bunder, Mangaluru, Mangaluru taluk, Dakshina Kannada, Karnataka, 575001, India","constituent college in Mangaluru city, not the university campus at Mangalagangotri"
+U-0239,"Nitte Education International, NH73, Kankanady, Mangaluru, Mangaluru taluk, Dakshina Kannada, Karnataka, 575001, India",different body: Nitte Education International
+U-0463,"Madurai Kamaraj University Road, Vadapalanji, Madurai South, Madurai, Tamil Nadu, 625021, India","a road named after the university, not the campus"
+U-0861,"JIS Engineering Campus, Kalyani, Kalyani-Barrackpur expressway, A-5, Kalyani City, Greater Kolkata, Kalyani, Nadia, West Bengal, 741235, India","JIS College of Engineering at Kalyani, not the university campus"
+U-0035,"Sri Sathya Sai institute of Higher Learning, Anantapur Campus, Anantapur Main Road, Anantapur Urban, Anantapur, Anantapur Mandal, Anantapuramu District, Andhra Pradesh, 515001, India",branch campus at Anantapur; AISHE district is Sri Sathya Sai (main campus)
+U-0329,"Symbiosis International, Airport New Road, Ward 6, Pune, Pune City Subdistrict, Pune, Maharashtra, 411001, India","Viman Nagar campus, not the university main campus"
+U-0524,"University of Lucknow, Sitapur Road, Jankipuram, Lucknow, Uttar Pradesh, 226001, India","second campus (Jankipuram), not the main campus"
+U-0072,"National Institute Of Technology Patna(Bihta Campus) (Patna, Bihar), 801103, NH922, Bihta, Patna, Bihar, 801103, India","new Bihta campus, not the main Patna campus"
+U-0184,"IIT Mandi - Transit Campus, IIT Mandi Campus road, Padal, Mandi, Himachal Pradesh, 175001, India","old transit campus, not the main campus"

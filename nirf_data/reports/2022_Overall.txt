@@ -1,4 +1,4 @@
-NIRF 2022 Overall - parser v0.10 - 2026-12-14 15:38
+NIRF 2022 Overall - parser v0.11 - 2026-12-14 19:41
 PDFs: 100   parsed with no PARSE problems: 100   crashes: 0
 PARSE issues: 0   DATA flags: 0   NOTES: 44
 
@@ -26,7 +26,7 @@ Every section heading found, and in how many PDFs:
 
 IR-O-C-16604  Sri Sivasubramaniya Nadar College of Engineering  | 151 fields in 12 sections
 IR-O-I-1074  Indian Institute of Technology, Delhi  | 196 fields in 13 sections
-IR-O-I-1075  Indian Institute of Technology Kanpur  | 148 fields in 12 sections
+IR-O-I-1075  Indian Institute of Technology Kanpur  | 151 fields in 12 sections
 IR-O-I-1110  Dr. D. Y. Patil Vidyapeeth  | 325 fields in 16 sections
 IR-O-I-1357  University of Madras  | 151 fields in 12 sections
     NOTE: PG [3 Years Program(s)] batch 2018-19: no placements reported (23 graduated)
@@ -42,9 +42,9 @@ IR-O-U-0006  Andhra University, Visakhapatnam  | 325 fields in 16 sections
 IR-O-U-0013  Indian Institute of Technology Hyderabad  | 196 fields in 13 sections
 IR-O-U-0020  Koneru Lakshmaiah Education Foundation University (K L College of Engineering)  | 151 fields in 12 sections
 IR-O-U-0025  National Institute of Technology Warangal  | 196 fields in 13 sections
-IR-O-U-0027  Osmania University  | 283 fields in 15 sections
+IR-O-U-0027  Osmania University  | 286 fields in 15 sections
 IR-O-U-0042  University of Hyderabad  | 229 fields in 14 sections
-IR-O-U-0052  Gauhati University  | 322 fields in 16 sections
+IR-O-U-0052  Gauhati University  | 325 fields in 16 sections
 IR-O-U-0053  Indian Institute of Technology Guwahati  | 151 fields in 12 sections
 IR-O-U-0055  National Institute of Technology, Silchar  | 151 fields in 12 sections
 IR-O-U-0056  Tezpur University  | 319 fields in 16 sections

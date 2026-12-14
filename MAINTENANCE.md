@@ -93,7 +93,13 @@ This saves every ranking page for those years under `nirf_data/rankings/<year>/<
 are not fetched again), then finds IDs for **band** colleges (ranks 101–300). Band pages list only name, city and
 state, so IDs are matched by name + city against every year's top lists. Output: `nirf_data/band_ids_2026.csv`.
 
-- Good result: most rows have `nirf_id`. Blank ones are colleges that were never in any top list.
+- Good result: most rows have `nirf_id`. Blank ones are colleges that were never in any top list, or whose name is
+  in a top list only **in another city**: those get no ID, and the note names the candidate ("same name, other
+  city: C-1406 (Bengaluru, Karnataka) - not confirmed"). Names repeat across towns (2023-2025: 5 of 15 such
+  matches were a different college, e.g. Presidency College Bengaluru vs Chennai). Check each one: same college
+  if the PDF's page-1 name matches, or the band town lies in the candidate's district (Sriperumbudur is in
+  Kancheepuram). Then fill `nirf_id` and write `checked: <evidence>` in `matched_on`. Re-running step 2 rewrites
+  the year's file, so do this after it.
 - **Which bands NIRF hosts PDFs for** (checked 2023–2025): only **Engineering 101–200**. Engineering 201–300 and
   every other category's bands return 404 even with the right ID. Make `band_ids_2026_hosted.csv` = the Engineering
   rows with band 150 or 200 (same columns). **Re-check this every year**: run step 3.3 once with the full
@@ -199,6 +205,7 @@ python3 check/check_second_extraction.py --jobs 8          # (c) second reading:
 python3 check/check_second_extraction.py --jobs 8 --rest   #     Ph.D, research, consultancy, PCS, student strength
 python3 check/check_second_extraction.py --jobs 8 --others #     everything else, incl. Innovation lists
 python3 build/build_dataset.py                             # attaches the `verified` status to every value
+python3 check/check_values.py                              # (d) what the values MEAN; exits 1 on a parser bug
 ```
 
 Proof runs, whenever the parser or the checker changes:
@@ -218,6 +225,16 @@ python3 check/test_checkers.py               # ~1 min: plants errors in memory; 
 - **(c)** `pdftotext -layout` re-reads every table line by line and compares every cell with the stored value, in
   the right row and column. Wrapped text must match **in full** (a value cut off after its first line is a
   disagreement, not a pass).
+
+- **(d)** `check_values.py` (added with parser v0.11). (a)-(c) compare text with text, so they passed when v0.10
+  stored 3,350 counts as text ("1920" women students) and read rows of counts as column headers. (d) checks
+  meaning: no value that is only a number may be stored as text (outside a "Year ..." column), and no row or
+  column name may be a bare number (a data row read as a header). Both must be 0. It also reports, as the
+  colleges' own figures: male + female vs total, the state split vs total, and amounts whose digits and words
+  disagree (`values_check.csv`).
+- **Rule of thumb for any change to the parser:** run the new parser on every filing and compare field by field
+  with the previous output before releasing. Every difference must fall into a class you expected; a number that
+  changes value is a bug until shown otherwise.
 
 ### 4.3 Reading the results (`nirf_data/accuracy/`)
 
@@ -296,8 +313,13 @@ Steps:
    not our job.
 
 How linking works: the institution key is the last two parts of the NIRF ID (`IR-E-U-0490` → `U-0490`), the same in
-every category and year. U/C/S numbers are AISHE codes; I/N are not, and are matched by name within the state
-(accepted only if score ≥ 0.90 and 0.05 ahead of the next candidate, or the city matches).
+every category and year. U/C/S numbers are AISHE codes, accepted when the AISHE record is in the same state as
+NIRF's listing (a record in another state is left unlinked with a note: C-16504). I/N are not AISHE codes, and are
+matched by name within the state (accepted only if score ≥ 0.90 and 0.05 ahead of the next candidate, or the city
+matches). A name match can still be the wrong campus (C-54626 Guwahati matched the Tezpur campus): that is what
+step 6 is for; a wrong one gets an override row with an empty `aishe_code`.
+The display name (`nirf_name`) is the name in the latest NIRF top list the institution appears in, else on its
+latest PDF: the current name after a rename. The site's page addresses are made from it.
 
 ---
 

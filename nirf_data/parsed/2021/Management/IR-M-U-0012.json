@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "ICFAI Foundation for Higher Education",
  "nirf_id": "IR-M-U-0012",
  "ranking_year": 2021,
@@ -117,6 +117,44 @@
   "PCS Facilities: Facilities of Physically Challenged Students | 2. Do your institution have provision for walking aids, including wheelchairs and transportation from one building to another for handicapped students? | value": "Yes",
   "PCS Facilities: Facilities of Physically Challenged Students | 3. Do your institution buildings have specially designed toilets for handicapped students? | value": "Yes, more than 80% of the buildings",
   "Faculty Details | Number of faculty members entered | value": 208
+ },
+ "words": {
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2016-17 | Median salary of placed graduates(Amount in Rs.)": "Six Laks Fifty Five Thousand Rupees Only",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2017-18 | Median salary of placed graduates(Amount in Rs.)": "Six Lakh Sixty Six Thousand Rupees Only",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2018-19 | Median salary of placed graduates(Amount in Rs.)": "Seven Lakh Rupees only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library ( Books, Journals and e-Resources only) | 2019-20": "Rupees Two Crore Eighty Four Lakh Twenty One Thousand Seven Hundred and Forty Eight Only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library ( Books, Journals and e-Resources only) | 2018-19": "Rupees Two Crore Thirty Seven Lakh Sixty Two Thousand Eight Hundred and Ninety Five Only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library ( Books, Journals and e-Resources only) | 2017-18": "Rupees One Crore Ninety Five Lakh Eight Hundred and Ninety Six Only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Expenditure on setting up/upgradation of laboratory | 2019-20": "Rupees Three Crore Thirteen Lakh Nine Hundred and Sixty Four Only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Expenditure on setting up/upgradation of laboratory | 2018-19": "Rupees Forty Three Lakh Seventy Five Thousand Five Hundred and Nineteen Only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Expenditure on setting up/upgradation of laboratory | 2017-18": "Zero",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (For setting up classrooms, seminar hall, conference hall , library excluding expenditure on Land ,Building, Roads etc.) | 2019-20": "Rupees Eight Crore Seventy Seven Lakh Eight Thousand Two Hundred and Forty Two Only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (For setting up classrooms, seminar hall, conference hall , library excluding expenditure on Land ,Building, Roads etc.) | 2018-19": "Rupees Twelve Crore Four Lakh Fourteen Thousand Three Hundred and Eighty Seven Only",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (For setting up classrooms, seminar hall, conference hall , library excluding expenditure on Land ,Building, Roads etc.) | 2017-18": "Rupees Nine Crore Thirty Five Lakh Sixty Four Thousand Eight Hundred Only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2019-20": "Rupees Fifty Nine Crore Forty Two Lakh Forty Thousand Four Hundred and Eighty Four Only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2018-19": "Rupees Fifty Four Crore Seventy Two Lakh Fifteen Thousand Four Hundred and Twenty Only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2017-18": "Thirty Three Crore Seventy Lakh Twenty One Thousand Four Hundred and Ninety Two Only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2019-20": "Forty Two Crore Ninety Six Lakh Seventeen Thousand Nine Hundred Ninety Three",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2018-19": "Twenty One Crore Twenty Four Lakh Twenty Two Thousand Four Hundred Sixty Eight",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables and other running expenditures(excluding maintenance of hostels and allied services,rent of the building, depreciation cost, etc) | 2017-18": "Twenty Four Crore Forty Three Lakh Twenty Nine Thousand Two Hundred Ninety",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2019-20": "Rupees Forty Two Lakh Three Thousand Nine Hundred and Fourteen Only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2018-19": "Rupees Forty Lakh Six Thousand Six Hundred and Ninety Seven Only",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2017-18": "Rupees Thirty Five Lakh Twenty Five Thousand Eight Hundred and Ninety Five Only",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2019-20": "Rupees One Lakh Only",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2018-19": "Rupees Twenty Four Lakh Forty Thousand and Six Hundred Only",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2017-18": "Rupees Two Lakh Sixteen Thousand Five Hundred and Thirty One Only",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2019-20": "Rupees Seventy Seven Lakh Twenty Three Thousand Eight Hundred and Thirteen Only",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2018-19": "Rupees Ninety Lakh Sixty Nine Thousand Five Hundred and Twenty Eight Only",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2017-18": "Rupees Seventy Lakh Forty Two Thousand Only",
+  "Executive Development Program/Management Development Programs | Total Annual Earnings (Amount in Rupees)(Excluding Lodging & Boarding Charges) | 2019-20": "Rupees Forty Eight Lakh Forty Five Thousand and Three Hundred Only",
+  "Executive Development Program/Management Development Programs | Total Annual Earnings (Amount in Rupees)(Excluding Lodging & Boarding Charges) | 2018-19": "Rupees Forty Three Lakh Fifty Thousand Only",
+  "Executive Development Program/Management Development Programs | Total Annual Earnings (Amount in Rupees)(Excluding Lodging & Boarding Charges) | 2017-18": "Rupees Twenty Five Lakh Forty One Thousand Seven Hundred Only"
+ },
+ "printed": {
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2017-18": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2016-17": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2015-16": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2014-15": "-"
  },
  "parse_issues": []
 }

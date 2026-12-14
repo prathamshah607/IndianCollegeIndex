@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "Siksha `O` Anusandhan",
  "nirf_id": "IR-E-U-0363",
  "ranking_year": 2019,
@@ -15,7 +15,7 @@
  },
  "fields": {
   "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2017-18": 1260,
-  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2016-17": "1980",
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2016-17": 1980,
   "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2015-16": 1680,
   "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2014-15": 1380,
   "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2013-14": null,
@@ -134,6 +134,43 @@
   "PCS Facilities: Facilities of physically challenged students | 1. Do your institution buildings have Lifts/Ramps? | value": "Yes, more than 80% of the buildings",
   "PCS Facilities: Facilities of physically challenged students | 2. Do your institution have provision for walking aids, includingwheelchairs and transportation from one building to another for handicapped students? | value": "Yes",
   "PCS Facilities: Facilities of physically challenged students | 3. Do your institution buildings have specially designed toilets for handicapped students? | value": "Yes, more than 80% of the buildings"
+ },
+ "words": {
+  "UG [4 Years Program(s)]: Placement & higher studies for previous 3 years | 2012-13 | Median salary of placed graduates(Amount in Rs.)": "Three Lakh Thirty Thousand",
+  "UG [4 Years Program(s)]: Placement & higher studies for previous 3 years | 2013-14 | Median salary of placed graduates(Amount in Rs.)": "RUPEES THREE LAKH TWENTY FIVE THOUSAND ONLY",
+  "UG [4 Years Program(s)]: Placement & higher studies for previous 3 years | 2014-15 | Median salary of placed graduates(Amount in Rs.)": "RUPEES THREE LAKH FIFTY THOUSAND ONLY",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2014-15 | Median salary of placed graduates(Amount in Rs.)": "RUPEES THREE LAKH FIFTY THOUSAND ONLY",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2015-16 | Median salary of placed graduates(Amount in Rs.)": "RUPEES THREE LAKH ONLY",
+  "PG [2 Years Program(s)]: Placement & higher studies for previous 3 years | 2016-17 | Median salary of placed graduates(Amount in Rs.)": "RUPEES THREE LAKH TWENTY FIVE THOUSAND ONLY",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2017-18": "RUPEES THREE CRORE EIGHTEEN LAKH SIXTY SIX THOUSAND FIFTY SEVEN ONLY",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2016-17": "RUPEES TWO CRORE SEVENTY ONE LAKH FIFTEEN THOUSAND NINE HUNDRED FORTY FOUR ONLY",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Library | 2015-16": "RUPEES TWO CRORE FORTY LAKH SEVENTY TWO THOUSAND FOUR HUNDRED THIRTY ONE ONLY",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2017-18": "RUPEES TEN CRORE SIXTY ONE LAKH SIXTY FOUR THOUSAND ONE HUNDRED SIX ONLY",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2016-17": "RUPEES EIGHT CRORE THIRTY ONE LAKH EIGHTY FOUR THOUSAND FOUR HUNDRED NINTY NINE ONLY",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / New Equipment for Laboratories | 2015-16": "RUPEES FOUR CRORE EIGHTY LAKH SIXTY SIX THOUSAND TWENTY THREE ONLY",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Engineering Workshops | 2017-18": "RUPEES EIGHT CRORE ONE LAKH FIFTY FOUR THOUSAND EIGHT HUNDRED SEVENTY NINE ONLY",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Engineering Workshops | 2016-17": "RUPEES SEVEN CRORE SIXTY FIVE LAKH EIGHTY SEVEN THOUSAND FOUR HUNDRED TWELVE ONLY",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Engineering Workshops | 2015-16": "RUPEES FIVE CRORE TWENTY FIVE LAKH TEN THOUSAND FIVE HUNDRED TWENTY THREE ONLY",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2017-18": "RUPEES SEVENTEEN CRORE EIGHTY SIX LAKH NINTY ONE THOUSAND FOUR HUNDRED FIFTY SEVEN ONLY",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2016-17": "RUPEES EIGHT CRORE TWENTY FIVE LAKH FORTY THREE THOUSAND THREE HUNDRED EIGHTY ONE ONLY",
+  "Financial Resources: Utilised Amount for the Capital expenditure for previous 3 years | Annual Capital Expenditure on Academic Activities and Resources (excluding expenditure on buildings) / Other expenditure on creation of Capital Assets (excluding expenditure on Land and Building) | 2015-16": "RUPEES SIX CRORE NINTY NINE LAKH SEVENTY SIX THOUSAND THREE HUNDRED FORTY NINE ONLY",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2017-18": "RUPEES EIGHTY THREE CRORE ELEVEN LAKH FIFTY FOUR THOUSAND EIGHTY FIVE ONLY",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2016-17": "RUPEES SIXTY FOUR CRORE TWENTY FOUR LAKH FORTY EIGHT THOUSAND FOUR HUNDRED SEVENTY ONE ONLY",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Salaries (Teaching and Non Teaching staff) | 2015-16": "RUPEES FORTY NINE CRORE SEVENTY FOUR LAKH TWENTY TWO THOUSAND THREE HUNDRED EIGHTY FOUR ONLY",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables, other running expenditures etc.(excluding maintenance of hostels and allied services) | 2017-18": "RUPEES SIXTY EIGHT CRORE SIXTY TWO LAKH FOUR THOUSAND TWO HUNDRED TWENTY SIX ONLY",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables, other running expenditures etc.(excluding maintenance of hostels and allied services) | 2016-17": "RUPEES TWENTY EIGHT CRORE SIXTY LAKH NINTY FOUR THOUSAND FIVE HUNDRED SEVENTY TWO ONLY",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Maintenance of Academic Infrastructure or consumables, other running expenditures etc.(excluding maintenance of hostels and allied services) | 2015-16": "RUPEES TWENTY SEVEN CRORE NINTY LAKH NINTY SIX THOUSAND SIX HUNDRED SIXTY ONE ONLY",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2017-18": "RUPEES SEVENTY THREE LAKH ELEVEN THOUSAND TWO HUNDRED SIXTY SEVEN ONLY",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2016-17": "RUPEES FORTY NINE LAKH FIFTY FIVE THOUSAND NINE HUNDRED SIXTY FIVE ONLY",
+  "Financial Resources: Utilised Amount for the Operational expenditure for previous 3 years | Annual Operational Expenditure / Seminars/Conferences/Workshops | 2015-16": "RUPEES TWENTY SEVEN LAKH SEVENTY FIVE THOUSAND FIVE HUNDRED FIFTY SIX ONLY"
+ },
+ "printed": {
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2013-14": "-",
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2012-13": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2015-16": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2014-15": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2013-14": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2012-13": "-"
  },
  "parse_issues": []
 }

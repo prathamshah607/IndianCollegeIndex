@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block head %}<meta name="robots" content="noindex, follow">{% endblock %}
+{% block main %}
+<h1>Compare colleges</h1>
+<p>Pick up to four colleges and a subject. You will see the figures each one reported to NIRF in its most recent
+filing for that subject, side by side. You can share the link.</p>
+<form class="compare-pick" id="pick">
+<input list="all" name="c1" placeholder="First college" aria-label="First college">
+<input list="all" name="c2" placeholder="Second college" aria-label="Second college">
+<input list="all" name="c3" placeholder="Third college (optional)" aria-label="Third college">
+<input list="all" name="c4" placeholder="Fourth college (optional)" aria-label="Fourth college">
+<button class="go" type="submit">Compare</button>
+<datalist id="all"></datalist>
+</form>
+<div id="out"><noscript><p>Comparing needs JavaScript. Every college page has the same figures without it:
+<a href="/colleges/">find a college</a>.</p></noscript></div>
+<script src="/static/compare.js" defer></script>
+{% endblock %}

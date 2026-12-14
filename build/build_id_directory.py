@@ -9,6 +9,11 @@ Find NIRF IDs for rank-band institutions (101-300), whose band pages list only n
    e.g. two "Jawaharlal Nehru Technological University").
 4. Writes nirf_data/band_ids_<year>.csv: one row per band institution, with the ID found or blank.
    An ID is only used when every top-list row with that name and city agrees on the number.
+   A name found only in another city gives no ID: the note names that candidate for a person to check
+   (measured 2023-2025: of 15 such name-only matches, 5 were a different college of the same name, e.g.
+   Presidency College Bengaluru vs Chennai, Holy Cross College Nagercoil vs Tiruchirappalli). A person who
+   confirms one (PDF page-1 name, or the town lying in that district) fills nirf_id and writes
+   "checked: <evidence>" in matched_on. Re-running this script rewrites the target year's file.
 
     python build/build_id_directory.py --target 2025 --years 2019-2025
     python fetch/fetch_nirf.py --year 2025 --category Engineering --ids-file nirf_data/band_ids_2025.csv
@@ -86,7 +91,8 @@ def main():
     s = requests.Session()
 
     directory = defaultdict(set)   # (name, city) -> {(type letter, number)}
-    by_name = defaultdict(set)     # name -> {(type letter, number)}, used only when a band row has no city match
+    by_name = defaultdict(set)     # name -> {(type letter, number)}: named in the note when a band row has no city match
+    seen_at = {}                   # (type letter, number) -> (city, state) it is listed at
     bands = []                     # target-year band rows
     for year in range(a, b + 1):
         index = get(s, f"{BASE}/Rankings/{year}/Ranking.html", out / "rankings" / str(year) / "Ranking.html") \
@@ -104,6 +110,7 @@ def main():
                 _, typ, num = ID_RE.match(nid).groups()
                 directory[(norm(name), norm(city))].add((typ, num))
                 by_name[norm(name)].add((typ, num))
+                seen_at.setdefault((typ, num), (city, _state))
                 n_top += 1
             if year == args.target:
                 for band in BANDS:
@@ -128,9 +135,11 @@ def main():
         w.writerow(["category", "band", "name", "city", "state", "nirf_id", "matched_on", "note"])
         for cat, band, name, city, state in bands:
             cands, how = directory.get((norm(name), norm(city)), set()), "name+city"
-            if not cands and len(by_name.get(norm(name), ())) == 1:
-                cands, how = by_name[norm(name)], "name only (unique)"
             nid, note = "", ""
+            if not cands and by_name.get(norm(name)):
+                note = "same name, other city: " + "; ".join(
+                    f"{t}-{n} ({', '.join(x for x in seen_at.get((t, n), ()) if x)})"
+                    for t, n in sorted(by_name[norm(name)])) + " - not confirmed"
             if len(cands) == 1:
                 typ, num = next(iter(cands))
                 nid = f"IR-{letters[cat]}-{typ}-{num}"

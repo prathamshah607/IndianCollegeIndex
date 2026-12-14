@@ -1,0 +1,8 @@
+{% if faq %}
+<section class="faq" id="questions">
+<h2>Questions</h2>
+{% for q, a in faq %}
+<details><summary>{{ q }}</summary><p>{{ a }}</p></details>
+{% endfor %}
+</section>
+{% endif %}

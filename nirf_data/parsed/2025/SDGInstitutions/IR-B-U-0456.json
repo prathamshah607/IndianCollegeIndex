@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "Indian Institute of Technology Madras",
  "nirf_id": "IR-B-U-0456",
  "ranking_year": 2025,
@@ -220,6 +220,32 @@
   "Details of Waste generated, recycled and reused | Amount of Biogas generated from the Food Waste (in KWH) | 2022-23": 240170,
   "Details of Waste generated, recycled and reused | Amount of Biogas generated from the Food Waste (in KWH) | 2021-22": 237615,
   "Faculty Details | Number of faculty members entered | value": 686
+ },
+ "words": {
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2023-24": "One hundred sixty five crores one lakh one thousand nine hundred and four",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2022-23": "One hundred and four crores thirteen thousand nine hundred and forty five",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2021-22": "Fifty six crores eleven lakhs ninety five thousand ninety eight",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2023-24": "Fifty crores ninety nine lakhs fifty four thousand three hundred and fifty one",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2022-23": "Thirty two crores thirty nine lakhs ninety five thousand and seventy five",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2021-22": "Sixty crores eight lakhs ninety two thousand three hundred and ninety six"
+ },
+ "printed": {
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | UG [5 Years Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | PG [1 Year Program(s)] | 2022-23": "-",
+  "Sanctioned (Approved) Intake | PG [1 Year Program(s)] | 2021-22": "-",
+  "Sanctioned (Approved) Intake | PG [1 Year Program(s)] | 2020-21": "-",
+  "Sanctioned (Approved) Intake | PG [1 Year Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | PG [1 Year Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2021-22": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2020-21": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | PG [3 Year Program(s)] | 2020-21": "-",
+  "Sanctioned (Approved) Intake | PG [3 Year Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | PG [3 Year Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | PG-Integrated | 2018-19": "-"
  },
  "parse_issues": []
 }

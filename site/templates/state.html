@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block main %}
+<h1>Colleges in {{ state }}</h1>
+<p>The {{ cs|length }} institutions in {{ state }} that filed data with NIRF between 2019 and 2025, A to Z.</p>
+<ul class="links cols">
+{% for c in cs %}{{ m.college_li(c, c.cats | map("catname") | join(", ")) }}{% endfor %}
+</ul>
+{% endblock %}

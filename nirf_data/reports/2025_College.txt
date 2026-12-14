@@ -1,6 +1,6 @@
-NIRF 2025 College - parser v0.10 - 2026-12-14 15:38
+NIRF 2025 College - parser v0.11 - 2026-12-14 19:41
 PDFs: 100   parsed with no PARSE problems: 100   crashes: 0
-PARSE issues: 0   DATA flags: 9   NOTES: 49
+PARSE issues: 0   DATA flags: 11   NOTES: 51
 
 Every section heading found, and in how many PDFs:
    100/100  sanctioned (approved) intake
@@ -19,6 +19,7 @@ Every section heading found, and in how many PDFs:
 IR-C-C-11582  St. Teresa's College, Ernakulam  | 139 fields in 9 sections
 IR-C-C-11691  Rajagiri College of Social Sciences  | 100 fields in 8 sections
 IR-C-C-11697  Maharaja's College, Ernakulam  | 139 fields in 9 sections
+    DATA: UG [3 Years Program(s)]: male 766 + female 1314 != total 2083
 IR-C-C-11708  Sacred Heart College  | 139 fields in 9 sections
     DATA: UG [3 Years Program(s)]: male 1293 + female 1588 != total 2883
 IR-C-C-11742  Union Christian College  | 100 fields in 8 sections
@@ -57,6 +58,7 @@ IR-C-C-36411  Sacred Heart College (Autonomous)  | 100 fields in 8 sections
 IR-C-C-36513  Thiagarajar College  | 100 fields in 8 sections
 IR-C-C-36529  Fatima College  | 100 fields in 8 sections
 IR-C-C-36547  The American College  | 100 fields in 8 sections
+    DATA: UG [3 Years Program(s)]: male 6435 + female 2039 != total 8475
 IR-C-C-36579  Ayya Nadar Janaki Ammal College  | 100 fields in 8 sections
 IR-C-C-41035  Government Arts College  | 100 fields in 8 sections
 IR-C-C-41046  PSGR Krishnammal College for Women  | 100 fields in 8 sections
@@ -117,6 +119,7 @@ IR-C-C-6369  Sri Venkateswara College  | 139 fields in 9 sections
     NOTE: PG [2 Years Program(s)] batch 2021-22: no placements reported (105 graduated)
     NOTE: PG [2 Years Program(s)] batch 2022-23: no placements reported (72 graduated)
 IR-C-C-6371  Ramjas College  | 100 fields in 8 sections
+    NOTE: UG [3 Years Program(s)] batch 2020-21: admitted 2070 vs sanctioned intake 1673
     NOTE: PG [2 Years Program(s)] batch 2020-21: no placements reported (464 graduated)
     NOTE: PG [2 Years Program(s)] batch 2022-23: no placements reported (210 graduated)
 IR-C-C-6376  Delhi College of Arts & Commerce  | 106 fields in 8 sections
@@ -130,6 +133,7 @@ IR-C-C-6380  Acharya Narendra Dev College  | 145 fields in 9 sections
 IR-C-C-6381  Keshav Mahavidyalya  | 106 fields in 8 sections
 IR-C-C-6385  Kirori Mal College  | 145 fields in 9 sections
     NOTE: UG [3 Years Program(s)] batch 2019-20: admitted 1743 vs sanctioned intake 1324
+    NOTE: UG [3 Years Program(s)] batch 2020-21: admitted 1931 vs sanctioned intake 1506
 IR-C-C-6387  Bhaskaracharya College of Applied Sciences  | 106 fields in 8 sections
 IR-C-C-6391  Maitreyi College  | 145 fields in 9 sections
     NOTE: PG [2 Years Program(s)] batch 2022-23: no placements reported (19 graduated)

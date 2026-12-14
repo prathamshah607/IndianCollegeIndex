@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "Indian Institute of Technology Roorkee",
  "nirf_id": "IR-I-U-0560",
  "ranking_year": 2024,
@@ -2329,7 +2329,7 @@
   "FDP | 2022-23 (136) | Certificate Program Offering Department/Centre/ Unit Name": "MHRD",
   "FDP | 2022-23 (136) | Program Start Date": "2022-07-25",
   "FDP | 2022-23 (136) | Program End Date": "2022-09-16",
-  "FDP | 2022-23 (137) | Title of Course": 10,
+  "FDP | 2022-23 (137) | Title of Course": "10 Days FDP on National Education Policy",
   "FDP | 2022-23 (137) | FDP Sponsored /Supported by": "Ministry of electronics inform",
   "FDP | 2022-23 (137) | Certificate Program Offering Department/Centre/ Unit Name": "E&ICT Academy , IIT Roorkee",
   "FDP | 2022-23 (137) | Program Start Date": "2022-08-22",
@@ -3449,6 +3449,17 @@
   "Academic Courses in Innovation, Entrepreneurship and IPR | 2022-23 (25) | Course Offering Department/Centre/ UnitName": "ARCHITECTURE AND PLANNING",
   "Academic Courses in Innovation, Entrepreneurship and IPR | 2022-23 (25) | Total Credit Score": 3,
   "Faculty Details | Number of faculty members entered | value": 582
+ },
+ "words": {},
+ "printed": {
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2017-18": "-",
+  "Sanctioned (Approved) Intake | UG [5 Years Program(s)] | 2017-18": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2020-21": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2017-18": "-",
+  "Sanctioned (Approved) Intake | PG-Integrated | 2017-18": "-"
  },
  "parse_issues": []
 }

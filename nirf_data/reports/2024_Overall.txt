@@ -1,4 +1,4 @@
-NIRF 2024 Overall - parser v0.10 - 2026-12-14 15:38
+NIRF 2024 Overall - parser v0.11 - 2026-12-14 19:41
 PDFs: 100   parsed with no PARSE problems: 100   crashes: 0
 PARSE issues: 0   DATA flags: 1   NOTES: 51
 
@@ -26,7 +26,7 @@ Every section heading found, and in how many PDFs:
 
 IR-O-C-16604  Sri Sivasubramaniya Nadar College of Engineering  | 158 fields in 13 sections
 IR-O-I-1074  Indian Institute of Technology Delhi  | 203 fields in 14 sections
-IR-O-I-1075  Indian Institute of Technology Kanpur  | 155 fields in 13 sections
+IR-O-I-1075  Indian Institute of Technology Kanpur  | 158 fields in 13 sections
 IR-O-I-1110  Dr. D. Y. Patil Vidyapeeth  | 332 fields in 17 sections
 IR-O-I-1357  University of Madras  | 158 fields in 13 sections
     NOTE: PG [3 Years Program(s)] batch 2018-19: no placements reported (23 graduated)
@@ -47,7 +47,7 @@ IR-O-U-0027  Osmania University  | 248 fields in 15 sections
 IR-O-U-0042  University of Hyderabad  | 236 fields in 15 sections
     NOTE: PG [3 Years Program(s)] batch 2020-21: no placements reported (13 graduated)
 IR-O-U-0052  Gauhati University  | 332 fields in 17 sections
-IR-O-U-0053  Indian Institute of Technology Guwahati  | 155 fields in 13 sections
+IR-O-U-0053  Indian Institute of Technology Guwahati  | 158 fields in 13 sections
 IR-O-U-0055  National Institute of Technology Silchar  | 158 fields in 13 sections
 IR-O-U-0064  Indian Institute of Technology Patna  | 158 fields in 13 sections
 IR-O-U-0078  Panjab University  | 371 fields in 18 sections
@@ -101,14 +101,14 @@ IR-O-U-0329  Symbiosis International  | 287 fields in 16 sections
 IR-O-U-0331  Tata Institute of Social Sciences  | 326 fields in 17 sections
     NOTE: UG [3 Years Program(s)] batch 2020-21: no placements reported (80 graduated)
 IR-O-U-0334  Visvesvaraya National Institute of Technology Nagpur  | 203 fields in 14 sections
-IR-O-U-0356  Kalinga Institute of Industrial Technology  | 331 fields in 17 sections
+IR-O-U-0356  Kalinga Institute of Industrial Technology  | 332 fields in 17 sections
 IR-O-U-0357  National Institute of Technology Rourkela  | 242 fields in 15 sections
     NOTE: UG [4 Years Program(s)] batch 2019-20: admitted 1007 vs sanctioned intake 781
 IR-O-U-0363  Siksha `O` Anusandhan  | 371 fields in 18 sections
 IR-O-U-0368  Jawaharlal Institute of Post Graduate Medical Education and Research  | 326 fields in 17 sections
 IR-O-U-0377  Indian Institute of Science Education and Research Mohali  | 119 fields in 12 sections
 IR-O-U-0378  Indian Institute of Technology Ropar  | 197 fields in 14 sections
-IR-O-U-0379  Lovely Professional University  | 370 fields in 18 sections
+IR-O-U-0379  Lovely Professional University  | 371 fields in 18 sections
 IR-O-U-0381  Punjab Agricultural University  | 236 fields in 15 sections
     NOTE: UG [6 Years Program(s)] batch 2015-16: no placements reported (102 graduated)
     NOTE: UG [6 Years Program(s)] batch 2016-17: no placements reported (110 graduated)
@@ -123,7 +123,7 @@ IR-O-U-0435  Alagappa University  | 326 fields in 17 sections
     NOTE: PG [3 Years Program(s)] batch 2018-19: no placements reported (56 graduated)
     NOTE: PG-Integrated [5 Years Program(s)] batch 2016-17: no placements reported (3 graduated)
     NOTE: PG-Integrated [5 Years Program(s)] batch 2018-19: no placements reported (39 graduated)
-IR-O-U-0436  Amrita Vishwa Vidyapeetham  | 370 fields in 18 sections
+IR-O-U-0436  Amrita Vishwa Vidyapeetham  | 371 fields in 18 sections
     NOTE: UG [3 Years Program(s)] batch 2020-21: admitted 1058 vs sanctioned intake 700
     NOTE: UG [5 Years Program(s)] batch 2018-19: admitted 220 vs sanctioned intake 160
 IR-O-U-0439  Anna University  | 242 fields in 15 sections
@@ -134,7 +134,7 @@ IR-O-U-0456  Indian Institute of Technology Madras  | 287 fields in 16 sections
 IR-O-U-0458  Kalasalingam Academy of Research and Education  | 248 fields in 15 sections
 IR-O-U-0467  National Institute of Technology Tiruchirappalli  | 244 fields in 15 sections
 IR-O-U-0470  Periyar University  | 197 fields in 14 sections
-IR-O-U-0473  S.R.M. Institute of Science and Technology  | 368 fields in 18 sections
+IR-O-U-0473  S.R.M. Institute of Science and Technology  | 371 fields in 18 sections
 IR-O-U-0474  Sathyabama Institute of Science and Technology  | 293 fields in 16 sections
 IR-O-U-0476  Shanmugha Arts Science Technology and Research Academy  | 283 fields in 16 sections
 IR-O-U-0490  Vellore Institute of Technology  | 326 fields in 17 sections

@@ -1,4 +1,4 @@
-NIRF 2025 SDGInstitutions - parser v0.10 - 2026-12-14 15:38
+NIRF 2025 SDGInstitutions - parser v0.11 - 2026-12-14 19:41
 PDFs: 10   parsed with no PARSE problems: 10   crashes: 0
 PARSE issues: 0   DATA flags: 0   NOTES: 0
 
@@ -24,5 +24,5 @@ IR-B-U-0234  Manipal Academy of Higher Education-Manipal  | 216 fields in 12 sec
 IR-B-U-0357  National Institute of Technology Rourkela  | 166 fields in 12 sections
 IR-B-U-0456  Indian Institute of Technology Madras  | 202 fields in 12 sections
 IR-B-U-0473  S.R.M. Institute of Science and Technology  | 216 fields in 12 sections
-IR-B-U-0500  Banaras Hindu University  | 183 fields in 12 sections
+IR-B-U-0500  Banaras Hindu University  | 184 fields in 12 sections
 IR-B-U-0560  Indian Institute of Technology Roorkee  | 166 fields in 12 sections

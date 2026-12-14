@@ -40,14 +40,21 @@ def main():
     tried = {(r["nirf_id"], r["year"], r["category"]): r for r in manifest}
     ok = {k for k, r in tried.items() if r["status"] == "ok"}
 
-    band = {}                         # (nirf_id or name, year, category) -> band row
+    band = {}                         # (nirf_id, year, category) -> band row, for rows with an ID
+    no_id = []                        # (year, category, band row) for rows without one: names repeat
+                                      # ("Government Arts College" in Salem, Chennai, Cuddalore), so never keyed by name
     for p in sorted(ROOT.glob("band_ids_*.csv")):
         if p.stem.endswith("_hosted"):
             continue
         year = p.stem.split("_")[-1]
         with p.open(encoding="utf-8", newline="") as fh:
             for r in csv.DictReader(fh):
-                band[(r["nirf_id"] or r["name"], year, r["category"])] = r
+                if not r["nirf_id"]:
+                    no_id.append((year, r["category"], r))
+                elif (r["nirf_id"], year, r["category"]) in band:
+                    raise SystemExit(f"{p}: {r['nirf_id']} {r['category']} is on two band rows: one ID for two colleges")
+                else:
+                    band[(r["nirf_id"], year, r["category"])] = r
 
     rows = []
 
@@ -62,6 +69,8 @@ def main():
         if r["status"] == "ok" or (nid, year, cat) in ok:
             continue
         b = band.get((nid, year, cat))
+        if not b and r["ranking_row"].startswith("band "):
+            continue                  # tried under a band ID since cleared as wrong: the band row is listed below
         if b:
             reason = "band: not hosted" if (cat, b["band"]) not in HOSTED else "not served by NIRF"
             add(nid, year, cat, b["band"], b["name"], b["city"], b["state"], reason, r["error"])
@@ -70,14 +79,13 @@ def main():
         else:
             add(nid, year, cat, "", "", "", "", "download failed", r["error"])
 
-    for (_ident, year, cat), b in band.items():
-        if b["nirf_id"]:
-            if (b["nirf_id"], year, cat) in tried:
-                continue              # already handled above
-            reason = "band: not hosted" if (cat, b["band"]) not in HOSTED else "not downloaded yet"
-            add(b["nirf_id"], year, cat, b["band"], b["name"], b["city"], b["state"], reason, "not requested")
-        else:
-            add("", year, cat, b["band"], b["name"], b["city"], b["state"], "band: no ID found", b.get("note", ""))
+    for (nid, year, cat), b in band.items():
+        if (nid, year, cat) in tried:
+            continue                  # already handled above
+        reason = "band: not hosted" if (cat, b["band"]) not in HOSTED else "not downloaded yet"
+        add(nid, year, cat, b["band"], b["name"], b["city"], b["state"], reason, "not requested")
+    for year, cat, b in no_id:
+        add("", year, cat, b["band"], b["name"], b["city"], b["state"], "band: no ID found", b.get("note", ""))
 
     rows.sort(key=lambda r: (r["ranking_year"], r["category"], r["reason"], r["nirf_id"], r["name"]))
     out = ROOT / "missing.csv"

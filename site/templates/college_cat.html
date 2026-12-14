@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block main %}
+{% include "college_hero.html" %}
+<div class="page">
+<div>
+{% include "tabbar.html" %}
+{% set f = s.f %}
+{% include "section_full.html" %}
+{% include "questions_panel.html" %}
+{% include "about_college.html" %}
+</div>
+<aside class="side">
+<div class="toc">
+<b>{{ c.name }}</b>
+<ul>
+<li><a href="{{ c.url }}">All subjects</a></li>
+{% for x in sections %}<li><a href="{{ x.url }}">{{ CATS[x.cat][1] }}</a></li>{% endfor %}
+</ul>
+<p><a href="/compare/?c={{ c.slug }}&amp;cat={{ s.cat }}">Compare with other colleges</a></p>
+</div>
+</aside>
+</div>
+<script src="/static/tabs.js" defer></script>
+{% endblock %}

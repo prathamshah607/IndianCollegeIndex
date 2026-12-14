@@ -14,7 +14,8 @@
 #   download  every PDF of the year (fetch/fetch_nirf.py, 0.75 s between requests; ~1-2 h)
 #   parse     build/parse_all.py; must end "PARSE issues 0, crashes 0"
 #   review    maintain/diff_fields.py + check/check_year_basis.py vs the previous year -> STOP for a person (MAINTENANCE.md §3.5-3.6)
-#   checks    check/check_accuracy.py, check/check_second_extraction.py x3, build/build_dataset.py; must end fully verified
+#   checks    check/check_accuracy.py, check/check_second_extraction.py x3, build/build_dataset.py, check/check_values.py;
+#             must end fully verified, with no number stored as text or used as a name
 #   proof     check/check_overwrites.py + check/test_checkers.py (only with --proof, or after a parser/checker change)
 #   missing   build/build_missing.py
 # Not here (manual, see MAINTENANCE.md): the AISHE refresh (§6) and check/check_source_changes.py (§5, network, ~1.5 h).
@@ -136,7 +137,11 @@ EOF
     run python3 check/check_second_extraction.py --jobs 8 --rest
     run python3 check/check_second_extraction.py --jobs 8 --others
     run python3 build/build_dataset.py
+    run python3 check/check_values.py || true    # exits 1 on a parser bug: the check below stops with a message
     if [ $DRY -eq 0 ]; then
+      grep -qE "^  number (stored as text|used as a name) +0$" nirf_data/accuracy/values_check.txt \
+        && [ "$(grep -cE "^  number (stored as text|used as a name) +0$" nirf_data/accuracy/values_check.txt)" -eq 2 ] \
+        || stop "check/check_values.py: numbers stored as text or used as names: parser bug (nirf_data/accuracy/values_check.csv)"
       bad=$(grep -E "^  (number|text)_not_in_pdf" nirf_data/accuracy/summary.txt | awk '{s+=$2} END {print s+0}')
       [ "$bad" -eq 0 ] || stop "$bad values not found in their PDF: parser bug (MAINTENANCE.md §4.3)"
       dis=$(for f in nirf_data/accuracy/c_disagree.csv nirf_data/accuracy/c2_disagree.csv nirf_data/accuracy/c3_disagree.csv; do tail -n +2 "$f"; done | wc -l)

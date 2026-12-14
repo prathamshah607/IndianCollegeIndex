@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "Indian Institute of Technology Hyderabad",
  "nirf_id": "IR-I-U-0013",
  "ranking_year": 2025,
@@ -43,7 +43,7 @@
   "Sanctioned (Approved) Intake | PG [3 Year Program(s)] | 2018-19": null,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [4 Years Program(s)] | No. of Male Students": 1606,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [4 Years Program(s)] | No. of Female Students": 435,
-  "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [4 Years Program(s)] | Total Students": "2041",
+  "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [4 Years Program(s)] | Total Students": 2041,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [4 Years Program(s)] | Within State (Including male & female)": 674,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [4 Years Program(s)] | Outside State (Including male & female)": 1343,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [4 Years Program(s)] | Outside Country (Including male & female)": 24,
@@ -1229,7 +1229,7 @@
   "Innovations at various stages of Technology Readiness Level | NA (89) | Innovation Name": "Autonomous Passenger Drone",
   "Innovations at various stages of Technology Readiness Level | NA (89) | Stage of technology": "System/subsystem model or prototype demonstration in a laboratory environment.",
   "Innovations at various stages of Technology Readiness Level | NA (90) | DPIIT No.": "DIPPNA",
-  "Innovations at various stages of Technology Readiness Level | NA (90) | Innovation Name": 2.5,
+  "Innovations at various stages of Technology Readiness Level | NA (90) | Innovation Name": "2.5 V Li-ion Hybrid ultracapacitors",
   "Innovations at various stages of Technology Readiness Level | NA (90) | Stage of technology": "System/subsystem model or prototype demonstration in a laboratory environment.",
   "Innovations at various stages of Technology Readiness Level | NA (91) | DPIIT No.": "DIPPNA",
   "Innovations at various stages of Technology Readiness Level | NA (91) | Innovation Name": "2.5V and 3.7 V Li-ion batteries",
@@ -3173,6 +3173,21 @@
   "Academic Courses in Innovation, Entrepreneurship and IPR | 2023-24 (54) | Course Offering Department/Centre/ UnitName": "ID-Interdiciplinary",
   "Academic Courses in Innovation, Entrepreneurship and IPR | 2023-24 (54) | Total Credit Score": 2,
   "Faculty Details | Number of faculty members entered | value": 321
+ },
+ "words": {},
+ "printed": {
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2021-22": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2020-21": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | PG [3 Year Program(s)] | 2020-21": "-",
+  "Sanctioned (Approved) Intake | PG [3 Year Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | PG [3 Year Program(s)] | 2018-19": "-",
+  "FDP | 2022-23 (21) | Contact Details of(PC)": "NA",
+  "FDP | 2022-23 (28) | Contact Details of(PC)": "NA",
+  "FDP | 2022-23 (29) | Contact Details of(PC)": "NA"
  },
  "parse_issues": []
 }

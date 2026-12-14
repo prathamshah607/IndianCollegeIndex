@@ -1,0 +1,13 @@
+check_values.py: 6214 parsed filings
+
+PARSER (must be 0):
+  number stored as text      0
+  number used as a name      0
+
+DATA as reported by the colleges (not corrected):
+  student-strength programme rows   17,173
+  male + female != total            42 of 17,173
+  only one of male/female given     0
+  state split != total              0 of 17,147
+  amounts in words: agree 189,755, unreadable 6,831, differ 4,842, differ widely 1,921
+  digits vs words differ widely (5x or more): 1,921

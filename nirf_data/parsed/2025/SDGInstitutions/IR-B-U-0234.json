@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "Manipal Academy of Higher Education-Manipal",
  "nirf_id": "IR-B-U-0234",
  "ranking_year": 2025,
@@ -62,7 +62,7 @@
   "Sanctioned (Approved) Intake | PG [6 Years Program(s)] | 2018-19": 30,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [3 Years Program(s)] | No. of Male Students": 1112,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [3 Years Program(s)] | No. of Female Students": 972,
-  "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [3 Years Program(s)] | Total Students": "2084",
+  "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [3 Years Program(s)] | Total Students": 2084,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [3 Years Program(s)] | Within State (Including male & female)": 717,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [3 Years Program(s)] | Outside State (Including male & female)": 1334,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [3 Years Program(s)] | Outside Country (Including male & female)": 33,
@@ -108,7 +108,7 @@
   "Total Actual Student Strength (Program(s) Offered by your Institution) | PG [1 Year Program(s)] | No. of students receiving full tuition fee reimbursement from Institution Funds": 1,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | PG [1 Year Program(s)] | No. of students receiving full tuition fee reimbursement from the Private Bodies": 0,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | PG [1 Year Program(s)] | No. of students who are not receiving full tuition fee reimbursement": 0,
-  "Total Actual Student Strength (Program(s) Offered by your Institution) | PG [2 Year Program(s)] | No. of Male Students": "2051",
+  "Total Actual Student Strength (Program(s) Offered by your Institution) | PG [2 Year Program(s)] | No. of Male Students": 2051,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | PG [2 Year Program(s)] | No. of Female Students": 2688,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | PG [2 Year Program(s)] | Total Students": 4739,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | PG [2 Year Program(s)] | Within State (Including male & female)": 1635,
@@ -234,6 +234,34 @@
   "Details of Waste generated, recycled and reused | Amount of Biogas generated from the Food Waste (in KWH) | 2022-23": 0,
   "Details of Waste generated, recycled and reused | Amount of Biogas generated from the Food Waste (in KWH) | 2021-22": 0,
   "Faculty Details | Number of faculty members entered | value": 2938
+ },
+ "words": {
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2023-24": "Forty Seven Crores Thirty One Lakhs Thirty Eight Thousand Two Hundred Eighty Six",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2022-23": "Thirty Five Crores One Lakh Twenty Six Thousand Eighty Three",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2021-22": "Thirty One Crores Eighty Two Lakhs Twenty Three Thousand Four Hundred Forty Eight",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2023-24": "One Hundred Forty Six Crores Fifty Nine Lakhs Forty Five Thousand One Hundred Seven",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2022-23": "One Hundred Thirty Nine Crores Seventy Nine Lakhs Sixty Eight Thousand Six Hundred Seventy Seven",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2021-22": "Ninety Nine Crores Fifty Six Lakhs Sixty One Thousand Nine Hundred Nineteen"
+ },
+ "printed": {
+  "Sanctioned (Approved) Intake | UG [3 Years Program(s)] | 2020-21": "-",
+  "Sanctioned (Approved) Intake | UG [3 Years Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | UG [3 Years Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | UG [5 Years Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | PG [1 Year Program(s)] | 2022-23": "-",
+  "Sanctioned (Approved) Intake | PG [1 Year Program(s)] | 2021-22": "-",
+  "Sanctioned (Approved) Intake | PG [1 Year Program(s)] | 2020-21": "-",
+  "Sanctioned (Approved) Intake | PG [1 Year Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | PG [1 Year Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2021-22": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2020-21": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | PG [3 Year Program(s)] | 2020-21": "-",
+  "Sanctioned (Approved) Intake | PG [3 Year Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | PG [3 Year Program(s)] | 2018-19": "-"
  },
  "parse_issues": []
 }

@@ -1,4 +1,4 @@
-NIRF 2023 Medical - parser v0.10 - 2026-12-14 15:38
+NIRF 2023 Medical - parser v0.11 - 2026-12-14 19:41
 PDFs: 50   parsed with no PARSE problems: 50   crashes: 0
 PARSE issues: 0   DATA flags: 0   NOTES: 15
 
@@ -25,7 +25,7 @@ IR-D-C-29442  Govt. Medical College & Hospital  | 145 fields in 11 sections
     NOTE: UG [5 Years Program(s)] batch 2014-15: no placements reported (100 graduated)
     NOTE: UG [5 Years Program(s)] batch 2015-16: no placements reported (100 graduated)
     NOTE: UG [5 Years Program(s)] batch 2016-17: no placements reported (100 graduated)
-IR-D-C-30767  Pt. B.D.Sharma , PGIMS , Rohtak  | 183 fields in 12 sections
+IR-D-C-30767  Pt. B.D.Sharma , PGIMS , Rohtak  | 184 fields in 12 sections
     NOTE: PG [2 Years Program(s)] batch 2018-19: no placements reported (13 graduated)
     NOTE: PG [2 Years Program(s)] batch 2019-20: no placements reported (12 graduated)
 IR-D-C-32922  Vardhman Mahavir Medical College & Safdarjung Hospital  | 145 fields in 11 sections
@@ -46,7 +46,7 @@ IR-D-C-6414  Maulana Azad Medical College  | 184 fields in 12 sections
 IR-D-C-7242  Kasturba Medical College, Manipal  | 145 fields in 11 sections
 IR-D-C-7251  Kasturba Medical College, Mangalore  | 145 fields in 11 sections
 IR-D-I-1110  Dr. D. Y. Patil Vidyapeeth  | 145 fields in 11 sections
-IR-D-I-1409  University College of Medical Sciences  | 183 fields in 12 sections
+IR-D-I-1409  University College of Medical Sciences  | 184 fields in 12 sections
 IR-D-I-1441  Saveetha Institute of Medical and Technical Sciences  | 145 fields in 11 sections
 IR-D-I-1486  Sri Ramachandra Institute of Higher Education and Research  | 145 fields in 11 sections
 IR-D-N-15  All India Institute of Medical Sciences, Delhi  | 184 fields in 12 sections
@@ -62,10 +62,10 @@ IR-D-U-0107  Jamia Hamdard  | 184 fields in 12 sections
 IR-D-U-0168  Maharishi Markandeshwar  | 145 fields in 11 sections
 IR-D-U-0236  National Institute of Mental Health & Neuro Sciences, Bangalore  | 139 fields in 11 sections
 IR-D-U-0266  Sree Chitra Tirunal Institute for Medical Sciences and Technology, Thiruvananthapuram  | 139 fields in 11 sections
-IR-D-U-0295  Datta Meghe Institute of Higher Education and Research  | 183 fields in 12 sections
+IR-D-U-0295  Datta Meghe Institute of Higher Education and Research  | 184 fields in 12 sections
 IR-D-U-0356  Kalinga Institute of Industrial Technology  | 145 fields in 11 sections
 IR-D-U-0363  Siksha `O` Anusandhan  | 145 fields in 11 sections
-IR-D-U-0368  Jawaharlal Institute of Post Graduate Medical Education & Research  | 183 fields in 12 sections
+IR-D-U-0368  Jawaharlal Institute of Post Graduate Medical Education & Research  | 184 fields in 12 sections
 IR-D-U-0436  Amrita Vishwa Vidyapeetham  | 145 fields in 11 sections
 IR-D-U-0451  Chettinad Academy of Research and Education  | 184 fields in 12 sections
 IR-D-U-0473  S.R.M. Institute of Science and Technology  | 145 fields in 11 sections
@@ -73,10 +73,10 @@ IR-D-U-0496  Aligarh Muslim University  | 184 fields in 12 sections
     NOTE: UG [5 Years Program(s)] batch 2014-15: no placements reported (150 graduated)
     NOTE: UG [5 Years Program(s)] batch 2015-16: no placements reported (150 graduated)
     NOTE: UG [5 Years Program(s)] batch 2016-17: no placements reported (150 graduated)
-IR-D-U-0500  Banaras Hindu University  | 144 fields in 11 sections
+IR-D-U-0500  Banaras Hindu University  | 145 fields in 11 sections
 IR-D-U-0523  King George`s Medical University  | 184 fields in 12 sections
 IR-D-U-0686  All India Institute of Medical Sciences, Patna  | 145 fields in 11 sections
-IR-D-U-0687  All India Institute of Medical Sciences Bhopal  | 144 fields in 11 sections
+IR-D-U-0687  All India Institute of Medical Sciences Bhopal  | 145 fields in 11 sections
 IR-D-U-0688  All India Institute of Medical Sciences Bhubaneswar  | 145 fields in 11 sections
 IR-D-U-0689  All India Institute of Medical Sciences Jodhpur  | 184 fields in 12 sections
 IR-D-U-0690  ALL INDIA INSTITUTE OF MEDICAL SCIENCES, RAIPUR  | 145 fields in 11 sections

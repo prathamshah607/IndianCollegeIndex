@@ -1,4 +1,4 @@
-NIRF 2023 Engineering - parser v0.10 - 2026-12-14 15:38
+NIRF 2023 Engineering - parser v0.11 - 2026-12-14 19:41
 PDFs: 201   parsed with no PARSE problems: 201   crashes: 0
 PARSE issues: 0   DATA flags: 0   NOTES: 11
 
@@ -129,7 +129,7 @@ IR-E-U-0155  Amity University Haryana, Gurgaon  | 178 fields in 12 sections
 IR-E-U-0163  The Northcap University  | 139 fields in 11 sections
 IR-E-U-0168  Maharishi Markandeshwar  | 139 fields in 11 sections
 IR-E-U-0169  Manav Rachna International Institute of Research & Studies  | 139 fields in 11 sections
-IR-E-U-0172  National Institute of Technology Kurukshetra  | 136 fields in 11 sections
+IR-E-U-0172  National Institute of Technology Kurukshetra  | 139 fields in 11 sections
 IR-E-U-0175  J. C. Bose University of Science and Technology, YMCA  | 139 fields in 11 sections
 IR-E-U-0184  Indian Institute of Technology Mandi  | 184 fields in 12 sections
 IR-E-U-0186  Jaypee University of Information Technology  | 184 fields in 12 sections

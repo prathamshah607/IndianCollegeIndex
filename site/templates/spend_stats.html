@@ -1,0 +1,4 @@
+{% if s.spend %}<div class="stats">
+{% if s.spend.operational %}{% set y, v, sf = s.spend.operational %}{{ m.stat(v | money, "running costs, " ~ y) }}{% endif %}
+{% if s.spend.capital %}{% set y, v, sf = s.spend.capital %}{{ m.stat(v | money, "spent on facilities, " ~ y) }}{% endif %}
+</div>{% endif %}

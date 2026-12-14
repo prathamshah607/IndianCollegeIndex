@@ -1,4 +1,4 @@
-NIRF 2022 University - parser v0.10 - 2026-12-14 15:38
+NIRF 2022 University - parser v0.11 - 2026-12-14 19:41
 PDFs: 100   parsed with no PARSE problems: 100   crashes: 0
 PARSE issues: 0   DATA flags: 0   NOTES: 45
 
@@ -38,11 +38,11 @@ IR-O-N-10  SVKM`s Narsee Monjee Institute of Management Studies  | 284 fields in
 IR-O-U-0006  Andhra University, Visakhapatnam  | 329 fields in 17 sections
 IR-O-U-0011  Gandhi Institute of Technology and Management  | 323 fields in 17 sections
 IR-O-U-0020  Koneru Lakshmaiah Education Foundation University (K L College of Engineering)  | 155 fields in 13 sections
-IR-O-U-0027  Osmania University  | 287 fields in 16 sections
+IR-O-U-0027  Osmania University  | 290 fields in 16 sections
 IR-O-U-0037  Sri Venkateswara University  | 286 fields in 16 sections
 IR-O-U-0042  University of Hyderabad  | 233 fields in 15 sections
 IR-O-U-0043  Vignan's Foundation for Science, Technology and Research  | 200 fields in 14 sections
-IR-O-U-0052  Gauhati University  | 332 fields in 17 sections
+IR-O-U-0052  Gauhati University  | 335 fields in 17 sections
 IR-O-U-0056  Tezpur University  | 323 fields in 17 sections
     NOTE: PG [1 Years Program(s)] batch 2020-21: no placements reported (22 graduated)
 IR-O-U-0078  Panjab University  | 368 fields in 18 sections

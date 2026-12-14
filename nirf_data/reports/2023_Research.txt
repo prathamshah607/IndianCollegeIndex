@@ -1,4 +1,4 @@
-NIRF 2023 Research - parser v0.10 - 2026-12-14 15:38
+NIRF 2023 Research - parser v0.11 - 2026-12-14 19:41
 PDFs: 50   parsed with no PARSE problems: 50   crashes: 0
 PARSE issues: 0   DATA flags: 0   NOTES: 27
 
@@ -61,7 +61,7 @@ IR-R-U-0305  Indian Institute of Science Education & Research Pune  | 106 fields
 IR-R-U-0306  Indian Institute of Technology Bombay  | 190 fields in 13 sections
 IR-R-U-0308  Institute of Chemical Technology  | 184 fields in 13 sections
 IR-R-U-0330  Tata Institute of Fundamental Research  | 145 fields in 12 sections
-IR-R-U-0356  Kalinga Institute of Industrial Technology  | 318 fields in 16 sections
+IR-R-U-0356  Kalinga Institute of Industrial Technology  | 319 fields in 16 sections
 IR-R-U-0357  National Institute of Technology Rourkela  | 229 fields in 14 sections
 IR-R-U-0363  Siksha `O` Anusandhan  | 358 fields in 17 sections
 IR-R-U-0377  Indian Institute of Science Education & Research, Mohali  | 106 fields in 11 sections
@@ -87,13 +87,13 @@ IR-R-U-0439  Anna University  | 274 fields in 15 sections
 IR-R-U-0447  Bharathiar University  | 145 fields in 12 sections
 IR-R-U-0456  Indian Institute of Technology Madras  | 274 fields in 15 sections
 IR-R-U-0467  National Institute of Technology Tiruchirappalli  | 235 fields in 14 sections
-IR-R-U-0473  S.R.M. Institute of Science and Technology  | 355 fields in 17 sections
+IR-R-U-0473  S.R.M. Institute of Science and Technology  | 358 fields in 17 sections
 IR-R-U-0490  Vellore Institute of Technology  | 274 fields in 15 sections
 IR-R-U-0496  Aligarh Muslim University  | 319 fields in 16 sections
-IR-R-U-0497  Amity University  | 357 fields in 17 sections
+IR-R-U-0497  Amity University  | 358 fields in 17 sections
 IR-R-U-0500  Banaras Hindu University  | 276 fields in 15 sections
 IR-R-U-0560  Indian Institute of Technology Roorkee  | 229 fields in 14 sections
-IR-R-U-0570  Calcutta University  | 355 fields in 17 sections
+IR-R-U-0570  Calcutta University  | 358 fields in 17 sections
 IR-R-U-0572  Indian Institute of Science Education & Research Kolkata  | 145 fields in 12 sections
 IR-R-U-0573  Indian Institute of Technology Kharagpur  | 358 fields in 17 sections
     NOTE: PG [3 Years Program(s)] batch 2017-18: no placements reported (7 graduated)

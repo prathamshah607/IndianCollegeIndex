@@ -1,4 +1,4 @@
-NIRF 2022 Medical - parser v0.10 - 2026-12-14 15:38
+NIRF 2022 Medical - parser v0.11 - 2026-12-14 19:41
 PDFs: 50   parsed with no PARSE problems: 50   crashes: 0
 PARSE issues: 0   DATA flags: 0   NOTES: 17
 
@@ -75,7 +75,7 @@ IR-D-U-0496  Aligarh Muslim University  | 184 fields in 12 sections
     NOTE: UG [5 Years Program(s)] batch 2013-14: no placements reported (150 graduated)
     NOTE: UG [5 Years Program(s)] batch 2014-15: no placements reported (150 graduated)
     NOTE: UG [5 Years Program(s)] batch 2015-16: no placements reported (150 graduated)
-IR-D-U-0500  Banaras Hindu University  | 144 fields in 11 sections
+IR-D-U-0500  Banaras Hindu University  | 145 fields in 11 sections
 IR-D-U-0523  King George`s Medical University  | 145 fields in 11 sections
 IR-D-U-0688  All India Institute of Medical Sciences Bhubaneswar  | 145 fields in 11 sections
 IR-D-U-0689  All India Institute of Medical Sciences Jodhpur  | 184 fields in 12 sections

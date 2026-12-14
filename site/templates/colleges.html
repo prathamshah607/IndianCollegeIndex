@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% import "macros.html" as m %}
+{% block main %}
+<h1>All colleges, A to Z</h1>
+<p>{{ cs|length }} institutions. Type to narrow the list.</p>
+<form class="search" onsubmit="return false" style="padding:0 0 .8rem">
+<input id="q" type="search" placeholder="College name or city" aria-label="Filter colleges" style="border:1px solid #999">
+</form>
+<ul class="links cols" id="list">
+{% for c in cs %}{{ m.college_li(c) }}{% endfor %}
+</ul>
+<p id="none" hidden>No college matches. Try part of the name, or the city.</p>
+<script>
+(function () {
+  var q = document.getElementById("q"), items = document.querySelectorAll("#list li"), none = document.getElementById("none");
+  function run() {
+    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
+    items.forEach(function (li) {
+      var t = li.textContent.toLowerCase(), ok = words.every(function (w) { return t.indexOf(w) >= 0; });
+      li.hidden = !ok; if (ok) shown++;
+    });
+    none.hidden = shown > 0;
+  }
+  q.value = new URLSearchParams(location.search).get("q") || "";
+  q.addEventListener("input", run); run();
+})();
+</script>
+{% endblock %}

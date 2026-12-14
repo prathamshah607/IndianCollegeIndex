@@ -1,4 +1,4 @@
-NIRF 2021 University - parser v0.10 - 2026-12-14 15:38
+NIRF 2021 University - parser v0.11 - 2026-12-14 19:41
 PDFs: 100   parsed with no PARSE problems: 100   crashes: 0
 PARSE issues: 0   DATA flags: 0   NOTES: 57
 
@@ -28,7 +28,7 @@ Every section heading found, and in how many PDFs:
 IR-O-I-1110  Dr. D. Y. Patil Vidyapeeth  | 284 fields in 16 sections
 IR-O-I-1280  Maharshi Dayanand University  | 404 fields in 19 sections
 IR-O-I-1357  University of Madras  | 152 fields in 13 sections
-IR-O-I-1361  Bharati Vidyapeeth  | 325 fields in 17 sections
+IR-O-I-1361  Bharati Vidyapeeth  | 326 fields in 17 sections
 IR-O-I-1441  Saveetha Institute of Medical and Technical Sciences  | 281 fields in 16 sections
 IR-O-I-1480  Thapar Institute of Engineering and Technology  | 236 fields in 15 sections
 IR-O-I-1486  Sri Ramachandra Institute of Higher Education and Research  | 404 fields in 19 sections
@@ -37,7 +37,7 @@ IR-O-U-0006  Andhra University, Visakhapatnam  | 326 fields in 17 sections
 IR-O-U-0011  Gandhi Institute of Technology and Management  | 326 fields in 17 sections
 IR-O-U-0014  International Institute of Information Technology Hyderabad  | 197 fields in 14 sections
 IR-O-U-0020  Koneru Lakshmaiah Education Foundation University (K L College of Engineering)  | 152 fields in 13 sections
-IR-O-U-0027  Osmania University  | 282 fields in 16 sections
+IR-O-U-0027  Osmania University  | 283 fields in 16 sections
 IR-O-U-0037  Sri Venkateswara University  | 283 fields in 16 sections
     NOTE: UG [3 Years Program(s)] batch 2015-16: no placements reported (124 graduated)
     NOTE: UG [3 Years Program(s)] batch 2016-17: no placements reported (125 graduated)
@@ -105,7 +105,7 @@ IR-O-U-0262  Mahatma Gandhi University  | 191 fields in 14 sections
     NOTE: UG [5 Years Program(s)] batch 2015-16: no placements reported (24 graduated)
 IR-O-U-0295  Datta Meghe Institute of Medical Sciences  | 293 fields in 16 sections
 IR-O-U-0298  Dr. Babasaheb Ambedkar Marathwada University  | 287 fields in 16 sections
-IR-O-U-0304  Homi Bhabha National Institute  | 227 fields in 15 sections
+IR-O-U-0304  Homi Bhabha National Institute  | 230 fields in 15 sections
     NOTE: PG-Integrated [5 Years Program(s)] batch 2014-15: no placements reported (88 graduated)
     NOTE: PG-Integrated [5 Years Program(s)] batch 2015-16: no placements reported (72 graduated)
 IR-O-U-0308  Institute of Chemical Technology  | 191 fields in 14 sections
@@ -162,7 +162,7 @@ IR-O-U-0474  Sathyabama Institute of Science and Technology  | 287 fields in 16 
 IR-O-U-0476  Shanmugha Arts Science Technology & Research Academy  | 277 fields in 16 sections
 IR-O-U-0490  Vellore Institute of Technology  | 281 fields in 16 sections
 IR-O-U-0496  Aligarh Muslim University  | 326 fields in 17 sections
-IR-O-U-0497  Amity University  | 364 fields in 18 sections
+IR-O-U-0497  Amity University  | 365 fields in 18 sections
 IR-O-U-0498  Babasheb Bhimrao Ambedkar University  | 326 fields in 17 sections
 IR-O-U-0500  Banaras Hindu University  | 283 fields in 16 sections
 IR-O-U-0507  Dayalbagh Educational Institute  | 277 fields in 16 sections

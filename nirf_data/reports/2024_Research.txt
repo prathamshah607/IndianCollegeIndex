@@ -1,4 +1,4 @@
-NIRF 2024 Research - parser v0.10 - 2026-12-14 15:38
+NIRF 2024 Research - parser v0.11 - 2026-12-14 19:41
 PDFs: 50   parsed with no PARSE problems: 50   crashes: 0
 PARSE issues: 0   DATA flags: 1   NOTES: 23
 
@@ -24,7 +24,7 @@ Every section heading found, and in how many PDFs:
      1/50  ph.d (student pursuing doctoral program till 2022-23)
 
 IR-R-I-1074  Indian Institute of Technology Delhi  | 190 fields in 13 sections
-IR-R-I-1075  Indian Institute of Technology Kanpur  | 142 fields in 12 sections
+IR-R-I-1075  Indian Institute of Technology Kanpur  | 145 fields in 12 sections
 IR-R-I-1441  Saveetha Institute of Medical and Technical Sciences  | 274 fields in 15 sections
 IR-R-I-1480  Thapar Institute of Engineering and Technology (Deemed-to-be-university)  | 184 fields in 13 sections
 IR-R-N-15  All India Institute of Medical Sciences Delhi  | 358 fields in 17 sections
@@ -34,7 +34,7 @@ IR-R-N-15  All India Institute of Medical Sciences Delhi  | 358 fields in 17 sec
 IR-R-U-0013  Indian Institute of Technology Hyderabad  | 190 fields in 13 sections
 IR-R-U-0042  University of Hyderabad  | 223 fields in 14 sections
     NOTE: PG [3 Years Program(s)] batch 2020-21: no placements reported (13 graduated)
-IR-R-U-0053  Indian Institute of Technology Guwahati  | 142 fields in 12 sections
+IR-R-U-0053  Indian Institute of Technology Guwahati  | 145 fields in 12 sections
 IR-R-U-0078  Panjab University  | 358 fields in 17 sections
 IR-R-U-0101  Indian Agricultural Research Institute  | 145 fields in 12 sections
 IR-R-U-0108  Jamia Millia Islamia  | 235 fields in 14 sections
@@ -59,15 +59,15 @@ IR-R-U-0306  Indian Institute of Technology Bombay  | 190 fields in 13 sections
 IR-R-U-0308  Institute of Chemical Technology  | 184 fields in 13 sections
 IR-R-U-0330  Tata Institute of Fundamental Research  | 145 fields in 12 sections
     NOTE: PG [3 Years Program(s)] batch 2020-21: no placements reported (8 graduated)
-IR-R-U-0356  Kalinga Institute of Industrial Technology  | 318 fields in 16 sections
+IR-R-U-0356  Kalinga Institute of Industrial Technology  | 319 fields in 16 sections
 IR-R-U-0357  National Institute of Technology Rourkela  | 229 fields in 14 sections
     NOTE: UG [4 Years Program(s)] batch 2019-20: admitted 1007 vs sanctioned intake 781
 IR-R-U-0363  Siksha `O` Anusandhan  | 358 fields in 17 sections
 IR-R-U-0377  Indian Institute of Science Education and Research Mohali  | 106 fields in 11 sections
 IR-R-U-0378  Indian Institute of Technology Ropar  | 184 fields in 13 sections
-IR-R-U-0379  Lovely Professional University  | 357 fields in 17 sections
+IR-R-U-0379  Lovely Professional University  | 358 fields in 17 sections
 IR-R-U-0391  Birla Institute of Technology and Science, Pilani  | 145 fields in 12 sections
-IR-R-U-0436  Amrita Vishwa Vidyapeetham  | 357 fields in 17 sections
+IR-R-U-0436  Amrita Vishwa Vidyapeetham  | 358 fields in 17 sections
     NOTE: UG [3 Years Program(s)] batch 2020-21: admitted 1058 vs sanctioned intake 700
     NOTE: UG [5 Years Program(s)] batch 2018-19: admitted 220 vs sanctioned intake 160
 IR-R-U-0439  Anna University  | 229 fields in 14 sections
@@ -75,7 +75,7 @@ IR-R-U-0447  Bharathiar University  | 145 fields in 12 sections
 IR-R-U-0448  Bharathidasan University  | 223 fields in 14 sections
 IR-R-U-0456  Indian Institute of Technology Madras  | 274 fields in 15 sections
 IR-R-U-0467  National Institute of Technology Tiruchirappalli  | 231 fields in 14 sections
-IR-R-U-0473  S.R.M. Institute of Science and Technology  | 355 fields in 17 sections
+IR-R-U-0473  S.R.M. Institute of Science and Technology  | 358 fields in 17 sections
 IR-R-U-0490  Vellore Institute of Technology  | 313 fields in 16 sections
     NOTE: UG [3 Years Program(s)] batch 2020-21: admitted 1113 vs sanctioned intake 860
     NOTE: PG [1 Years Program(s)] batch 2020-21: no placements reported (8 graduated)

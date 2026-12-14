@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "JAMIA MILLIA ISLAMIA-NEW DELHI",
  "nirf_id": "IR-B-U-0108",
  "ranking_year": 2025,
@@ -184,6 +184,26 @@
   "Details of Waste generated, recycled and reused | Amount of Biogas generated from the Food Waste (in KWH) | 2022-23": 0.11,
   "Details of Waste generated, recycled and reused | Amount of Biogas generated from the Food Waste (in KWH) | 2021-22": 0.12,
   "Faculty Details | Number of faculty members entered | value": 742
+ },
+ "words": {
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2023-24": "Ninety Three Crore Sixty Six Lac Sixty Seven Thousand Four Hundred Sixteen",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2022-23": "Seventy Eight Crore Thirty Nine Lac Eighty Eight Thousand Three Hundred Ninety Three",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2021-22": "Seventy Seven Crore Ninety Three Lac Forty Nine Thousand Four Hundred Seventy Three",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2023-24": "Eighteen Crore Seventy Three Lac Fifty Seven Thousand One Hundred Nine",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2022-23": "Thirteen Crore Ninety Three Lac Eight Hundred Ninety",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2021-22": "Fourteen Crore Fifty Six Lac Twenty Eight Thousand One Hundred Forty Two"
+ },
+ "printed": {
+  "Sanctioned (Approved) Intake | UG [3 Years Program(s)] | 2020-21": "-",
+  "Sanctioned (Approved) Intake | UG [3 Years Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | UG [3 Years Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | UG [5 Years Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2021-22": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2020-21": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2018-19": "-"
  },
  "parse_issues": []
 }

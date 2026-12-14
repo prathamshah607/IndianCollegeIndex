@@ -1,4 +1,4 @@
-NIRF 2024 Medical - parser v0.10 - 2026-12-14 15:38
+NIRF 2024 Medical - parser v0.11 - 2026-12-14 19:41
 PDFs: 50   parsed with no PARSE problems: 50   crashes: 0
 PARSE issues: 0   DATA flags: 0   NOTES: 13
 
@@ -27,14 +27,14 @@ IR-D-C-29442  Govt. Medical College & Hospital  | 145 fields in 11 sections
     NOTE: UG [5 Years Program(s)] batch 2016-17: no placements reported (100 graduated)
     NOTE: UG [5 Years Program(s)] batch 2017-18: no placements reported (100 graduated)
 IR-D-C-30588  Osmania Medical College  | 184 fields in 12 sections
-IR-D-C-30767  Pandit Bhagwat Dayal Sharma University of Health Sciences  | 183 fields in 12 sections
+IR-D-C-30767  Pandit Bhagwat Dayal Sharma University of Health Sciences  | 184 fields in 12 sections
     NOTE: PG [2 Years Program(s)] batch 2019-20: no placements reported (12 graduated)
 IR-D-C-32922  Vardhman Mahavir Medical College & Safdarjung Hospital  | 145 fields in 11 sections
 IR-D-C-35009  JSS Medical College, Mysore  | 184 fields in 12 sections
 IR-D-C-40345  M. S. Ramaiah Medical College  | 145 fields in 11 sections
-IR-D-C-40453  St. John's Medical College  | 183 fields in 12 sections
+IR-D-C-40453  St. John's Medical College  | 184 fields in 12 sections
 IR-D-C-45515  PSG Institute of Medical Sciences and Research  | 184 fields in 12 sections
-IR-D-C-45654  Christian Medical College  | 183 fields in 12 sections
+IR-D-C-45654  Christian Medical College  | 184 fields in 12 sections
 IR-D-C-47762  Mahatma Gandhi Medical College and Research Institute  | 145 fields in 11 sections
 IR-D-C-48124  Government Medical College, Thiruvananthapuram  | 145 fields in 11 sections
 IR-D-C-49008  Madras Medical College and Government General Hospital, Chennai  | 184 fields in 12 sections
@@ -61,10 +61,10 @@ IR-D-U-0107  Jamia Hamdard  | 184 fields in 12 sections
 IR-D-U-0168  Maharishi Markandeshwar (Deemed to be University)  | 145 fields in 11 sections
 IR-D-U-0236  National Institute of Mental Health and Neuro Sciences, Bangalore  | 139 fields in 11 sections
 IR-D-U-0266  Sree Chitra Tirunal Institute for Medical Sciences and Technology, Thiruvananthapuram  | 139 fields in 11 sections
-IR-D-U-0295  Datta Meghe Institute of Higher Education and Research  | 144 fields in 11 sections
+IR-D-U-0295  Datta Meghe Institute of Higher Education and Research  | 145 fields in 11 sections
 IR-D-U-0356  Kalinga Institute of Industrial Technology  | 145 fields in 11 sections
 IR-D-U-0363  Siksha `O` Anusandhan  | 145 fields in 11 sections
-IR-D-U-0368  Jawaharlal Institute of Post Graduate Medical Education and Research  | 183 fields in 12 sections
+IR-D-U-0368  Jawaharlal Institute of Post Graduate Medical Education and Research  | 184 fields in 12 sections
 IR-D-U-0436  Amrita Vishwa Vidyapeetham  | 145 fields in 11 sections
 IR-D-U-0473  S.R.M. Institute of Science and Technology  | 145 fields in 11 sections
 IR-D-U-0496  Aligarh Muslim University  | 184 fields in 12 sections

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="/static/vendor/maplibre-gl.css">{% endblock %}
+{% block main %}
+<h1>Map of colleges</h1>
+<p>{{ n_points | indian }} colleges. Tap a circle to zoom in, a dot to see the college.</p>
+<div class="map-tools">
+<select id="subject" aria-label="Subject"><option value="">All subjects</option>
+{% for cat, (slug, name, about), latest in cats %}<option value="{{ slug }}">{{ name }}</option>{% endfor %}
+</select>
+<button class="go" id="near" type="button">Near me</button>
+</div>
+<p class="legend"><span><i class="dot"></i> On the campus</span> <span><i class="dot hollow"></i> Not exact: district or town</span></p>
+<div id="map" role="region" aria-label="Map of colleges"></div>
+<div id="nearby"></div>
+<p class="source">{{ n.campus | indian }} dots are on the campus. {{ n.district | indian }} are at the centre of the
+college's district, as recorded by AISHE (Ministry of Education), which can be far from the campus.
+{{ n.city | indian }} with no district found are at the town centre. Locations from OpenStreetMap (via Nominatim) and
+GeoNames (via Open-Meteo). "Near me" uses your phone's location only inside your browser; it is never sent
+anywhere.</p>
+<noscript><p>The map needs JavaScript. You can also <a href="/states/">browse colleges by state</a>.</p></noscript>
+<script src="/static/vendor/maplibre-gl.js" defer></script>
+<script src="/static/map.js" defer></script>
+{% endblock %}

@@ -1,4 +1,4 @@
-NIRF 2020 Overall - parser v0.10 - 2026-12-14 15:38
+NIRF 2020 Overall - parser v0.11 - 2026-12-14 19:41
 PDFs: 101   parsed with no PARSE problems: 101   crashes: 0
 PARSE issues: 0   DATA flags: 0   NOTES: 79
 
@@ -39,7 +39,7 @@ IR-O-U-0013  Indian Institute of Technology Hyderabad  | 204 fields in 10 sectio
     NOTE: PG [1 Years Program(s)] batch 2018-19: no placements reported (2 graduated)
 IR-O-U-0020  Koneru Lakshmaiah Education Foundation University  | 120 fields in 8 sections
 IR-O-U-0025  National Institute of Technology Warangal  | 165 fields in 9 sections
-IR-O-U-0027  Osmania University  | 250 fields in 11 sections
+IR-O-U-0027  Osmania University  | 251 fields in 11 sections
 IR-O-U-0037  Sri Venkateswara University  | 251 fields in 11 sections
     NOTE: UG [3 Years Program(s)] batch 2014-15: no placements reported (92 graduated)
     NOTE: UG [3 Years Program(s)] batch 2015-16: no placements reported (124 graduated)
@@ -50,7 +50,7 @@ IR-O-U-0052  Gauhati University  | 333 fields in 13 sections
     NOTE: UG [3 Years Program(s)] batch 2015-16: no placements reported (97 graduated)
     NOTE: UG [5 Years Program(s)] batch 2012-13: no placements reported (49 graduated)
     NOTE: UG [5 Years Program(s)] batch 2013-14: no placements reported (45 graduated)
-IR-O-U-0053  Indian Institute of Technology Guwahati  | 117 fields in 8 sections
+IR-O-U-0053  Indian Institute of Technology Guwahati  | 120 fields in 8 sections
 IR-O-U-0055  National Institute of Technology Silchar  | 120 fields in 8 sections
 IR-O-U-0056  Tezpur University  | 288 fields in 12 sections
     NOTE: PG [1 Years Program(s)] batch 2018-19: no placements reported (13 graduated)
@@ -117,7 +117,7 @@ IR-O-U-0262  Mahatma Gandhi University  | 204 fields in 10 sections
 IR-O-U-0272  Indian Institute of Science Education & Research Bhopal  | 126 fields in 8 sections
 IR-O-U-0273  Indian Institute of Technology Indore  | 120 fields in 8 sections
 IR-O-U-0295  Datta Meghe Institute of Medical Sciences  | 255 fields in 11 sections
-IR-O-U-0304  Homi Bhabha National Institute  | 195 fields in 10 sections
+IR-O-U-0304  Homi Bhabha National Institute  | 198 fields in 10 sections
     NOTE: PG-Integrated [5 Years Program(s)] batch 2012-13: no placements reported (48 graduated)
     NOTE: PG-Integrated [5 Years Program(s)] batch 2014-15: no placements reported (88 graduated)
 IR-O-U-0305  Indian Institute of Science Education & Research Pune  | 81 fields in 7 sections
@@ -185,7 +185,7 @@ IR-O-U-0500  Banaras Hindu University  | 251 fields in 11 sections
 IR-O-U-0523  King George`s Medical University  | 251 fields in 11 sections
     NOTE: UG [5 Years Program(s)] batch 2014-15: no placements reported (198 graduated)
 IR-O-U-0530  Motilal Nehru National Institute of Technology  | 165 fields in 9 sections
-IR-O-U-0560  Indian Institute of Technology Roorkee  | 201 fields in 10 sections
+IR-O-U-0560  Indian Institute of Technology Roorkee  | 204 fields in 10 sections
 IR-O-U-0570  Calcutta University  | 333 fields in 13 sections
 IR-O-U-0572  Indian Institute of Science Education & Research Kolkata  | 120 fields in 8 sections
     NOTE: PG [2 Years Program(s)] batch 2017-18: no placements reported (3 graduated)

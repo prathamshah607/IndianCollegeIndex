@@ -1,4 +1,4 @@
-NIRF 2022 Engineering - parser v0.10 - 2026-12-14 15:38
+NIRF 2022 Engineering - parser v0.11 - 2026-12-14 19:41
 PDFs: 200   parsed with no PARSE problems: 200   crashes: 0
 PARSE issues: 0   DATA flags: 0   NOTES: 13
 
@@ -87,7 +87,7 @@ IR-E-C-7252  Manipal Institute of Technology  | 139 fields in 11 sections
     NOTE: UG [4 Years Program(s)] batch 2017-18: admitted 2297 vs sanctioned intake 1860
 IR-E-I-1015  Vishwakarma Institute of Technology  | 139 fields in 11 sections
 IR-E-I-1074  Indian Institute of Technology, Delhi  | 184 fields in 12 sections
-IR-E-I-1075  Indian Institute of Technology Kanpur  | 136 fields in 11 sections
+IR-E-I-1075  Indian Institute of Technology Kanpur  | 139 fields in 11 sections
 IR-E-I-1093  Noida Institute of Engineering & Technology  | 139 fields in 11 sections
 IR-E-I-1356  Rabindranath Tagore University  | 139 fields in 11 sections
 IR-E-I-1441  Saveetha Institute of Medical and Technical Sciences  | 139 fields in 11 sections
@@ -129,7 +129,7 @@ IR-E-U-0155  Amity University Haryana, Gurgaon  | 178 fields in 12 sections
 IR-E-U-0163  The Northcap University  | 139 fields in 11 sections
 IR-E-U-0168  Maharishi Markandeshwar  | 139 fields in 11 sections
 IR-E-U-0169  Manav Rachna International Institute of Research & Studies  | 139 fields in 11 sections
-IR-E-U-0172  National Institute of Technology Kurukshetra  | 136 fields in 11 sections
+IR-E-U-0172  National Institute of Technology Kurukshetra  | 139 fields in 11 sections
 IR-E-U-0175  J. C. Bose University of Science and Technology, YMCA  | 139 fields in 11 sections
 IR-E-U-0184  Indian Institute of Technology, Mandi  | 184 fields in 12 sections
 IR-E-U-0186  Jaypee University of Information Technology  | 178 fields in 12 sections
@@ -152,7 +152,7 @@ IR-E-U-0273  Indian Institute of Technology Indore  | 139 fields in 11 sections
 IR-E-U-0284  Maulana Azad National Institute of Technology  | 139 fields in 11 sections
 IR-E-U-0286  Pandit Dwarka Prasad Mishra Indian Institute of Information Technology, Design and Manufacturing (IIITDM) Jabalpur  | 139 fields in 11 sections
 IR-E-U-0297  Defence Institute of Advanced Technology  | 94 fields in 10 sections
-IR-E-U-0306  Indian Institute of Technology, Bombay  | 181 fields in 12 sections
+IR-E-U-0306  Indian Institute of Technology, Bombay  | 184 fields in 12 sections
     NOTE: UG [5 Years Program(s)] batch 2014-15: admitted 190 vs sanctioned intake 154
 IR-E-U-0308  Institute of Chemical Technology  | 178 fields in 12 sections
 IR-E-U-0334  Visvesvaraya National Institute of Technology, Nagpur  | 139 fields in 11 sections

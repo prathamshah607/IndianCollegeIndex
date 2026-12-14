@@ -1,4 +1,4 @@
-NIRF 2024 Agriculture - parser v0.10 - 2026-12-14 15:38
+NIRF 2024 Agriculture - parser v0.11 - 2026-12-14 19:41
 PDFs: 40   parsed with no PARSE problems: 40   crashes: 0
 PARSE issues: 0   DATA flags: 0   NOTES: 7
 

@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "Indian Agricultural Research Institute",
  "nirf_id": "IR-B-U-0101",
  "ranking_year": 2025,
@@ -148,6 +148,22 @@
   "Details of Waste generated, recycled and reused | Amount of Biogas generated from the Food Waste (in KWH) | 2022-23": 0,
   "Details of Waste generated, recycled and reused | Amount of Biogas generated from the Food Waste (in KWH) | 2021-22": 0,
   "Faculty Details | Number of faculty members entered | value": 561
+ },
+ "words": {
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2023-24": "Two hundred six crores Eighty three lakhs ninety two thousand and sixty one",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2022-23": "One Hundred fifty three crores twelve lakhs twenty five thousand",
+  "Sponsored Research Details | Total Amount Received (Amount in Rupees) | 2021-22": "One Hundred Thirty Nine Crore Thirty Four Lakh Two Thousand Nine Hundred Twenty One",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2023-24": "Fifty seven crores sixty six lakhs ninety one thousand five hundred sixty four",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2022-23": "Eighty crores nineteen lakh four thousand two hundred and seventy seven",
+  "Consultancy Project Details | Total Amount Received (Amount in Rupees) | 2021-22": "Seven Crore Seventy One Lakh Thirty Three Thousand"
+ },
+ "printed": {
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2021-22": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2020-21": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2018-19": "-"
  },
  "parse_issues": []
 }

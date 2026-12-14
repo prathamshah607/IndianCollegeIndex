@@ -11,7 +11,16 @@ Years inside the section heading ("Ph.D (... till 2018-19)") are replaced too; t
 year, so they are not kept as a period. Case and spacing are ignored. Reworded fields are merged with
 RENAMES below (old wording -> current wording), applied after the year is taken out.
 
-Only values that exist are stored: a field a filing did not report has no row.
+Only cells the college filled in are stored: a field a filing did not report has no row. A cell filled with
+"-", "NA" or "Nil" has a row with an empty value and that text in `printed`.
+
+Amounts are often printed twice, as digits and in words ("8400000(Eight Lakh Forty Thousand)"). The value is the
+digits; the words are kept in `words`, the number they spell in `words_value`, and `words_check` compares them:
+  agree          the same amount
+  differ         different, but within 5x of each other (usually a word left out)
+  differ widely  5x apart or more (e.g. 84 lakh in digits, 8.4 lakh in words): one of the two is a typo
+  unreadable     the words could not be read as a number (nothing is guessed)
+Neither side is corrected: the dataset shows both, as the college printed them.
 
 Every value carries `verified` (from nirf_data/accuracy/, see check/check_second_extraction.py):
   read twice         a second, independent reader (pdftotext -layout) found the same value in the same row/column
@@ -19,6 +28,7 @@ Every value carries `verified` (from nirf_data/accuracy/, see check/check_second
   single-read        found in its PDF section (check/check_accuracy.py) but the second reader could not place it
   computed summary   count/median the parser computed from a list of people (never printed as such)
   not checked        the check results are missing or older than the parsed files: re-run the checks
+  no value           the cell held "-", "NA" or "Nil" (see `printed`)
 
 Writes:
   dataset/long.csv        one row per value: nirf_id, inst_key, ranking_year, category, field, period, value
@@ -35,6 +45,7 @@ Writes:
 """
 import csv
 import json
+import math
 import gzip
 import re
 import shutil
@@ -42,6 +53,9 @@ import sqlite3
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from parse_nirf import words_to_number  # noqa: E402
 
 YEAR = re.compile(r"(?<!\d)((?:19|20)\d\d)(?:\s*-\s*(\d{2,4}))?(?!\d)")
 
@@ -103,6 +117,26 @@ LIST_SECTIONS = {
     "new programs developed",
     "vocational certificate courses",
 }
+
+
+def words_check(v, words):
+    """(words_value, words_check) for a value printed with its amount in words; ("", "") when there are none."""
+    if not words or not isinstance(v, (int, float)):
+        return "", ""
+    w = words_to_number(words)
+    if w is None:
+        return "", "unreadable"
+    if abs(w - v) < 1:
+        return w, "agree"
+    if v == 0 or w == 0:
+        return w, "differ widely"
+    return w, "differ widely" if abs(math.log10(abs(v) / abs(w))) >= math.log10(5) else "differ"
+
+
+# Personal contact details in list tables are not published (decided 14 Dec 2026): the FDP lists' "Contact Details
+# of (PC)" column (addresses, phone numbers, e-mails of programme coordinators). Names stay.
+DROP_LIST_COLUMNS = re.compile(r"^contact details", re.I)
+PHONE = re.compile(r"\s*(?:\+?91[\s-]?)?(?<!\d)[6-9]\d{9}(?!\d)")    # an Indian mobile number glued to a name
 
 
 def note(field):
@@ -168,7 +202,9 @@ def main(root):
     out.mkdir(exist_ok=True)
     VERIFIED, VERIFIED_DEFAULT = load_verification(root)
 
-    def verified(nid, year, category, key):
+    def verified(nid, year, category, key, v=0):
+        if v is None:
+            return "no value"              # "-", "NA" or "Nil": nothing to verify but the printed text
         if " | roster | " in key:
             return "computed summary"      # count/median the parser computed from a list of people; not printed
         return VERIFIED.get((nid, year, category, key), VERIFIED_DEFAULT)
@@ -177,21 +213,30 @@ def main(root):
     subs, fields, display, spelled = [], {}, defaultdict(Counter), {}
     fyears, freport = defaultdict(set), Counter()
     wide_cols = defaultdict(dict)  # ranking year -> {printed key: None}, in first-seen order
+    dropped = 0                    # contact details left out of lists (DROP_LIST_COLUMNS, PHONE)
     for f in sorted((root / "parsed").rglob("*.json")):
         rec = json.loads(f.read_text(encoding="utf-8"))
         year, category = rec["ranking_year"], f.parent.name
         vals, seen_here, items, item_no = [], set(), [], {}
         nid = rec["nirf_id"] or f.stem
+        words, printed = rec.get("words", {}), rec.get("printed", {})
         for k, v in rec["fields"].items():
-            if v is None or v == "":
+            if (v is None or v == "") and k not in printed:
                 continue
+            extra = (printed.get(k, ""), words.get(k, ""), *words_check(v, words.get(k)))
             parts = k.split(" | ")
             if len(parts) > 3:  # a row label containing " | " ("AUTO K | VAREESH PRATAP"); columns never do
                 parts = [parts[0], " | ".join(parts[1:-1]), parts[-1]]
             sec = re.sub(r"\s+", " ", parts[0]).strip().casefold()
             if sec in LIST_SECTIONS and len(parts) == 3 and parts[1] != "roster":   # roster summaries stay fields
+                if DROP_LIST_COLUMNS.match(parts[2].strip()):
+                    dropped += 1
+                    continue
+                if isinstance(v, str) and re.search(r"coordinator|name", parts[2], re.I) and PHONE.search(v):
+                    v = PHONE.sub("", v).strip()
+                    dropped += 1
                 no = item_no.setdefault((sec, parts[1]), sum(1 for x in item_no if x[0] == sec) + 1)
-                items.append((parts[0], no, parts[1], parts[2], v, verified(nid, year, category, k)))
+                items.append((parts[0], no, parts[1], parts[2], v, verified(nid, year, category, k, v), *extra))
                 continue
             field, period = split_key(k)
             field = basis(field, year)
@@ -200,7 +245,7 @@ def main(root):
             display[field][YEAR.sub("{AY}", k)] += 1
             fyears[field].add(year)
             seen_here.add(field)
-            vals.append((field, period, v, verified(nid, year, category, k)))
+            vals.append((field, period, v, verified(nid, year, category, k, v), *extra))
             wide_cols[year].setdefault(k, None)
         freport.update(seen_here)
         subs.append({"nirf_id": nid, "inst_key": nid.split("-", 2)[2], "institute": rec["institute"],
@@ -216,18 +261,21 @@ def main(root):
 
     with (out / "long.csv").open("w", newline="", encoding="utf-8-sig") as fh:
         w = csv.writer(fh)
-        w.writerow(["nirf_id", "inst_key", "ranking_year", "category", "field", "period", "value", "verified"])
+        w.writerow(["nirf_id", "inst_key", "ranking_year", "category", "field", "period", "value", "verified",
+                    "printed", "words", "words_value", "words_check"])
         for s in subs:
-            for field, period, v, ver in s["vals"]:
-                w.writerow([s["nirf_id"], s["inst_key"], s["ranking_year"], s["category"], field, period, v, ver])
+            for field, period, v, ver, *x in s["vals"]:
+                w.writerow([s["nirf_id"], s["inst_key"], s["ranking_year"], s["category"], field, period,
+                            "" if v is None else v, ver, *x])
 
     with (out / "lists.csv").open("w", newline="", encoding="utf-8-sig") as fh:
         w = csv.writer(fh)
         w.writerow(["nirf_id", "inst_key", "ranking_year", "category", "list", "item_no", "item", "column", "value",
-                    "verified"])
+                    "verified", "printed", "words", "words_value", "words_check"])
         for s in subs:
-            for sec, no, item, col, v, ver in s["items"]:
-                w.writerow([s["nirf_id"], s["inst_key"], s["ranking_year"], s["category"], sec, no, item, col, v, ver])
+            for sec, no, item, col, v, ver, *x in s["items"]:
+                w.writerow([s["nirf_id"], s["inst_key"], s["ranking_year"], s["category"], sec, no, item, col,
+                            "" if v is None else v, ver, *x])
 
     order = sorted(fields, key=fields.get)
     with (out / "fields.csv").open("w", newline="", encoding="utf-8-sig") as fh:
@@ -256,9 +304,11 @@ def main(root):
     CREATE TABLE fields (id INTEGER PRIMARY KEY, field TEXT UNIQUE, section TEXT, row TEXT, col TEXT,
                          ranking_years TEXT, filings_reporting INT, as_printed TEXT, note TEXT);
     CREATE TABLE vals (submission_id INT REFERENCES submissions(id), field_id INT REFERENCES fields(id),
-                       period TEXT, num REAL, text TEXT, verified TEXT);
+                       period TEXT, num REAL, text TEXT, verified TEXT,
+                       printed TEXT, words TEXT, words_value REAL, words_check TEXT);
     CREATE TABLE lists (submission_id INT REFERENCES submissions(id), list TEXT, item_no INT, item TEXT,
-                        col TEXT, num REAL, text TEXT, verified TEXT);
+                        col TEXT, num REAL, text TEXT, verified TEXT,
+                        printed TEXT, words TEXT, words_value REAL, words_check TEXT);
     """)
     con.executemany("INSERT INTO fields VALUES (?,?,?,?,?,?,?,?,?)",
                     [(fields[c] + 1, c, *(c.split(" | ", 2) + ["", ""])[:3],
@@ -266,12 +316,14 @@ def main(root):
                      for c in order])
     for sid, s in enumerate(subs, 1):
         con.execute("INSERT INTO submissions VALUES (?,?,?,?,?,?,?)", [sid] + [s[m] for m in meta])
-        con.executemany("INSERT INTO vals VALUES (?,?,?,?,?,?)",
+        con.executemany("INSERT INTO vals VALUES (?,?,?,?,?,?,?,?,?,?)",
                         [(sid, fields[f] + 1, p, v if isinstance(v, (int, float)) else None,
-                          v if isinstance(v, str) else None, ver) for f, p, v, ver in s["vals"]])
-        con.executemany("INSERT INTO lists VALUES (?,?,?,?,?,?,?,?)",
+                          v if isinstance(v, str) else None, ver, *[x or None for x in xs])
+                         for f, p, v, ver, *xs in s["vals"]])
+        con.executemany("INSERT INTO lists VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
                         [(sid, sec, no, item, col, v if isinstance(v, (int, float)) else None,
-                          v if isinstance(v, str) else None, ver) for sec, no, item, col, v, ver in s["items"]])
+                          v if isinstance(v, str) else None, ver, *[x or None for x in xs])
+                         for sec, no, item, col, v, ver, *xs in s["items"]])
     con.executescript("""
     CREATE INDEX vals_sub ON vals(submission_id);
     CREATE INDEX vals_field ON vals(field_id, period, num);
@@ -295,10 +347,13 @@ def main(root):
     years = Counter(s["ranking_year"] for s in subs)
     print(f"{len(subs)} filings ({', '.join(f'{y}: {n}' for y, n in sorted(years.items()))}), "
           f"{n_vals:,} values, {len(fields)} fields, {n_items:,} list values -> {out}")
-    ver = Counter(x[-1] for s in subs for x in s["vals"] + s["items"])
+    ver = Counter(x[3] for s in subs for x in s["vals"]) + Counter(x[5] for s in subs for x in s["items"])
+    wc = Counter(x[-1] for s in subs for x in s["vals"] + s["items"] if x[-1])
+    print("amounts in words: " + ", ".join(f"{k} {n:,}" for k, n in wc.most_common()))
     print("verification: " + ", ".join(f"{k} {n:,}" for k, n in ver.most_common()))
     for name in ("long.csv", "lists.csv", "nirf.sqlite"):
         compress(out / name)
+    print(f"contact details left out of lists: {dropped:,} cells")
     print("compressed: long.csv.gz, lists.csv.gz, nirf.sqlite.gz")
 
 

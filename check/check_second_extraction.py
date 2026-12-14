@@ -48,9 +48,12 @@ def is_other(sec):
 
 
 NULLS = {"", "-", "--", "na", "n/a", "nil", "none", "not applicable"}
-YEARLIKE = re.compile(r"^(19|20)\d{2}(-\d{2,4})?$")
-LEAD = re.compile(r"^-?\d+(?:\.\d+)?(?=$|\s*\(|\s)")   # a number only if followed by end, space or "(":
-                                                          # "2020-12-01" and "100X.VC" are text (as in the parser)
+YEARLIKE = re.compile(r"^(19|20)\d{2}(-\d{2,4})?$")    # layout only: header rows of years
+RANGE = re.compile(r"^(19|20)\d{2}-\d{2,4}$")
+# A cell is a number only when it is nothing but a number, optionally followed by words in brackets.
+# Written separately from parse_nirf.value() on purpose (v0.11): v0.10 copied the parser's rule that a bare
+# 4-digit number is a year, so both readers made the same mistake and "agreed".
+WHOLE = re.compile(r"^(-?\d+(?:\.\d+)?)\s*(?:\(.*)?$", re.S)
 RECORD = re.compile(r"row \d+")
 DATE = re.compile(r"^\d{1,2}[-/.]\d{1,2}[-/.](19|20)\d{2}$")
 
@@ -73,11 +76,11 @@ def cell_value(tok):
     t = tok.strip()
     if t.casefold() in NULLS:
         return None
-    if YEARLIKE.match(t):
+    if RANGE.match(t):
         return t
-    m = LEAD.match(t.replace(",", ""))
+    m = WHOLE.match(t.replace(",", ""))
     if m:
-        n = float(m.group(0))
+        n = float(m.group(1))
         return int(n) if n.is_integer() else n
     return re.sub(r"\s+", " ", t)
 

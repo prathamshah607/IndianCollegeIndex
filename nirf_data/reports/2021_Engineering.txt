@@ -1,4 +1,4 @@
-NIRF 2021 Engineering - parser v0.10 - 2026-12-14 15:38
+NIRF 2021 Engineering - parser v0.11 - 2026-12-14 19:41
 PDFs: 200   parsed with no PARSE problems: 200   crashes: 0
 PARSE issues: 0   DATA flags: 0   NOTES: 20
 
@@ -136,7 +136,7 @@ IR-E-U-0147  Pandit Deendayal Petroleum University  | 139 fields in 11 sections
 IR-E-U-0149  Sardar Vallabhbhai National Institute of Technology  | 139 fields in 11 sections
 IR-E-U-0163  The Northcap University  | 139 fields in 11 sections
 IR-E-U-0169  Manav Rachna International Institute of Research & Studies  | 139 fields in 11 sections
-IR-E-U-0172  National Institute of Technology Kurukshetra  | 136 fields in 11 sections
+IR-E-U-0172  National Institute of Technology Kurukshetra  | 139 fields in 11 sections
 IR-E-U-0175  YMCA University of Science & Tech (Formerely YMCA Institute of Engineering)  | 139 fields in 11 sections
 IR-E-U-0184  Indian Institute of Technology Mandi  | 307 fields in 15 sections
 IR-E-U-0186  Jaypee University of Information Technology  | 178 fields in 12 sections
@@ -193,7 +193,7 @@ IR-E-U-0473  S.R.M. Institute of Science and Technology  | 139 fields in 11 sect
 IR-E-U-0474  Sathyabama Institute of Science and Technology  | 139 fields in 11 sections
 IR-E-U-0476  Shanmugha Arts Science Technology & Research Academy  | 178 fields in 12 sections
 IR-E-U-0489  Vel Tech Rangarajan Dr. Sagunthala R & D Institute of Science and Technology  | 139 fields in 11 sections
-IR-E-U-0490  Vellore Institute of Technology  | 177 fields in 12 sections
+IR-E-U-0490  Vellore Institute of Technology  | 178 fields in 12 sections
 IR-E-U-0491  Vels Institute of Science, Technology & Advanced Studies (VISTAS)  | 139 fields in 11 sections
 IR-E-U-0493  National Institute of Technology Agartala  | 178 fields in 12 sections
     NOTE: PG-Integrated [5 Years Program(s)] batch 2014-15: no placements reported (7 graduated)

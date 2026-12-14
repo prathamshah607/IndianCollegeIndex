@@ -1,6 +1,6 @@
-NIRF 2024 College - parser v0.10 - 2026-12-14 15:38
+NIRF 2024 College - parser v0.11 - 2026-12-14 19:41
 PDFs: 100   parsed with no PARSE problems: 100   crashes: 0
-PARSE issues: 0   DATA flags: 4   NOTES: 38
+PARSE issues: 0   DATA flags: 5   NOTES: 40
 
 Every section heading found, and in how many PDFs:
    100/100  sanctioned (approved) intake
@@ -51,6 +51,7 @@ IR-C-C-36411  Sacred Heart College (Autonomous)  | 100 fields in 8 sections
 IR-C-C-36502  Virudhunagar Hindu Nadars Senthikumara Nadar College  | 100 fields in 8 sections
 IR-C-C-36513  Thiagarajar College  | 100 fields in 8 sections
 IR-C-C-36547  The American College  | 100 fields in 8 sections
+    DATA: UG [3 Years Program(s)]: male 6083 + female 1976 != total 8060
 IR-C-C-36579  Ayya Nadar Janaki Ammal College  | 100 fields in 8 sections
 IR-C-C-39206  S S Jain Subodh P G College, Jaipur  | 139 fields in 9 sections
     NOTE: UG [3 Years Program(s)] batch 2018-19: no placements reported (3123 graduated)
@@ -118,6 +119,7 @@ IR-C-C-6380  Acharya Narendra Dev College  | 145 fields in 9 sections
 IR-C-C-6381  Keshav Mahavidyalya  | 106 fields in 8 sections
 IR-C-C-6385  Kirori Mal College  | 106 fields in 8 sections
     NOTE: UG [3 Years Program(s)] batch 2019-20: admitted 1743 vs sanctioned intake 1324
+    NOTE: UG [3 Years Program(s)] batch 2020-21: admitted 1931 vs sanctioned intake 1506
 IR-C-C-6387  Bhaskaracharya College of Applied Sciences  | 106 fields in 8 sections
 IR-C-C-6391  Maitreyi College  | 145 fields in 9 sections
 IR-C-C-6409  Deshbandhu College  | 100 fields in 8 sections
@@ -141,6 +143,7 @@ IR-C-C-6426  Shaheed Rajguru College of Applied Sciences for Women  | 106 fields
 IR-C-C-6429  Gargi College  | 145 fields in 9 sections
 IR-C-C-6431  Ramanujan College  | 145 fields in 9 sections
 IR-C-C-6432  Dyal Singh College  | 145 fields in 9 sections
+    NOTE: UG [3 Years Program(s)] batch 2018-19: admitted 2088 vs sanctioned intake 1636
     NOTE: PG [2 Years Program(s)] batch 2019-20: no placements reported (20 graduated)
     NOTE: PG [2 Years Program(s)] batch 2021-22: no placements reported (19 graduated)
 IR-C-C-6502  Kanchi Mamunivar Govt. Institute for Postgraduate Studies and Research  | 61 fields in 7 sections

@@ -1,5 +1,5 @@
 {
- "parser_version": "0.10",
+ "parser_version": "0.11",
  "institute": "Indian Institute of Technology Kanpur",
  "nirf_id": "IR-I-I-1075",
  "ranking_year": 2025,
@@ -49,7 +49,7 @@
   "Total Actual Student Strength (Program(s) Offered by your Institution) | UG [4 Years Program(s)] | No. of students who are not receiving full tuition fee reimbursement": 156,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | PG [2 Year Program(s)] | No. of Male Students": 1620,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | PG [2 Year Program(s)] | No. of Female Students": 319,
-  "Total Actual Student Strength (Program(s) Offered by your Institution) | PG [2 Year Program(s)] | Total Students": "1939",
+  "Total Actual Student Strength (Program(s) Offered by your Institution) | PG [2 Year Program(s)] | Total Students": 1939,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | PG [2 Year Program(s)] | Within State (Including male & female)": 753,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | PG [2 Year Program(s)] | Outside State (Including male & female)": 1167,
   "Total Actual Student Strength (Program(s) Offered by your Institution) | PG [2 Year Program(s)] | Outside Country (Including male & female)": 19,
@@ -2580,7 +2580,7 @@
   "FDP | 2023-24 (2) | Program End Date": "2023-11-19",
   "FDP | 2023-24 (3) | Title of Course": "Advanced Course on Multi UAV Communications Technology",
   "FDP | 2023-24 (3) | Program Coordinator(PC)": "Prof. Ketan Rajawat",
-  "FDP | 2023-24 (3) | Contact Details of(PC)": 512259,
+  "FDP | 2023-24 (3) | Contact Details of(PC)": "512259 7337",
   "FDP | 2023-24 (3) | No.of Participants": 14,
   "FDP | 2023-24 (3) | Expenditure": 339000,
   "FDP | 2023-24 (3) | Program Start Date": "2024-01-03",
@@ -2792,14 +2792,14 @@
   "FDP | 2021-22 (14) | Program Coordinator(PC)": "Prof. Amitabha Bandyopadhyay",
   "FDP | 2021-22 (14) | Contact Details of(PC)": 5122594055,
   "FDP | 2021-22 (14) | No.of Participants": 57,
-  "FDP | 2021-22 (14) | Expenditure": "2000",
+  "FDP | 2021-22 (14) | Expenditure": 2000,
   "FDP | 2021-22 (14) | Program Start Date": "2021-10-22",
   "FDP | 2021-22 (14) | Program End Date": "2021-10-22",
   "FDP | 2022-23 (21) | Title of Course": "Opportunities the HII Program can bring to you as a HealthTech Innovator",
   "FDP | 2022-23 (21) | Program Coordinator(PC)": "Prof. Amitabha Bandyopadhyay",
   "FDP | 2022-23 (21) | Contact Details of(PC)": 5122594055,
   "FDP | 2022-23 (21) | No.of Participants": 75,
-  "FDP | 2022-23 (21) | Expenditure": "2000",
+  "FDP | 2022-23 (21) | Expenditure": 2000,
   "FDP | 2022-23 (21) | Program Start Date": "2023-04-03",
   "FDP | 2022-23 (21) | Program End Date": "2023-04-03",
   "FDP | 2022-23 (22) | Title of Course": "Technologies for sustainable future",
@@ -3201,6 +3201,15 @@
   "Academic Courses in Innovation, Entrepreneurship and IPR | 2023-24 (15) | Course Offering Department/Centre/ UnitName": "Management Sciences",
   "Academic Courses in Innovation, Entrepreneurship and IPR | 2023-24 (15) | Total Credit Score": 9,
   "Faculty Details | Number of faculty members entered | value": 610
+ },
+ "words": {},
+ "printed": {
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | UG [4 Years Program(s)] | 2018-19": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2021-22": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2020-21": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2019-20": "-",
+  "Sanctioned (Approved) Intake | PG [2 Year Program(s)] | 2018-19": "-"
  },
  "parse_issues": []
 }

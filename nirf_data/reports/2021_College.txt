@@ -1,6 +1,6 @@
-NIRF 2021 College - parser v0.10 - 2026-12-14 15:38
+NIRF 2021 College - parser v0.11 - 2026-12-14 19:41
 PDFs: 100   parsed with no PARSE problems: 100   crashes: 0
-PARSE issues: 0   DATA flags: 0   NOTES: 66
+PARSE issues: 0   DATA flags: 0   NOTES: 67
 
 Every section heading found, and in how many PDFs:
    100/100  sanctioned (approved) intake
@@ -127,6 +127,7 @@ IR-C-C-6369  Sri Venkateswara College  | 139 fields in 9 sections
     NOTE: PG [2 Years Program(s)] batch 2017-18: no placements reported (120 graduated)
     NOTE: PG [2 Years Program(s)] batch 2018-19: no placements reported (141 graduated)
 IR-C-C-6371  Ramjas College  | 100 fields in 8 sections
+    NOTE: UG [3 Years Program(s)] batch 2016-17: admitted 2007 vs sanctioned intake 1334
     NOTE: PG [2 Years Program(s)] batch 2016-17: no placements reported (268 graduated)
     NOTE: PG [2 Years Program(s)] batch 2017-18: no placements reported (297 graduated)
     NOTE: PG [2 Years Program(s)] batch 2018-19: no placements reported (344 graduated)

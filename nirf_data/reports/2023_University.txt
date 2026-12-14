@@ -1,4 +1,4 @@
-NIRF 2023 University - parser v0.10 - 2026-12-14 15:38
+NIRF 2023 University - parser v0.11 - 2026-12-14 19:41
 PDFs: 100   parsed with no PARSE problems: 100   crashes: 0
 PARSE issues: 0   DATA flags: 0   NOTES: 50
 
@@ -110,7 +110,7 @@ IR-O-U-0341  North Eastern Hill University  | 200 fields in 14 sections
     NOTE: UG [5 Years Program(s)] batch 2016-17: no placements reported (55 graduated)
     NOTE: UG [5 Years Program(s)] batch 2017-18: no placements reported (83 graduated)
 IR-O-U-0345  Mizoram University  | 239 fields in 15 sections
-IR-O-U-0356  Kalinga Institute of Industrial Technology  | 328 fields in 17 sections
+IR-O-U-0356  Kalinga Institute of Industrial Technology  | 329 fields in 17 sections
 IR-O-U-0363  Siksha `O` Anusandhan  | 368 fields in 18 sections
 IR-O-U-0366  Utkal University  | 239 fields in 15 sections
     NOTE: UG [4 Years Program(s)] batch 2016-17: no placements reported (46 graduated)
@@ -152,13 +152,13 @@ IR-O-U-0461  M. G. R. Educational and Research Institute  | 245 fields in 15 sec
 IR-O-U-0463  Madurai Kamaraj University  | 194 fields in 14 sections
 IR-O-U-0464  Manonmaniam Sundaranar University, Tirunelveli  | 149 fields in 13 sections
 IR-O-U-0470  Periyar University  | 200 fields in 14 sections
-IR-O-U-0473  S.R.M. Institute of Science and Technology  | 365 fields in 18 sections
+IR-O-U-0473  S.R.M. Institute of Science and Technology  | 368 fields in 18 sections
 IR-O-U-0474  Sathyabama Institute of Science and Technology  | 290 fields in 16 sections
 IR-O-U-0476  Shanmugha Arts Science Technology & Research Academy  | 280 fields in 16 sections
 IR-O-U-0485  Tamil Nadu Agricultural University  | 152 fields in 13 sections
 IR-O-U-0490  Vellore Institute of Technology  | 293 fields in 16 sections
 IR-O-U-0496  Aligarh Muslim University  | 329 fields in 17 sections
-IR-O-U-0497  Amity University  | 367 fields in 18 sections
+IR-O-U-0497  Amity University  | 368 fields in 18 sections
 IR-O-U-0498  Babasheb Bhimrao Ambedkar University  | 284 fields in 16 sections
 IR-O-U-0500  Banaras Hindu University  | 286 fields in 16 sections
 IR-O-U-0523  King George`s Medical University  | 283 fields in 16 sections
@@ -170,7 +170,7 @@ IR-O-U-0564  UPES  | 323 fields in 17 sections
     NOTE: PG [1 Years Program(s)] batch 2020-21: no placements reported (29 graduated)
     NOTE: PG [1 Years Program(s)] batch 2021-22: no placements reported (74 graduated)
 IR-O-U-0569  The University of Burdwan  | 200 fields in 14 sections
-IR-O-U-0570  Calcutta University  | 365 fields in 18 sections
+IR-O-U-0570  Calcutta University  | 368 fields in 18 sections
 IR-O-U-0575  Jadavpur University  | 245 fields in 15 sections
 IR-O-U-0589  Visva Bharati  | 274 fields in 16 sections
 IR-O-U-0642  Shiv Nadar University  | 194 fields in 14 sections

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Download the data</h1>
+<p>The full dataset is free under the Open Database License (ODbL 1.0): use it, share it and build on it, with
+credit to this site, and share adapted versions under the same licence.</p>
+<ul>
+<li>{{ n_filings | indian }} filings, {{ years[0] }}–{{ years[-1] }}, all NIRF categories</li>
+<li>{{ n_values | indian }} figures, in CSV and SQLite, with a column saying how each was checked</li>
+<li>{{ n_colleges | indian }} institutions, linked to their AISHE codes</li>
+<li>The original PDFs, unchanged</li>
+</ul>
+<p>The download link will be added when the data is published.</p>
+{% endblock %}
