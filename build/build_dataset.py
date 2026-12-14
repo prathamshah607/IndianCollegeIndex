@@ -100,6 +100,17 @@ NOTES = {
     "maintenance of academic infrastructure or consumables and other running expenditures":
         "From 2021: explicitly excludes rent and depreciation. 2019-2020 wording is a separate field.",
 }
+# Medical Ph.D counts: same wording 2020-2025, but the figures filed before 2023 are on a different footing
+# (median full-time students per college x5 in 2021, x0.09 in 2023; measured 15 Dec 2026).
+for _row in ("ph.d (student pursuing", "no. of ph.d students graduated"):
+    NOTES[f"(including integrated ph.d/md/ms/dnb) | {_row}"] = (
+        "Medical filings: figures in 2021-2022 are often many times those from 2023, under the same wording; some "
+        "colleges may have counted MD/MS/DNB students. 2019 filings are a separate field. Compare years with care.")
+# Capital items reworded from 2021 on the Engineering and Management forms
+for _item in ("library", "new equipment", "other expenditure on creation of capital assets",
+              "expenditure on setting up/upgradation of laboratory"):
+    NOTES[f"/ {_item}"] = ("Some capital items were reworded from 2021 on the Engineering and Management forms; old and "
+                           "new wordings are separate fields. Read both wordings before joining them.")
 
 
 # Tables that list items (one startup, grant or alumnus per row) rather than answer fixed questions.

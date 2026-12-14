@@ -113,6 +113,22 @@ def site_groups(insts):
 
 # ---------- small helpers used by templates ----------
 
+# Shown under a chart that draws on filings from both sides of a change in what a question meant
+PHD_CAUTION = ("Compare these years with care. Medical colleges' Ph.D figures in filings before 2023 are often very "
+               "different from later ones. Some colleges may have counted MD/MS/DNB students as Ph.D students then. "
+               "Each figure is shown as the college reported it.")
+PHD_LIST_CAUTION = ("Compare these figures with care. Medical colleges' Ph.D figures in filings before 2023 are often "
+                    "very different from later ones. Some colleges may have counted MD/MS/DNB students as Ph.D "
+                    "students then, so this list may not compare like with like.")
+UPKEEP_CAUTION = ("Compare upkeep with care. From the NIRF 2021 filing, \"upkeep of buildings and labs\" leaves out "
+                  "rent and depreciation. Figures from earlier filings were asked for without that rule.")
+
+
+def filing_years(m):
+    """The ranking years a merged series draws on: the filings charted and those quoted beside them."""
+    return {f["year"] for _, f in m.values()} | {y for said in m.said.values() for y, _ in said}
+
+
 def official_site(text):
     """AISHE's website field -> a link, or None if it is not one web address (an email, "-", two addresses).
     Nothing is corrected."""
@@ -612,8 +628,11 @@ class Site:
         add("Teachers", self.series(spf, "ratio", "Students per teacher",
                                     "All students ÷ faculty members. Lower means more teachers for each student."))
         m = d.merge_periods(fs, lambda f: f["_phd_grad"])
-        add("Research", self.series(self.points(m, "num"), "num", "Ph.D degrees awarded",
-                                    "Full-time and part-time Ph.D graduates each year."))
+        block = self.series(self.points(m, "num"), "num", "Ph.D degrees awarded",
+                            "Full-time and part-time Ph.D graduates each year.")
+        if block and fs[0]["category"] == "Medical" and min(filing_years(m)) < 2023:
+            block["caution"] = PHD_CAUTION
+        add("Research", block)
         m = d.merge_periods(fs, lambda f: f["_research"])
         add("Research", self.series(self.with_wide(m, d.merge_periods(fs, lambda f: f["_research_wide"]), "money"), "money",
                                     "Research funding received",
@@ -643,8 +662,11 @@ class Site:
                                               "charted (see the filing)" if "_wide" in m[x][0] else ""))
                              for x, r in zip(xs, rows)]
                     trows, notes = footnote(trows)
+                    years = filing_years(m)
+                    mixed = "Upkeep of buildings and labs" in names and min(years) < 2021 <= max(years)
                     blocks.append(("Spending", dict(title=title, explain=explain, svg=svg,
-                                                    cols=["Year", *names, "Reported in"], rows=trows, notes=notes)))
+                                                    cols=["Year", *names, "Reported in"], rows=trows, notes=notes,
+                                                    caution=UPKEEP_CAUTION if mixed else None)))
 
         def yearly_part(group, key, sub, kind, title, explain, color=ch.BLUE):
             m = d.merge_periods(fs, lambda f: {y: v.get(sub) for y, v in f[key].items()})
@@ -770,7 +792,8 @@ class Site:
                     rev = m["kind"] != "ratio"   # students per faculty: lowest first
                     m["rows"].sort(key=lambda r: r[0], reverse=rev)
                     mc = crumbs + [(m["label"], f"{base}{m['key']}/")]
-                    self.write(f"{base}{m['key']}/", "metric.html", group="lists", cat=cat, name=name, year=year,
+                    caution = PHD_LIST_CAUTION if (cat, m["key"]) == ("Medical", "phd-graduates") and year < 2023 else None
+                    self.write(f"{base}{m['key']}/", "metric.html", caution=caution, group="lists", cat=cat, name=name, year=year,
                                m=m, crumbs=mc, ld=[self.crumbs_ld(mc)], others=mlist,
                                title=f"{m['label']}: NIRF {year} {name}, as reported by each college",
                                description=f"{m['label']} for all {len(m['rows'])} {name} institutions in NIRF "

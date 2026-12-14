@@ -10,6 +10,7 @@
 {% macro chart_block(b) %}<figure class="chartbox">
 <figcaption><b>{{ b.title }}</b><small>{{ b.explain }}</small></figcaption>
 {{ b.svg | safe }}
+{% if b.caution %}<p class="note">{{ b.caution }}</p>{% endif %}
 <details class="tbl"><summary>See the numbers</summary>
 <div class="scroll"><table><thead><tr>{% for col in b.cols %}<th>{{ col }}</th>{% endfor %}</tr></thead>
 <tbody>{% for r in b.rows %}<tr>{% for v in r %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>

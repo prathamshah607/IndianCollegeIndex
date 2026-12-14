@@ -5,6 +5,7 @@
 <p>How it is worked out: {{ m.formula }}. Listed {% if m.kind == "ratio" %}from lowest to highest{% else %}from highest to lowest{% endif %},
 exactly as each college reported it. This is not NIRF's ranking, and colleges count things in different ways, so
 read each college's page before comparing.</p>
+{% if caution %}<p class="note">{{ caution }}</p>{% endif %}
 <ol class="rank">
 {% for v, detail, f in m.rows %}
 <li><a href="{{ f.cat_url }}">{{ f.college.name }}</a>
