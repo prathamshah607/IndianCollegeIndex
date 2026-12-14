@@ -10,6 +10,8 @@
 <p class="muted">Students who joined in {{ b.entry }}{% if b.grad_year %} and graduated in {{ b.grad_year }}{% endif %}:</p>
 <div class="stats">
 {{ m.stat(b.graduated | num, "graduated on time") }}
+{{ m.stat(b.ontime_pct | pct if b.ontime_pct is defined else "", ("finished on time, of " ~ (b.joined | num) ~ " who joined") if b.joined is defined else "") }}
+{{ m.stat(b.seats_pct | pct if b.seats_pct is defined else "", ("seats filled (" ~ (b.admitted | num) ~ " admitted, " ~ (b.intake | num) ~ " approved)") if b.seats_pct is defined else "") }}
 {{ m.stat(pct_of(b.placed, b.graduated), "placed (" ~ (b.placed | num) ~ " students)") if b.placed is number }}
 {{ m.stat(b.median | money if b.median else "", "median salary a year") }}
 {{ m.stat(b.higher | num, "went on to higher studies") }}
@@ -19,6 +21,10 @@
 were placed{% if b.median %}, with a median salary of {{ b.median | money }} a year{% endif %}{% if b.higher is number %},
 and {{ b.higher | num }} went on to higher studies{% endif %}.</p>
 {% endif %}
+{% endif %}
+{% if b and (b.ontime_pct is defined or b.seats_pct is defined) %}
+<p class="source">Finished on time = graduated on time ÷ everyone who joined the batch, including lateral-entry students.
+Seats filled = admitted ÷ approved seats; over 100% means more were admitted than the approved number.</p>
 {% endif %}
 {% set pc = s.charts.progs[p.key] %}
 {% if pc.outcomes|length > 1 or pc.median %}
@@ -46,8 +52,8 @@ and {{ b.higher | num }} went on to higher studies{% endif %}.</p>
 {% for r in p.batches | reverse %}
 <tr>
 <td class="head">Joined {{ r.entry }}{% if r.grad_year %}, graduated {{ r.grad_year }}{% endif %}</td>
-<td class="n" data-label="Admitted">{{ r.admitted | num }}</td>
-<td class="n" data-label="Graduated on time">{{ r.graduated | num }}</td>
+<td class="n" data-label="Admitted">{{ r.admitted | num }}{% if r.seats_pct is defined %} ({{ r.seats_pct | pct }} of seats){% endif %}</td>
+<td class="n" data-label="Graduated on time">{{ r.graduated | num }}{% if r.ontime_pct is defined %} ({{ r.ontime_pct | pct }}){% endif %}</td>
 <td class="n" data-label="Placed">{{ r.placed | num }}{% if r.placed is number and r.graduated is number and r.graduated %} ({{ pct_of(r.placed, r.graduated) }}){% endif %}</td>
 <td class="n" data-label="Median salary">{% if r.median_wide %}<small>{{ r.median_wide[0] | money }} in digits,
 {% if r.median_wide[2] %}{{ r.median_wide[2] | money }}{% else %}"{{ r.median_wide[1] }}"{% endif %} in words: they do not match</small>{% else %}{{ r.median | money if r.median else "" }}{% endif %}</td>
@@ -65,6 +71,32 @@ and {{ b.higher | num }} went on to higher studies{% endif %}.</p>
 {% endif %}
 {% endfor %}
 
+</section>
+{% endif %}
+
+{% if s.has.ranking %}
+<section class="panel" id="ranking" role="tabpanel" aria-labelledby="tab-ranking">
+<h2>NIRF rank</h2>
+{{ m.rank_panel(c, s) }}
+{% set r = s.ranked[0]._rank %}
+{% if r.params %}
+<h3>The parts of the score</h3>
+<table class="stack">
+<thead><tr><th>Part</th><th class="n">Score out of 100</th></tr></thead>
+<tbody>{% for k, short, name, v in r.params %}<tr><td class="head">{{ name }} <small class="muted">({{ short }})</small></td><td class="n" data-label="Score out of 100">{{ v }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endif %}
+{% if s.ranked|length > 1 %}
+<details>
+<summary>Rank and scores, year by year</summary>
+<div class="scroll"><table>
+<thead><tr><th>Year</th><th>Rank</th><th class="n">Score</th>{% for k, short, name, v in r.params %}<th class="n">{{ short }}</th>{% endfor %}</tr></thead>
+<tbody>{% for x in s.ranked %}{% set xr = x._rank %}<tr><td>{{ x.year }}</td><td>{{ xr.rank or "band " ~ xr.band }}</td><td class="n">{{ xr.score }}</td>
+{% for k, short, name, v in r.params %}<td class="n">{% for k2, s2, n2, v2 in xr.params if k2 == k %}{{ v2 }}{% endfor %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+</table></div>
+</details>
+{% endif %}
+<p class="source">Rank and scores are worked out by NIRF, and copied from its ranking pages on nirfindia.org. They compare only within one subject and year.</p>
 </section>
 {% endif %}
 
@@ -88,6 +120,26 @@ and {{ b.higher | num }} went on to higher studies{% endif %}.</p>
 {{ chart_split([("Same state", t.within_state, "#257de0"), ("Other states", t.outside_state, "#f47230"), ("Other countries", t.outside_country or 0, "#f2a600")], "Where students come from") | safe }}
 {% endif %}
 {% endif %}
+{% set sh = f._shares %}
+{% if sh.econ_pct is defined or sh.social_pct is defined %}
+<h3>Background and fee support</h3>
+<div class="stats">
+{{ m.stat(sh.econ_pct | pct if sh.econ_pct is defined else "", "economically backward students") }}
+{{ m.stat(sh.social_pct | pct if sh.social_pct is defined else "", "SC, ST and OBC students") }}
+{{ m.stat(sh.fee_pct | pct if sh.fee_pct is defined else "", "of these two groups had full tuition fee reimbursed") }}
+</div>
+{% if sh.fee_pct is defined %}
+<p class="muted" style="margin-bottom:.2rem">Who reimbursed the full fee, among economically backward and SC/ST/OBC students</p>
+{{ chart_split([("Government", sh.fees.government, "#257de0"), ("College's own funds", sh.fees.institution, "#00b894"), ("Private bodies", sh.fees.private, "#f2a600"), ("Not fully reimbursed", sh.fees.not_full, "#cfd4da")], "Full tuition fee reimbursement") | safe }}
+<p class="source">NIRF asks about fee reimbursement only for economically backward and SC/ST/OBC students. A student
+in both groups may be counted twice.</p>
+{% endif %}
+{% endif %}
+{% if f._access %}
+<h3>Access for students with disabilities</h3>
+<ul>{% for q, a in f._access %}<li>{{ q }}: <b>{{ a }}</b></li>{% endfor %}</ul>
+<p class="source">The college's own answers in its NIRF {{ f.year }} filing.</p>
+{% endif %}
 {{ m.chart_group(s.charts.blocks, "Students") }}
 
 </section>
@@ -97,6 +149,14 @@ and {{ b.higher | num }} went on to higher studies{% endif %}.</p>
 {% if s.has.teachers %}
 <section class="panel" id="teachers" role="tabpanel" aria-labelledby="tab-teachers">
 <h2>Teachers and research</h2>
+{% if f._research_pt or f._phd_pt %}
+<div class="stats">
+{{ m.stat(f._research_pt[0] | money if f._research_pt else "", "research money per teacher") }}
+{{ m.stat("%.2f"|format(f._phd_pt[0]) if f._phd_pt else "", "full-time Ph.D students per teacher") }}
+</div>
+<p class="source">Research money per teacher = money received for sponsored research in the latest year ÷ teachers.
+Ph.D students per teacher = full-time Ph.D students ÷ teachers.</p>
+{% endif %}
 {% if f._faculty or ph.full_time or ph.graduated %}
 <div class="stats">
 {{ m.stat(f._faculty | num if f._faculty else "", "faculty members") }}

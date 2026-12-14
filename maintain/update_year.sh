@@ -104,6 +104,7 @@ EOF
 
   parse)
     if [ $ALL -eq 1 ]; then run python3 build/parse_all.py; else run python3 build/parse_all.py --years "$Y"; fi
+    run python3 build/parse_rankings.py       # rank and scores from the ranking pages; stops if a score is off
     if [ $DRY -eq 0 ]; then
       grep -qE "^TOTAL .*PARSE issues 0, crashes 0$" "$OUT" \
         || stop "parse problems: see the TOTAL line above and nirf_data/reports/${Y}_*.txt (MAINTENANCE.md §3.4)"

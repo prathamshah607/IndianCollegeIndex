@@ -12,6 +12,8 @@
   }
   function show(kind, v) {
     if (v === null || v === undefined) return "–";
+    if (kind === "text") return esc(v);
+    if (kind === "dec") return v.toFixed(2);
     if (kind === "money") return money(v);
     if (kind === "pct") return (v >= 10 || v === 0 ? v.toFixed(0) : v.toFixed(1)) + "%";
     if (kind === "ratio") return v.toFixed(1);
@@ -66,7 +68,8 @@
         }).join("") + "</tr>";
       });
       h += "</tbody></table><p class=\"source\">Each college's most recent filing in this subject, as reported to NIRF. " +
-        "Colleges may count things differently; open each college's page for the details.</p>";
+        "Colleges may count things differently; open each college's page for the details and how each figure is worked out. " +
+        "NIRF rank and scores are NIRF's own, and compare only within one subject and year.</p>";
       out.innerHTML = h;
       document.getElementById("cat").addEventListener("change", function () { go(slugs, this.value); });
     });

@@ -32,6 +32,7 @@ PIN_ORDER = {"campus": 0, "district": 1, "city": 2}     # map position, most exa
 # NIRF IDs whose AISHE record is a different college: the site shows only what the filing itself says.
 # (The dataset keeps the link as made; this only stops the site showing another college's details.)
 TABS = {"placements": "Placements", "students": "Students", "teachers": "Teachers", "spending": "Spending",
+        "ranking": "NIRF rank",
         # only for the categories whose form asks for them
         "hospital": "Hospital", "innovation": "Innovation", "sustainability": "Sustainability"}
 
@@ -306,6 +307,49 @@ def general_metrics():
     ]
 
 
+def rank_text(r):
+    """'12', 'Rank Withdrawn*' as printed, or 'band 101-150'."""
+    return r["rank"] if r["rank"] else f"band {r['band']}"
+
+
+def compare_metrics(f):
+    """Figures for the compare page only (not made into ranked lists): (key, label, kind, value, detail)."""
+    out = []
+    r = f["_rank"]
+    if r:
+        out.append(("nirf-rank", "NIRF rank", "text", rank_text(r), ""))
+        if r["score"] and r["rank"].isdigit():
+            out.append(("nirf-score", "NIRF score (out of 100)", "text", r["score"], ""))
+        out += [(f"nirf-{k}", f"NIRF {short}: {name} (out of 100)", "text", v, "")
+                for k, short, name, v in r["params"]]
+    for prog, batches in f["_pl"].items():
+        name = d.program_name(prog)
+        if (b := latest_batch(batches, ["ontime_pct"])):
+            out.append((f"ontime-{prog}", f"Finished on time, {name}", "pct", b["ontime_pct"],
+                        f"{d.indian(b['graduated'])} of {d.indian(b['joined'])} who joined in {b['entry']}"))
+        if (b := latest_batch(batches, ["seats_pct"])):
+            out.append((f"seats-{prog}", f"Seats filled, {name}", "pct", b["seats_pct"],
+                        f"{d.indian(b['admitted'])} admitted, {d.indian(b['intake'])} approved seats, {b['entry']}"))
+    s = f["_shares"]
+    for key, label in (("econ", "Economically backward students"), ("social", "SC, ST and OBC students")):
+        if key + "_pct" in s:
+            out.append((f"{key}-students", label, "pct", s[key + "_pct"],
+                        f"{d.indian(s[key])} of {d.indian(s[key + '_of'])}"))
+    if "fee_pct" in s:
+        out.append(("full-fee-reimbursement", "Full tuition fee reimbursed (economically backward and SC/ST/OBC "
+                    "students)", "pct", s["fee_pct"], f"{d.indian(s['fee_full'])} of {d.indian(s['fee_of'])}"))
+    sp = f["_spend_ps"]
+    if sp:
+        out.append(("spending-per-student", "Spending per student in a year", "money", sp["value"],
+                    f"{sp['year']}; may include more than teaching"))
+    if (v := f["_research_pt"]):
+        out.append(("research-per-teacher", "Research money per teacher", "money", v[0], v[1]))
+    if (v := f["_phd_pt"]):
+        out.append(("phd-per-teacher", "Full-time Ph.D students per teacher", "dec", v[0], v[1]))
+    out += [(f"access-{i}", name, "text", answer, "") for i, (name, answer) in enumerate(f["_access"])]
+    return out
+
+
 # ---------- the build ----------
 
 class Site:
@@ -324,6 +368,7 @@ class Site:
                                 pct_of=pct_of,
                                 year_now=datetime.now().year)
         self.urls = defaultdict(list)       # sitemap group -> [path]
+        ranks = d.rankings()
 
         for f in self.filings.values():     # computed once per filing
             f["_pl"] = d.placements(f)
@@ -342,6 +387,16 @@ class Site:
             f["_research_wide"] = d.by_year(f, "sponsored research", "total amount received", wide=True)
             f["_consult_wide"] = d.by_year(f, "consultancy project", "total amount received", wide=True)
             f["_catslug"] = d.CATEGORIES[f["category"]][0]
+            f["_rank"] = ranks.get((f["year"], f["category"], f["nirf_id"]))
+            f["_shares"] = d.student_shares(f)
+            f["_access"] = d.access(f)
+            f["_spend_ps"] = d.spend_per_student(f, f["_tot"].get("total"), ph["full_time"])
+            fac = f["_faculty"]
+            y, v = d.latest(f["_research"])
+            f["_research_pt"] = (v / fac, f"{d.rupees_words(v)} in {y}, {d.indian(fac)} teachers") \
+                if fac and v is not None else None
+            f["_phd_pt"] = (ph["full_time"] / fac, f"{d.indian(ph['full_time'])} Ph.D students, {d.indian(fac)} teachers") \
+                if fac and ph["full_time"] is not None else None
         hold_back_opd(self.filings.values())
 
         # colleges: one per inst_key
@@ -465,8 +520,10 @@ class Site:
                     spend[kind] = (period, sum(v for v in m[period][0].values() if v), m[period][1])
             groups = {g for g, _ in charts["blocks"]}
             tot = f["_tot"]
-            has = dict(placements=any(p["now"] or p["batches"] for p in progs),
-                       students=bool(tot.get("total")) or "Students" in groups,
+            ranked = [x for x in fs if x["_rank"]]
+            has = dict(ranking=bool(ranked),
+                       placements=any(p["now"] or p["batches"] for p in progs),
+                       students=bool(tot.get("total") or f["_shares"] or f["_access"]) or "Students" in groups,
                        teachers=bool(f["_faculty"] or f["_phd"].get("full_time") or f["_phd"].get("graduated")
                                      or f["_research"]) or bool(groups & {"Teachers", "Research"}),
                        spending="Spending" in groups or bool(spend),
@@ -474,7 +531,7 @@ class Site:
                        innovation="Innovation" in groups or any(n for _, n in f["_startups"]),
                        sustainability="Sustainability" in groups)
             sections.append(dict(cat=cat, f=f, fs=fs, progs=progs, url=url, faq=faq_cat, charts=charts,
-                                 spend=spend, has=has, tabs=self.tabs(has, faq_cat)))
+                                 spend=spend, has=has, ranked=ranked, tabs=self.tabs(has, faq_cat)))
         ld = [self.crumbs_ld(self.college_crumbs(c)), {
             "@context": "https://schema.org", "@type": "CollegeOrUniversity", "name": c["name"],
             "url": SITE + c["url"],
@@ -734,9 +791,15 @@ class Site:
         for cat in c["cats"]:
             f = next(x for x in c["filings"] if x["category"] == cat)
             m = {}
+            new = compare_metrics(f)
+            for key, label, kind, value, detail in new:          # rank first
+                if key.startswith("nirf-"):
+                    m[key] = [label, kind, value, detail]
             for key, label, kind, _, get in self.all_metrics(f):
                 v = get(f["_pl"])
                 m[key] = [label, kind, v[0] if v else None, v[1] if v else ""]
+            for key, label, kind, value, detail in new:
+                m.setdefault(key, [label, kind, value, detail])
             out["cats"][cat] = dict(name=d.CATEGORIES[cat][1], year=f["year"], url=f["url"], metrics=m)
         p = DIST / "data" / "college" / f"{c['slug']}.json"
         p.parent.mkdir(parents=True, exist_ok=True)

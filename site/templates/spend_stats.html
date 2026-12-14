@@ -1,3 +1,9 @@
+{% if f._spend_ps %}{% set sp = f._spend_ps %}<div class="stats">
+{{ m.stat(sp.value | money, "spent per student, " ~ sp.year) }}
+</div>
+<p class="source">Running costs plus facilities spending ({{ sp.spend | money }}) ÷ {{ sp.students | num }} students{% if sp.phd %} and {{ sp.phd | num }} full-time Ph.D students{% endif %}.
+The spending may cover more than teaching, such as research or a hospital, so compare similar colleges only.</p>
+{% endif %}
 {% if s.spend %}<div class="stats">
 {% if s.spend.operational %}{% set y, v, sf = s.spend.operational %}{{ m.stat(v | money, "running costs, " ~ y) }}{% endif %}
 {% if s.spend.capital %}{% set y, v, sf = s.spend.capital %}{{ m.stat(v | money, "spent on facilities, " ~ y) }}{% endif %}

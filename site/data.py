@@ -204,9 +204,28 @@ def placements(f):
         for entry, b in sorted(batches.items()):
             b["entry"] = entry
             b["grad_year"] = b.get("year3") or b.get("year2") or ""
+            b.update(batch_shares(b))
             rows.append(b)
         out[prog] = rows
     return dict(sorted(out.items(), key=lambda kv: program_order(kv[0])))
+
+
+def _n(x):
+    return isinstance(x, (int, float))
+
+
+def batch_shares(b):
+    """seats_pct = admitted / approved seats (can pass 100%: extra seats). ontime_pct = graduated on time / everyone
+    who joined the batch, lateral-entry students included: leaving them out puts 139 of 580 four-year programmes
+    over 100% (2025 filings). A result still over 100% is not shown."""
+    out = {}
+    if _n(b.get("admitted")) and _n(b.get("intake")) and b["intake"] > 0:
+        out["seats_pct"] = pct(b["admitted"], b["intake"])
+    if _n(b.get("admitted")) and _n(b.get("graduated")):
+        joined = b["admitted"] + (b["lateral"] if _n(b.get("lateral")) else 0)
+        if joined > 0 and b["graduated"] <= joined:
+            out["joined"], out["ontime_pct"] = joined, pct(b["graduated"], joined)
+    return out
 
 
 # "female students" before "male students": the second is a substring of the first
@@ -340,6 +359,103 @@ def list_tables(f):
             items.setdefault((no, item), {})[col] = fmt(num, text, col)
         out.append((name, cols, [(item, [c.get(x, "") for x in cols]) for (_, item), c in items.items()]))
     return out
+
+
+# ---------- rank and score (nirf_data/rankings.csv, made by build/parse_rankings.py) ----------
+
+# (column, NIRF's short name, plain name). Research institutions are scored on their own first three.
+PARAMETERS = [("tlr", "TLR", "Teaching, learning and resources"), ("rpc", "RPC", "Research and professional practice"),
+              ("qnr", "QNR", "Quantity of research"), ("qlr", "QLR", "Quality of research"),
+              ("sfc", "SFC", "Contribution of students and faculty"), ("go", "GO", "Graduation outcomes"),
+              ("oi", "OI", "Outreach and inclusivity"), ("perception", "PR", "Perception among employers and academics")]
+
+
+def rankings():
+    """{(year, category, nirf_id): dict(rank, score, band, params)}. rank and score are text as NIRF prints them
+    ("Rank Withdrawn*" included). Colleges listed only in a band have band ("101-150") and nothing else."""
+    out = {}
+    for path in sorted(DATA.glob("band_ids_????.csv")):
+        year = int(path.stem[-4:])
+        with path.open(encoding="utf-8-sig") as fh:
+            for r in csv.DictReader(fh):
+                if r["nirf_id"] and r["band"].isdigit():
+                    end = int(r["band"])
+                    start = 101 if end == 150 else end - 49
+                    out[(year, r["category"], r["nirf_id"])] = dict(rank="", score="", band=f"{start}-{end}", params=[])
+    with (DATA / "rankings.csv").open(encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            out[(int(r["year"]), r["category"], r["nirf_id"])] = dict(
+                rank=r["rank"], score=r["score"], band="",
+                params=[(k, short, name, r[k]) for k, short, name in PARAMETERS if r[k]])
+    return out
+
+
+# ---------- figures worked out from one filing ----------
+
+FEE_COLS = [("state and central government", "government"), ("from institution funds", "institution"),
+            ("from the private bodies", "private"), ("not receiving", "not_full")]
+
+
+def student_shares(f):
+    """Economically backward and SC/ST/OBC students as shares of all students, and full fee reimbursement.
+
+    NIRF's four fee columns count only the economically backward and SC/ST/OBC students, not all students: in 17,145
+    of 17,147 programme rows they add up to those two columns (2019-2025, checked 15 Dec 2026). So the share is of those students, and
+    a programme whose columns do not add up that way is left out."""
+    progs = defaultdict(dict)
+    for fd, _, num, _ in f["vals"]:
+        if not fd["section"].startswith("total actual student strength") or num is None:
+            continue
+        for needle, key in FEE_COLS + [("economically backward", "econ"), ("socially challenged", "social"),
+                                       ("total students", "total")]:
+            if needle in fd["col"]:
+                progs[fd["row"]][key] = num
+                break
+    out = {}
+    for key in ("econ", "social"):
+        ps = [p for p in progs.values() if key in p and "total" in p and p[key] <= p["total"]]
+        total = sum(p["total"] for p in ps)
+        if total:
+            out[key], out[key + "_of"] = sum(p[key] for p in ps), total
+            out[key + "_pct"] = pct(out[key], total)
+    need = [k for _, k in FEE_COLS] + ["econ", "social"]
+    ps = [p for p in progs.values() if all(k in p for k in need)
+          and abs(sum(p[k] for _, k in FEE_COLS) - p["econ"] - p["social"]) <= 0.01 * (p["econ"] + p["social"])]
+    parts = {k: sum(p[k] for p in ps) for _, k in FEE_COLS}
+    if sum(parts.values()):
+        out["fees"] = parts
+        out["fee_of"] = sum(parts.values())
+        out["fee_full"] = out["fee_of"] - parts["not_full"]
+        out["fee_pct"] = pct(out["fee_full"], out["fee_of"])
+    return out
+
+
+ACCESS = [("1.", "Lifts or ramps in buildings"), ("2.", "Wheelchairs and transport between buildings"),
+          ("3.", "Accessible toilets")]
+
+
+def access(f):
+    """[(question, answer as filed)] from the facilities-for-physically-challenged-students table."""
+    ans = {fd["row"][:2]: (text if text is not None else fmt(num, text)) for fd, _, num, text in f["vals"]
+           if fd["section"].startswith("pcs facilities")}
+    return [(name, ans[k]) for k, name in ACCESS if ans.get(k)]
+
+
+def spend_per_student(f, students_total, phd_full_time):
+    """dict(value, year, spend, students, phd): running costs + facilities spending of the latest financial year,
+    over all students plus full-time Ph.D students. None for research institutions (most of their people are not
+    students in the strength table) and when either kind of spending, or the student count, is missing."""
+    if f["category"] == "Research" or not students_total:
+        return None
+    op, cap = spending(f, "operational"), spending(f, "capital")
+    if not op:
+        return None
+    year = max(op)
+    if year not in cap or "_wide" in op[year] or "_wide" in cap[year]:
+        return None
+    spend = sum(op[year].values()) + sum(cap[year].values())
+    phd_n = phd_full_time or 0
+    return dict(value=spend / (students_total + phd_n), year=year, spend=spend, students=students_total, phd=phd_n)
 
 
 # ---------- year-by-year series across several filings ----------

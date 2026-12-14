@@ -31,7 +31,7 @@ change), `--proof` (also run `check/check_overwrites.py` + `check/test_checkers.
 | 1 | Snapshot the current release | see §2 | a dated copy in `nirf_data/releases/` | 1 min |
 | 2 | Ranking pages + band IDs | `python3 build/build_id_directory.py --target 2026 --years 2019-2026` | `band_ids_2026.csv`, few blank IDs | ~5 min |
 | 3 | Download every PDF | the loop in §3.3 | no `failed` rows except known 404s | ~1–2 h |
-| 4 | Parse the new year | `python3 build/parse_all.py --years 2026` | `PARSE issues 0, crashes 0` | ~2 min |
+| 4 | Parse the new year | `python3 build/parse_all.py --years 2026`, then `python3 build/parse_rankings.py` | `PARSE issues 0, crashes 0`; rankings written (it stops if a score does not follow from its parts) | ~2 min |
 | 5 | Review new/changed fields | §3.5 | every new field explained | 30–60 min |
 | 6 | Re-check year basis (academic vs financial) | `python3 check/check_year_basis.py 2026` (§3.6) | no table changed label | 2 min |
 | 7 | Run all accuracy checks | §4 | 0 not-in-PDF, 0 disagree | ~3 min |
@@ -398,6 +398,7 @@ latest PDF: the current name after a rename. The site's page addresses are made 
 | retroactive changes | `check/check_source_changes.py` |
 | AISHE changes | `maintain/diff_institutions.py` |
 | missing reports | `build/build_missing.py` |
+| rank and scores | `build/parse_rankings.py` |
 
 Still a person's job: deciding what each new field is (§3.5), resolving flagged values (§4.3), downloading the
 AISHE files (§6), deciding what to do about changed sources (§5), and the release (§7).

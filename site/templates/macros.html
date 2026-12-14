@@ -1,5 +1,12 @@
 {% macro stat(value, label) %}{% if value %}<div class="stat"><b>{{ value }}</b><span>{{ label }}</span></div>{% endif %}{% endmacro %}
 
+{% macro rank_panel(c, s) %}{% set f = s.ranked[0] %}{% set r = f._rank %}
+<p class="muted">NIRF's own ranking, {{ CATS[s.cat][1] }} list of {{ f.year }}:</p>
+<div class="stats">
+{% if r.rank %}{{ stat(r.rank, "rank") }}{% else %}{{ stat(r.band, "rank band (NIRF gives no exact rank or score)") }}{% endif %}
+{% if r.score and r.rank.isdigit() %}{{ stat(r.score, "score out of 100") }}{% endif %}
+</div>{% endmacro %}
+
 {% macro pdf_link(f) %}{% if f.pdf %}<a href="{{ f.pdf }}" rel="nofollow noopener">original PDF on nirfindia.org</a>{% endif %}{% endmacro %}
 
 {% macro source(f) %}<p class="source">Source: {{ f.college.name }}'s NIRF {{ f.year }} {{ CATS[f.category][1] }} filing

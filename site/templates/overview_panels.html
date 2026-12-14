@@ -7,11 +7,15 @@
 {% for s in sections if s.has[id] %}{% set f = s.f %}{% set t = f._tot %}
 <div class="subj">
 <h3><a href="{{ s.url }}">{{ CATS[s.cat][1] }}</a> <small class="muted">· NIRF {{ f.year }} filing</small></h3>
-{% if id == "placements" %}
+{% if id == "ranking" %}
+{{ m.rank_panel(c, s) }}
+{% elif id == "placements" %}
 {% for p in s.progs %}{% set b = p.now %}{% if b %}
 <p class="sub">{{ p.name | capitalize }} programmes · graduated {{ b.grad_year or b.entry }}</p>
 <div class="stats">
 {{ m.stat(b.graduated | num, "graduated on time") }}
+{{ m.stat(b.ontime_pct | pct if b.ontime_pct is defined else "", "finished on time") }}
+{{ m.stat(b.seats_pct | pct if b.seats_pct is defined else "", "seats filled") }}
 {{ m.stat(pct_of(b.placed, b.graduated), "placed") if b.placed is number }}
 {{ m.stat(b.median | money if b.median else "", "median salary a year") }}
 {{ m.stat(b.higher | num, "went on to higher studies") }}
@@ -23,6 +27,9 @@
 {{ m.stat(t.women_pct | pct if t.women_pct is defined else "", "women") }}
 {{ m.stat(t.other_state_pct | pct if t.other_state_pct is defined else "", "from other states") }}
 {{ m.stat(t.outside_country | num if t.outside_country else "", "from other countries") }}
+{{ m.stat(f._shares.econ_pct | pct if f._shares.econ_pct is defined else "", "economically backward") }}
+{{ m.stat(f._shares.social_pct | pct if f._shares.social_pct is defined else "", "SC, ST and OBC") }}
+{{ m.stat(f._shares.fee_pct | pct if f._shares.fee_pct is defined else "", "of those two groups had full fee reimbursed") }}
 </div>
 {% elif id == "teachers" %}
 <div class="stats">
@@ -32,6 +39,8 @@
 {{ m.stat(gv | num if gv else "", "Ph.D degrees awarded in " ~ gy) }}
 {% set ry, rv = latest(f._research) %}
 {{ m.stat(rv | money if rv else "", "research funding, " ~ ry) }}
+{{ m.stat(f._research_pt[0] | money if f._research_pt else "", "research money per teacher") }}
+{{ m.stat("%.2f"|format(f._phd_pt[0]) if f._phd_pt else "", "full-time Ph.D students per teacher") }}
 </div>
 {% elif id == "spending" %}
 {% include "spend_stats.html" %}

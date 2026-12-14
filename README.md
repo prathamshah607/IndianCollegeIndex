@@ -175,6 +175,7 @@ from an ordinary connection.
 | `build/build_institutions.py` | Links institutions to the AISHE register |
 | `build/build_dataset.py` | Builds the dataset files |
 | `build/build_missing.py` | Writes `missing.csv` |
+| `build/parse_rankings.py` | Writes `rankings.csv` (rank and scores) from the saved ranking pages |
 | `check/check_accuracy.py`, `check/check_second_extraction.py`, `check/check_completeness.py`, `check/check_overwrites.py`, `check/test_checkers.py` | The accuracy checks |
 | `check/check_year_basis.py`, `maintain/diff_fields.py`, `maintain/diff_institutions.py`, `check/check_source_changes.py` | Checks for changes between years and in the sources |
 | `maintain/update_year.sh` | Runs the yearly update in order and stops where a person must decide |
