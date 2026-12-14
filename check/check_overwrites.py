@@ -57,7 +57,7 @@ def one(pdf):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample", type=int)
-    ap.add_argument("--jobs", type=int, default=20)
+    ap.add_argument("--jobs", type=int, default=8)
     args = ap.parse_args()
     pdfs = sorted(Path("nirf_data/pdfs").rglob("*.pdf"))
     if args.sample:

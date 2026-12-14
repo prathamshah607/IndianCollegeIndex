@@ -1,10 +1,10 @@
-check_second_extraction.py c3_ years=all  filings=6214  time 28s
+check_second_extraction.py c3_ years=all  filings=6214  time 33s
 
-stored non-empty values in checked tables    107266
-  agree         107253  (99.99%)
+stored non-empty values in checked tables    108884
+  agree         108873  (99.99%)
   disagree           1  (0.00%)  -> c3_disagree.csv
-  unchecked         12  (0.01%)  -> c3_unchecked.csv
-  (empty cells agreeing: 16)
+  unchecked         10  (0.01%)  -> c3_unchecked.csv
+  (empty cells agreeing: 18)
 
 by ranking year (agree / disagree / unchecked):
   2019      104 /     0 /      0
@@ -12,5 +12,6 @@ by ranking year (agree / disagree / unchecked):
   2021     4503 /     0 /      0
   2022     4822 /     0 /      0
   2023     4686 /     0 /      0
-  2024    44128 /     0 /      6
-  2025    48906 /     1 /      6
+  2024    44130 /     0 /      4
+  2025    50524 /     1 /      6
+parsed files 89083850e05cd3ac

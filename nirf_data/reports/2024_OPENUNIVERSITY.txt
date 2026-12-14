@@ -1,4 +1,4 @@
-NIRF 2024 OPENUNIVERSITY - parser v0.11 - 2026-12-14 19:41
+NIRF 2024 OPENUNIVERSITY - parser v0.12 - 2026-12-15 00:05
 PDFs: 3   parsed with no PARSE problems: 3   crashes: 0
 PARSE issues: 0   DATA flags: 5   NOTES: 0
 

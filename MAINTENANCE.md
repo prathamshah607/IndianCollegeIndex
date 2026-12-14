@@ -139,7 +139,7 @@ python3 fetch/fetch_nirf.py --year $y --category Engineering --limit 1000 --dela
 python3 build/parse_all.py --years 2026          # ~10 PDFs/s with 8 workers; then rebuilds the dataset
 ```
 
-- Good result: the last line of `nirf_data/parse_all.log` says `PARSE issues 0, crashes 0`.
+- Good result: the `TOTAL` line it prints ends `PARSE issues 0, crashes 0`.
 - Per-category reports: `nirf_data/reports/2026_<Category>.txt`. `PARSE:` lines are structural problems (a value
   with no column name, two values for one field in one row, no heading found). **Fix them before going on.**
   `DATA:` / `NOTE:` lines are the college's own figures looking odd: not our problem, leave them.
@@ -200,13 +200,17 @@ as a definition change (§3.5): see `basis()` in `build/build_dataset.py`.
 ### 4.1 Run them, in this order, one at a time
 
 ```bash
-python3 check/check_accuracy.py --jobs 8                   # (a) value in its PDF section, (b) consistency   ~30 s
 python3 check/check_second_extraction.py --jobs 8          # (c) second reading: intake, placement, salary, spending
 python3 check/check_second_extraction.py --jobs 8 --rest   #     Ph.D, research, consultancy, PCS, student strength
 python3 check/check_second_extraction.py --jobs 8 --others #     everything else, incl. Innovation lists
 python3 build/build_dataset.py                             # attaches the `verified` status to every value
+python3 check/check_accuracy.py --jobs 8                   # (a) value in its PDF section, (b) consistency   ~30 s
 python3 check/check_values.py                              # (d) what the values MEAN; exits 1 on a parser bug
+python3 check/check_completeness.py --jobs 8               # (e) is everything the PDF prints in the data?
 ```
+
+Run the three (c) groups over **every** year. `--years` is for trying things out: `build_dataset.py` then marks
+every value `not checked` rather than trusting a partial run.
 
 Proof runs, whenever the parser or the checker changes:
 
@@ -232,6 +236,10 @@ python3 check/test_checkers.py               # ~1 min: plants errors in memory; 
   column name may be a bare number (a data row read as a header). Both must be 0. It also reports, as the
   colleges' own figures: male + female vs total, the state split vs total, and amounts whose digits and words
   disagree (`values_check.csv`).
+- **(e)** `check_completeness.py`. (a)-(d) start from what was stored, so a value never stored is invisible to
+  them. (e) starts from the PDF: every printed number must be accounted for by a stored value, amount in words or
+  "-"/"NA" cell of its section (or be part of a row or column name), every section heading must hold at least one
+  field, and every ticked questionnaire answer must be stored.
 - **Rule of thumb for any change to the parser:** run the new parser on every filing and compare field by field
   with the previous output before releasing. Every difference must fall into a class you expected; a number that
   changes value is a bug until shown otherwise.
@@ -243,6 +251,7 @@ python3 check/test_checkers.py               # ~1 min: plants errors in memory; 
 | `summary.txt`: `number_not_in_pdf`, `text_not_in_pdf` | 0 | parser bug: find the PDF, fix `build/parse_nirf.py`, re-parse all years |
 | `c_disagree.csv`, `c2_…`, `c3_…` | empty | open the PDF (`pdftotext -layout file.pdf - \| less`). Stored value wrong → parser bug. Stored right, reader wrong → add a row to `hand_checked.csv` (or fix the reader if there are many) |
 | `c_unchecked.csv`, `c2_…`, `c3_…` | empty or tiny | the reader can't lay out that row. Check by eye, add to `hand_checked.csv` |
+| `completeness.csv` | empty | something printed in a PDF is not in the data: parser bug (or a new layout: §9) |
 | `b_flags.csv` | anything | informational. "possible extraction error" verdicts must be looked at |
 | `check/check_overwrites.py`: `value->different` | 0 | parser bug: two rows written to one field name |
 | `check/test_checkers.py` | all caught | the checker got weaker: fix before trusting any result |
@@ -251,7 +260,7 @@ python3 check/test_checkers.py               # ~1 min: plants errors in memory; 
 Copy the first seven columns from the `c*_` row. Only add a row after reading the value in the PDF yourself.
 
 **Done when** `build/build_dataset.py` prints `verification: read twice N, hand-checked M` and nothing else
-("single-read", "DISAGREEMENT", "not checked" mean not done).
+("single-read", "DISAGREEMENT", "not checked", "hand check out of date" mean not done).
 
 ---
 

@@ -1,4 +1,4 @@
-NIRF 2024 Engineering - parser v0.11 - 2026-12-14 19:41
+NIRF 2024 Engineering - parser v0.12 - 2026-12-15 00:05
 PDFs: 200   parsed with no PARSE problems: 200   crashes: 0
 PARSE issues: 0   DATA flags: 0   NOTES: 16
 

@@ -10,7 +10,8 @@ check/check_accuracy.py - checks (a) and (b) of the accuracy plan (MAINTENANCE.m
     A pass is weak evidence for single-digit numbers (almost every PDF contains 0-9), so those
     are counted separately.
 
-(b) Consistency, on nirf_data/dataset/long.csv:
+(b) Consistency, on nirf_data/dataset/long.csv (run build/build_dataset.py first: (b) stops if the dataset was
+    built from other parsed files than the ones (a) reads):
     - student strength: male + female = total; within state + outside state + abroad = total
     - placement: placed + higher studies <= graduating; median salary present when someone was placed;
       median salary between Rs 50,000 and Rs 1 crore a year; admitted <= 1.2 x intake
@@ -44,10 +45,13 @@ OUT = ROOT / "accuracy"
 # Field naming (years -> {AY}, RENAMES, MOVED, 2019 academic-year spending) comes from the dataset builder itself,
 # so the checks always name fields exactly as the dataset does.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "build"))
-from build_dataset import basis, split_key  # noqa: E402
+from build_dataset import basis, parsed_fingerprint, split_key  # noqa: E402
 
 
 NUM = re.compile(r"\d+(?:\.\d+)?")
+# a questionnaire field ("... | 2. What actions ...? | value"): its ticked answers, joined with "; " by the parser,
+# are printed on separate lines and a page break can put other text between them, so each is looked for on its own
+ANSWERS = re.compile(r"\| \d{1,2}\.[^|]*\?[^|]*\| value$")
 
 
 def dec(x):
@@ -124,11 +128,11 @@ def check_file(json_path):
                 counts["found_weak_single_digit"] += 1
         else:
             kind = "text"
-            want = squash(v)
-            if region is not None and want in region[1]:
+            want = [squash(x) for x in (str(v).split("; ") if ANSWERS.search(key) else [v])]
+            if region is not None and all(w in region[1] for w in want):
                 where = "in_section"
             else:
-                where = "elsewhere_only" if want in sq else "not_in_pdf"
+                where = "elsewhere_only" if all(w in sq for w in want) else "not_in_pdf"
         counts[f"{kind}_{where}"] += 1
         if where != "in_section":
             field, period = split_key(key)
@@ -258,6 +262,12 @@ def main():
     t_a = time.time() - t0
     print(f"(a) done in {t_a:.0f}s, {len(misses)} not in their section", flush=True)
 
+    # (b) reads the dataset: it must have been built from the parsed files that (a) just read
+    built = ROOT / "dataset" / "built_from.txt"
+    fp = f"parsed files {parsed_fingerprint(ROOT)}"
+    if not built.exists() or built.read_text(encoding="utf-8").strip() != fp:
+        sys.exit(f"nirf_data/dataset/ was not built from the current parsed files ({fp}): "
+                 "run build/build_dataset.py first, then this check")
     a_keys = {(m[2], m[0], m[1], m[4], m[5]) for m in misses if m[8] == "not_in_pdf"}
     soft = {(m[2], m[0], m[1], m[4], m[5]) for m in misses if m[8] == "elsewhere_only"}
     flags, cross = check_b(a_keys, soft, set(args.years or []))

@@ -27,7 +27,9 @@ Every value carries `verified` (from nirf_data/accuracy/, see check/check_second
   hand-checked       read by eye in the PDF (nirf_data/accuracy/hand_checked.csv)
   single-read        found in its PDF section (check/check_accuracy.py) but the second reader could not place it
   computed summary   count/median the parser computed from a list of people (never printed as such)
-  not checked        the check results are missing or older than the parsed files: re-run the checks
+  not checked        the check results are missing, cover only some years, or were made from other parsed
+                     files (each run records a fingerprint of the files it read): re-run the checks
+  hand check out of date  hand_checked.csv was made for a different value than the one stored now: check again
   no value           the cell held "-", "NA" or "Nil" (see `printed`)
 
 Writes:
@@ -44,6 +46,7 @@ Writes:
                           git (long.csv is over GitHub's 100 MB limit). Same bytes on every rebuild of the same data.
 """
 import csv
+import hashlib
 import json
 import math
 import gzip
@@ -173,14 +176,22 @@ def load_verification(root):
     hand_checked.csv).
     Every stored value lands in exactly one of the three second-reading runs (c_, c2_, c3_) as agree, disagree or
     unchecked, so a value not listed as disagree/unchecked was read twice and agreed.
-    Returns (lookup {(nirf_id, year, category, raw key): status}, default status)."""
+    Returns (lookup {(nirf_id, year, category, raw key): status}, default status,
+             hand checks {key: the value checked by eye})."""
     acc = root / "accuracy"
     runs = [acc / f"{pre}summary.txt" for pre in ("c_", "c2_", "c3_")]
-    newest_parse = max(p.stat().st_mtime for p in (root / "parsed").rglob("*.json"))
-    if not all(r.exists() for r in runs) or min(r.stat().st_mtime for r in runs) < newest_parse:
-        print("WARNING: second-reading results missing or older than parsed/; every value marked 'not checked'. "
-              "Run check/check_second_extraction.py (all three groups) and rebuild.")
-        return {}, "not checked"
+    # a run counts only if it read every year and exactly the parsed files there are now. (File dates were used
+    # before: a run of one year then made every other year "read twice", and a fresh git clone has arbitrary dates.)
+    fp = parsed_fingerprint(root)
+    def current(run):
+        lines = run.read_text(encoding="utf-8").splitlines() if run.exists() else [""]
+        return " years=all " in lines[0] and f"parsed files {fp}" in lines
+    stale = [r.name for r in runs if not current(r)]
+    if stale:
+        print(f"WARNING: second-reading results {stale} are missing, cover only some years, or were made from other "
+              "parsed files; every value marked 'not checked'. Run check/check_second_extraction.py (all three "
+              "groups, every year) and rebuild.")
+        return {}, "not checked", {}
     status = {}
 
     def load(path, label):
@@ -193,21 +204,37 @@ def load_verification(root):
     for pre in ("c_", "c2_", "c3_"):
         load(acc / f"{pre}unchecked.csv", "single-read")
         load(acc / f"{pre}disagree.csv", "DISAGREEMENT (unresolved)")
-    load(acc / "hand_checked.csv", "hand-checked")
-    return status, "read twice"
+    hand = {}       # key -> the value that was checked by eye; the label holds only while that is still the value
+    with (acc / "hand_checked.csv").open(encoding="utf-8", newline="") as fh:
+        for r in csv.DictReader(fh):
+            hand[(r["nirf_id"], int(r["ranking_year"]), r["category"],
+                  f"{r['section']} | {r['row']} | {r['column']}")] = r["stored"]
+    return status, "read twice", hand
+
+
+def parsed_fingerprint(root):
+    """Which parsed files a check or build read: SHA-256 over every file's path and bytes (16 hex digits)."""
+    h = hashlib.sha256()
+    for f in sorted((root / "parsed").rglob("*.json")):
+        h.update(str(f.relative_to(root / "parsed")).encode())
+        h.update(hashlib.sha256(f.read_bytes()).digest())
+    return h.hexdigest()[:16]
 
 
 def main(root):
     out = root / "dataset"
     out.mkdir(exist_ok=True)
-    VERIFIED, VERIFIED_DEFAULT = load_verification(root)
+    VERIFIED, VERIFIED_DEFAULT, HAND = load_verification(root)
 
     def verified(nid, year, category, key, v=0):
         if v is None:
             return "no value"              # "-", "NA" or "Nil": nothing to verify but the printed text
         if " | roster | " in key:
             return "computed summary"      # count/median the parser computed from a list of people; not printed
-        return VERIFIED.get((nid, year, category, key), VERIFIED_DEFAULT)
+        k = (nid, year, category, key)
+        if k in HAND:
+            return "hand-checked" if HAND[k] == str(v) else "hand check out of date"
+        return VERIFIED.get(k, VERIFIED_DEFAULT)
 
 
     subs, fields, display, spelled = [], {}, defaultdict(Counter), {}
@@ -353,6 +380,7 @@ def main(root):
     print("verification: " + ", ".join(f"{k} {n:,}" for k, n in ver.most_common()))
     for name in ("long.csv", "lists.csv", "nirf.sqlite"):
         compress(out / name)
+    (out / "built_from.txt").write_text(f"parsed files {parsed_fingerprint(root)}\n", encoding="utf-8")
     print(f"contact details left out of lists: {dropped:,} cells")
     print("compressed: long.csv.gz, lists.csv.gz, nirf.sqlite.gz")
 

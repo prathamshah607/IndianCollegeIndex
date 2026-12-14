@@ -21,13 +21,14 @@ Waits --delay seconds between requests so it doesn't hammer NIRF's server.
 import argparse
 import csv
 import hashlib
-import html
 import json
+import os
 import re
 import sys
 import time
 from collections import Counter
 from datetime import datetime, timezone
+from html.parser import HTMLParser
 from pathlib import Path
 
 import requests
@@ -62,17 +63,95 @@ def ranking_pages(year, category):
     return [f"{BASE}/Rankings/{year}/{n}" for n in names]
 
 
-def ids_from_ranking(page_html):
-    """Institute IDs in page order, each with the text of its table row (rank, name, city, state...)."""
-    found = {}
-    for row in re.findall(r"<tr\b.*?</tr>", page_html, flags=re.S | re.I):
-        ids = ID_RE.findall(row)
-        if not ids:
+class _RankingTables(HTMLParser):
+    """Rows of the outer tables of a ranking page. The name cell holds a nested table of parameter scores
+    (TLR, RPC, GO, OI, PERCEPTION) and links ("More Details | Close"); a row NIRF commented out (<!-- -->) is not
+    shown on the page and is not read."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.depth, self.in_head, self.headers, self.rows = 0, False, [], []
+        self.row = self.cell = None
+        self.links = 0                      # inside <a>/<div> of an outer cell: links, not data
+        self.sub_head, self.sub_vals, self.sub_text = [], [], None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "table":
+            self.depth += 1
+            if self.depth == 1:
+                self.headers = []
+        elif self.depth == 1 and tag == "thead":
+            self.in_head = True
+        elif self.depth == 1 and tag == "th" and self.in_head:
+            self.headers.append("")
+        elif self.depth == 1 and tag == "tr" and not self.in_head:
+            self.row = []
+        elif self.depth == 1 and tag == "td" and self.row is not None:
+            self.cell = {"text": "", "span": int(dict(attrs).get("colspan") or 1)}
+            self.sub_head, self.sub_vals = [], []
+        elif self.depth == 1 and tag in ("a", "div") and self.cell is not None:
+            self.links += 1
+        elif self.depth == 2 and tag in ("th", "td") and self.cell is not None:
+            self.sub_text = ""
+
+    def handle_endtag(self, tag):
+        if tag == "table":
+            self.depth -= 1
+        elif self.depth == 1 and tag == "thead":
+            self.in_head = False
+        elif self.depth == 1 and tag in ("a", "div") and self.links:
+            self.links -= 1
+        elif self.depth == 1 and tag == "td" and self.cell is not None:
+            sub = [f"{h} {v}" for h, v in zip(self.sub_head, self.sub_vals)]
+            self.row.append((_squeeze(self.cell["text"]), self.cell["span"], sub))
+            self.cell, self.links = None, 0
+        elif self.depth == 1 and tag == "tr" and self.row is not None:
+            self.rows.append((list(self.headers), self.row))
+            self.row = None
+        elif self.depth == 2 and tag in ("th", "td") and self.sub_text is not None:
+            (self.sub_head if tag == "th" else self.sub_vals).append(_squeeze(self.sub_text))
+            self.sub_text = None
+
+    def handle_data(self, data):
+        if self.depth == 1 and self.in_head and self.headers:
+            self.headers[-1] += data
+        elif self.depth == 1 and self.cell is not None and not self.links:
+            self.cell["text"] += data
+        elif self.depth == 2 and self.sub_text is not None:
+            self.sub_text += data
+
+
+def _squeeze(t):
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def ranking_rows(page_html):
+    """Every institution row of a ranking page, in page order: (nirf_id, {column header: cell text}, row text).
+    The row text holds every cell, including the parameter scores of the nested table ("TLR (100) 95.70") and a
+    rank cell such as "Rank Withdrawn*", so a corrected rank or score changes it. Cells past the headers (NIRF's
+    hidden sort column) are named "column N"."""
+    p = _RankingTables()
+    p.feed(page_html)
+    out = []
+    for headers, cells in p.rows:
+        if not cells or not ID_RE.fullmatch(cells[0][0]):
             continue
-        cells = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", c))).strip()
-                 for c in re.findall(r"<td\b.*?</td>", row, flags=re.S | re.I)]
-        found.setdefault(ids[0], " | ".join(c for c in cells if c)[:300])
-    for i in ID_RE.findall(page_html):  # IDs outside table rows, just in case
+        named, pos = {}, 0
+        for text, span, _ in cells:
+            named[_squeeze(headers[pos]) if pos < len(headers) else f"column {pos + 1}"] = text
+            pos += span
+        sub = [x for _, _, s in cells for x in s]
+        out.append((cells[0][0], named, " | ".join([t for t, _, _ in cells] + sub)))
+    return out
+
+
+def ids_from_ranking(page_html):
+    """Institute IDs in page order, each with the text of its first table row (ID, name, city, state, score,
+    rank, parameter scores)."""
+    found = {}
+    for nirf_id, _, text in ranking_rows(page_html):
+        found.setdefault(nirf_id, text)
+    for i in ID_RE.findall(re.sub(r"<!--.*?-->", "", page_html, flags=re.S)):   # IDs outside table rows
         found.setdefault(i, "")
     return list(found.items())
 
@@ -85,10 +164,13 @@ def load_manifest(path):
 
 
 def save_manifest(path, rows):
-    with path.open("w", newline="", encoding="utf-8") as f:
+    """Written to a temporary file, then renamed: an interrupted run never leaves a half-written manifest."""
+    tmp = path.with_name(path.name + ".part")
+    with tmp.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=MANIFEST_FIELDS)
         w.writeheader()
         w.writerows(rows.values())
+    os.replace(tmp, path)
 
 
 def main():
@@ -149,8 +231,27 @@ def main():
         key = (nirf_id, y, cat)
         local = pdf_dir / f"{nirf_id}.pdf"
         url = f"{BASE}/nirfpdfcdn/{y}/pdf/{pdf_folder}/{nirf_id}.pdf"
-        if local.exists() and manifest.get(key, {}).get("status") == "ok":
-            print(f"[{n}/{len(targets)}] {nirf_id} already downloaded")
+        if local.exists():
+            # never re-downloaded or overwritten: the saved PDF is the record of what NIRF served
+            # (check/check_source_changes.py looks for later changes without touching it)
+            have = manifest.get(key, {})
+            if have.get("status") == "ok":
+                if str(local.stat().st_size) != have["bytes"]:
+                    print(f"[{n}/{len(targets)}] {nirf_id} WARNING: {local} is {local.stat().st_size} bytes, the "
+                          f"manifest says {have['bytes']}: left as it is, check it by hand")
+                else:
+                    print(f"[{n}/{len(targets)}] {nirf_id} already downloaded")
+                continue
+            data = local.read_bytes()
+            manifest[key] = {"nirf_id": nirf_id, "year": y, "category": cat, "rank_page": page, "ranking_row": row,
+                             "url": url, "local_path": str(local), "bytes": len(data),
+                             "sha256": hashlib.sha256(data).hexdigest(),
+                             "status": "ok" if data.startswith(b"%PDF") else "failed",
+                             "error": "manifest row rebuilt from the file on disk (not re-downloaded)",
+                             "downloaded_at": datetime.fromtimestamp(local.stat().st_mtime, timezone.utc)
+                             .isoformat(timespec="seconds")}
+            save_manifest(manifest_path, manifest)
+            print(f"[{n}/{len(targets)}] {nirf_id} on disk but not in the manifest: recorded from the file, not fetched")
             continue
         entry = {"nirf_id": nirf_id, "year": y, "category": cat, "rank_page": page, "ranking_row": row,
                  "url": url, "local_path": str(local), "bytes": "", "sha256": "", "status": "", "error": "",
@@ -159,7 +260,9 @@ def main():
             r = get(s, url)
             if not r.content.startswith(b"%PDF"):
                 raise RuntimeError("response is not a PDF")
-            local.write_bytes(r.content)
+            part = local.with_name(local.name + ".part")    # renamed only once complete
+            part.write_bytes(r.content)
+            os.replace(part, local)
             entry.update(bytes=len(r.content), sha256=hashlib.sha256(r.content).hexdigest(), status="ok")
             print(f"[{n}/{len(targets)}] {nirf_id} ok ({len(r.content) // 1024} KB)")
         except RuntimeError as e:

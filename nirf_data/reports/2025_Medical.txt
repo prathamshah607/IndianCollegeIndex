@@ -1,4 +1,4 @@
-NIRF 2025 Medical - parser v0.11 - 2026-12-14 20:42
+NIRF 2025 Medical - parser v0.12 - 2026-12-15 00:05
 PDFs: 50   parsed with no PARSE problems: 50   crashes: 0
 PARSE issues: 0   DATA flags: 1   NOTES: 10
 

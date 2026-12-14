@@ -2,6 +2,26 @@
 
 ## 1.1 (unreleased)
 
+Parser v0.12 and an audit of the checkers and the fetch script (every hole below was shown by planting it):
+
+- **2025 "Sustainable Living Practices" answers were missing** from all 260 filings that have the questionnaire
+  (a list of "•" answers, not a table). Now one field per question, ticked answers joined with "; ": 1,492 fields.
+  Nothing else changed in any filing, apart from one name that held an undecodable "(cid:12)" character.
+- **One withdrawn college was placed in the wrong city**: IR-N-N-71 (Faculty of Dental Sciences, Varanasi) was
+  listed in Mumbai, taken from the next row of NIRF's page. City, state and map pin corrected.
+- New `check/check_completeness.py`: starts from the PDF and reports anything printed that is not in the data.
+- `maintain/update_year.sh` gates read only the current step's output. Before, an old log line or report could
+  pass a failed parse, a crashed check or an overwritten value.
+- `verified` labels: a second reading counts only if it covered every year and the current parsed files; a
+  "hand-checked" label holds only while the value is the one that was checked.
+- Second reader: text compared including punctuation; where a column is blank, the values' columns are now
+  confirmed from their positions on the page.
+- `check_source_changes.py` could not see a changed rank or score (99% of rows compared only the ID).
+- `fetch_nirf.py` never overwrites a saved PDF and writes files atomically; a network error on a file whose name
+  contains "404" is no longer counted as "NIRF does not serve it".
+- Now: 955,579 table values in 382 fields, 77,491 list values; 1,033,026 read twice and in agreement, 44 checked by
+  hand (two earlier hand checks were for the "(cid:12)" name, which both readers now read).
+
 Parser v0.11: every rule in the parser was measured on all 6,214 filings and checked against the PDFs. Six rules
 damaged data in 1.0. All values were re-read; the result was compared field by field with 1.0 and every difference
 falls into one of the fixes below (no number changed value).

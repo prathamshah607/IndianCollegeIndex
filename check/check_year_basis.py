@@ -6,7 +6,7 @@ spending tables were by Academic Year, from 2020 by Financial Year: a definition
 Run this for a new year and compare with the previous year's output; any table whose label changed is a definition
 change to handle in build/build_dataset.py (basis()) and check/check_accuracy.py.
 
-Use:  python check/check_year_basis.py 2026 [--every 10]      (reads every 10th PDF of that year; ~1 min)
+Use:  python check/check_year_basis.py 2026 [--every 10]      (reads every PDF of that year; --every 10 for a quick look)
 """
 import argparse
 import re
@@ -20,7 +20,7 @@ LABEL = re.compile(r"\s*(Academic|Financial|Calendar) [Yy]ear")
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("year")
-    ap.add_argument("--every", type=int, default=10, help="read every Nth PDF (1 = all)")
+    ap.add_argument("--every", type=int, default=1, help="read every Nth PDF (default 1: all. Every 10th missed tables that only 10-30 filings have, e.g. Innovation)")
     args = ap.parse_args()
     c = Counter()
     pdfs = sorted(Path(f"nirf_data/pdfs/{args.year}").rglob("*.pdf"))[::args.every]

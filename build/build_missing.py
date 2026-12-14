@@ -74,7 +74,7 @@ def main():
         if b:
             reason = "band: not hosted" if (cat, b["band"]) not in HOSTED else "not served by NIRF"
             add(nid, year, cat, b["band"], b["name"], b["city"], b["state"], reason, r["error"])
-        elif "404" in r["error"]:
+        elif r["error"] == "HTTP 404":
             add(nid, year, cat, "", "", "", "", "not served by NIRF", r["error"])
         else:
             add(nid, year, cat, "", "", "", "", "download failed", r["error"])

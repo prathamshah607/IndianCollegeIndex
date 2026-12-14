@@ -14,8 +14,9 @@
 #   download  every PDF of the year (fetch/fetch_nirf.py, 0.75 s between requests; ~1-2 h)
 #   parse     build/parse_all.py; must end "PARSE issues 0, crashes 0"
 #   review    maintain/diff_fields.py + check/check_year_basis.py vs the previous year -> STOP for a person (MAINTENANCE.md §3.5-3.6)
-#   checks    check/check_accuracy.py, check/check_second_extraction.py x3, build/build_dataset.py, check/check_values.py;
-#             must end fully verified, with no number stored as text or used as a name
+#   checks    check/check_second_extraction.py x3, build/build_dataset.py, check/check_accuracy.py, check/check_values.py,
+#             check/check_completeness.py; must end fully verified, every value found in its PDF, no number stored
+#             as text or used as a name, and nothing in the PDFs left out of the data
 #   proof     check/check_overwrites.py + check/test_checkers.py (only with --proof, or after a parser/checker change)
 #   missing   build/build_missing.py
 # Not here (manual, see MAINTENANCE.md): the AISHE refresh (§6) and check/check_source_changes.py (§5, network, ~1.5 h).
@@ -39,11 +40,13 @@ done
 PREV=$((Y - 1))
 STEPS="snapshot ids download parse review checks proof missing"
 LOG=nirf_data/update_${Y}.log
+OUT=nirf_data/update_${Y}.step.log   # this step's output only: every check below reads this, never the whole log,
+                                     # so a line left over from an earlier run can never pass a bad one
 started=0; [ -z "$FROM" ] && started=1
 
-run() {      # print and run a command (or only print with --dry-run)
-  echo "+ $*" | tee -a "$LOG"
-  [ $DRY -eq 1 ] || "$@" 2>&1 | tee -a "$LOG"
+run() {      # print and run a command (or only print with --dry-run); a failing command stops the script
+  echo "+ $*" | tee -a "$LOG" "$OUT"
+  [ $DRY -eq 1 ] || "$@" 2>&1 | tee -a "$LOG" "$OUT" || stop "'$*' failed (exit code above is not 0): see its output"
 }
 stop() { echo "STOPPED at '$step': $*" | tee -a "$LOG"; exit 1; }
 busy() {     # never start a heavy job while another one runs (two at once crashed the machine)
@@ -56,6 +59,7 @@ for step in $STEPS; do
   [ "$step" = "$FROM" ] && started=1
   [ $started -eq 1 ] || continue
   [ -n "$ONLY" ] && [ "$step" != "$ONLY" ] && continue
+  : > "$OUT"
   echo "=== $step  $(date '+%F %H:%M')" | tee -a "$LOG"
   [ $DRY -eq 1 ] || busy
   case $step in
@@ -92,7 +96,7 @@ EOF
         --download-only --ids-file "nirf_data/band_ids_${Y}_hosted.csv"
     fi
     if [ $DRY -eq 0 ]; then
-      n=$(python3 -c "import csv; print(sum(1 for r in csv.DictReader(open('nirf_data/manifest.csv')) if r['year']=='$Y' and r['status']=='failed' and '404' not in r['error']))")
+      n=$(python3 -c "import csv; print(sum(1 for r in csv.DictReader(open('nirf_data/manifest.csv')) if r['year']=='$Y' and r['status']=='failed' and r['error'] != 'HTTP 404'))")
       [ "$n" -eq 0 ] || stop "$n downloads failed with network errors: re-run '--only download' (already-downloaded PDFs are skipped)"
       echo "404s (reports NIRF does not serve) are expected; build/build_missing.py records them." | tee -a "$LOG"
     fi
@@ -101,8 +105,8 @@ EOF
   parse)
     if [ $ALL -eq 1 ]; then run python3 build/parse_all.py; else run python3 build/parse_all.py --years "$Y"; fi
     if [ $DRY -eq 0 ]; then
-      tail -3 nirf_data/parse_all.log | grep -q "PARSE issues 0, crashes 0" \
-        || stop "parse problems: see nirf_data/parse_all.log and nirf_data/reports/${Y}_*.txt (MAINTENANCE.md §3.4)"
+      grep -qE "^TOTAL .*PARSE issues 0, crashes 0$" "$OUT" \
+        || stop "parse problems: see the TOTAL line above and nirf_data/reports/${Y}_*.txt (MAINTENANCE.md §3.4)"
     fi
     ;;
 
@@ -132,23 +136,26 @@ EOF
     ;;
 
   checks)
-    run python3 check/check_accuracy.py --jobs 8
     run python3 check/check_second_extraction.py --jobs 8
     run python3 check/check_second_extraction.py --jobs 8 --rest
     run python3 check/check_second_extraction.py --jobs 8 --others
-    run python3 build/build_dataset.py
-    run python3 check/check_values.py || true    # exits 1 on a parser bug: the check below stops with a message
+    run python3 build/build_dataset.py             # before check_accuracy: its part (b) reads the dataset
+    run python3 check/check_accuracy.py --jobs 8
+    run python3 check/check_values.py              # exits 1 on a parser bug: stops here
+    run python3 check/check_completeness.py --jobs 8  # exits 1 if anything printed in a PDF is not in the data
     if [ $DRY -eq 0 ]; then
-      grep -qE "^  number (stored as text|used as a name) +0$" nirf_data/accuracy/values_check.txt \
-        && [ "$(grep -cE "^  number (stored as text|used as a name) +0$" nirf_data/accuracy/values_check.txt)" -eq 2 ] \
+      [ "$(grep -cE "^  number (stored as text|used as a name) +0$" "$OUT")" -eq 2 ] \
         || stop "check/check_values.py: numbers stored as text or used as names: parser bug (nirf_data/accuracy/values_check.csv)"
-      bad=$(grep -E "^  (number|text)_not_in_pdf" nirf_data/accuracy/summary.txt | awk '{s+=$2} END {print s+0}')
-      [ "$bad" -eq 0 ] || stop "$bad values not found in their PDF: parser bug (MAINTENANCE.md §4.3)"
+      [ "$(grep -cE "^  (number_not_stored|empty_section|answer_not_stored|undecoded_glyph) +0$" "$OUT")" -eq 4 ] \
+        || stop "check/check_completeness.py: something printed in a PDF is not in the data (nirf_data/accuracy/completeness.csv)"
+      [ "$(grep -cE "^  (number_not_in_pdf|text_not_in_pdf|no_text) +0$" "$OUT")" -eq 3 ] \
+        || stop "values not found in their PDF, or a PDF could not be read: parser bug (MAINTENANCE.md §4.3)"
       dis=$(for f in nirf_data/accuracy/c_disagree.csv nirf_data/accuracy/c2_disagree.csv nirf_data/accuracy/c3_disagree.csv; do tail -n +2 "$f"; done | wc -l)
       unc=$(for f in nirf_data/accuracy/c_unchecked.csv nirf_data/accuracy/c2_unchecked.csv nirf_data/accuracy/c3_unchecked.csv; do tail -n +2 "$f"; done | wc -l)
-      ver=$(grep "^verification:" "$LOG" | tail -1)
+      ver=$(grep "^verification:" "$OUT" | tail -1 || true)
+      [ -n "$ver" ] || stop "build/build_dataset.py printed no verification line"
       echo "second reading: $dis disagreements, $unc unplaced (hand-checked ones are listed but already resolved)" | tee -a "$LOG"
-      echo "$ver" | grep -qE "single-read|DISAGREEMENT|not checked" \
+      echo "$ver" | grep -qE "single-read|DISAGREEMENT|not checked|out of date" \
         && stop "not fully verified ($ver). Resolve nirf_data/accuracy/c*_disagree.csv and c*_unchecked.csv rows (MAINTENANCE.md §4.3), then '--from checks'"
       echo "fully verified: $ver" | tee -a "$LOG"
     fi
@@ -159,8 +166,9 @@ EOF
       run python3 check/check_overwrites.py --jobs 8
       run python3 check/test_checkers.py
       if [ $DRY -eq 0 ]; then
-        grep -E "^  value->different +0 " "$LOG" >/dev/null || stop "check/check_overwrites.py found overwritten values"
-        tail -20 "$LOG" | grep -E "^TOTAL" | awk '{split($3,a,"/"); exit !(a[1]==a[2])}' \
+        [ "$(grep -cE "^  (value->different|value->empty) +0 |^  errors +0$" "$OUT")" -eq 3 ] \
+          || stop "check/check_overwrites.py found overwritten values, or PDFs it could not read"
+        grep -E "^TOTAL" "$OUT" | awk '{split($3,a,"/"); ok = (a[1]==a[2] && a[2]>0)} END {exit !(NR==1 && ok)}' \
           || stop "check/test_checkers.py missed planted errors: the checker is weaker than it should be"
       fi
     else

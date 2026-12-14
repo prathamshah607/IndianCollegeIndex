@@ -1,5 +1,5 @@
 {
- "parser_version": "0.11",
+ "parser_version": "0.12",
  "institute": "S.R.M. Institute of Science and Technology",
  "nirf_id": "IR-O-U-0473",
  "ranking_year": 2025,
@@ -22,7 +22,7 @@
   "PCS Facilities: Facilities of Physically Challenged Students": 3,
   "NAAC Accreditation": 4,
   "Multiple Entry/Exit and Indian Knowledge System": 5,
-  "Sustainable Living Practices": 0,
+  "Sustainable Living Practices": 6,
   "Faculty Details": 1
  },
  "fields": {
@@ -398,6 +398,12 @@
   "Multiple Entry/Exit and Indian Knowledge System | 3. Has your institution introduced courses on Indian Knowledge System? | value": "YES",
   "Multiple Entry/Exit and Indian Knowledge System | 4. Has your institution established the Grievance Redressal Cell? | value": "YES",
   "Multiple Entry/Exit and Indian Knowledge System | 5. Is your institution admitting students through National and State Level entrance exam? | value": "YES",
+  "Sustainable Living Practices | 1. What specific programs does the institution/university have in place to reduce or eliminate single-use plastics on campus? | value": "Ban on single-use plastic items (e.g., straws, cutlery, plates)",
+  "Sustainable Living Practices | 2. What actions has the institution/university taken to reduce its carbon footprint? (Select all that apply) | value": "Energy-efficient buildings; Renewable energy installations; Offsetting emissions; Sustainable procurement",
+  "Sustainable Living Practices | 3. What is the level of recycling infrastructure available on your campus? | value": "Comprehensive infrastructure (bins, awareness, collection systems)",
+  "Sustainable Living Practices | 4. What type of rainwater harvesting system has been implemented at your institution/university? | value": "Rooftop Rainwater Harvesting System; Surface Runoff Harvesting System; Percolation Pit System; Recharge Wells; Storage Tank System",
+  "Sustainable Living Practices | 5.Which renewable energy sources are installed on your institution/ university campus ? (Please select all that apply) | value": "Solar Panels; Geothermal Energy",
+  "Sustainable Living Practices | 6. What is the institution’s approach to minimizing food waste? | value": "Food donation programs; Composting systems; Sustainable food procurement",
   "Faculty Details | Number of faculty members entered | value": 4466
  },
  "words": {

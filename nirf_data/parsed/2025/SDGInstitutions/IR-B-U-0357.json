@@ -1,5 +1,5 @@
 {
- "parser_version": "0.11",
+ "parser_version": "0.12",
  "institute": "National Institute of Technology Rourkela",
  "nirf_id": "IR-B-U-0357",
  "ranking_year": 2025,
@@ -14,7 +14,7 @@
   "Details of Energy and Water Consumption": 18,
   "Details Related to Environment": 15,
   "Details of Waste generated, recycled and reused": 21,
-  "Sustainable Living Practices": 0,
+  "Sustainable Living Practices": 12,
   "Faculty Details": 1
  },
  "fields": {
@@ -183,6 +183,18 @@
   "Details of Waste generated, recycled and reused | Amount of Biogas generated from the Food Waste (in KWH) | 2023-24": 0,
   "Details of Waste generated, recycled and reused | Amount of Biogas generated from the Food Waste (in KWH) | 2022-23": 0,
   "Details of Waste generated, recycled and reused | Amount of Biogas generated from the Food Waste (in KWH) | 2021-22": 0,
+  "Sustainable Living Practices | 1. What initiatives has the institute undertaken to support national sustainability schemes? | value": "Plastic-Free Campuses (Supporting Plastic Waste Management Rules); Biodiversity and Afforestation (Supporting National Mission for a Green India); Sustainable horticulture Practices; Environmental Education and Awareness Programs; Participating in Sustainable Development Goals",
+  "Sustainable Living Practices | 2. What specific programs does the institution/university have in place to reduce or eliminate single-use plastics on campus? | value": "Ban on single-use plastic items (e.g., straws, cutlery, plates)",
+  "Sustainable Living Practices | 3. What actions has the institution/university taken to reduce its carbon footprint? (Select all that apply) | value": "Energy-efficient buildings; Renewable energy installations; Offsetting emissions; Sustainable procurement",
+  "Sustainable Living Practices | 4. What is the level of recycling infrastructure available on your campus? | value": "Comprehensive infrastructure (bins, awareness, collection systems)",
+  "Sustainable Living Practices | 5. What type of rainwater harvesting system has been implemented at your institution/university? | value": "Rooftop Rainwater Harvesting System; Surface Runoff Harvesting System; Percolation Pit System; Recharge Wells; Storage Tank System",
+  "Sustainable Living Practices | 6. Are there dedicated green spaces (e.g., parks, gardens, green roofs) on campus? | value": "Campus Biodiversity Park; Eco-Friendly Green Belt; Botanical Garden; Sustainable Urban Forest; Herbal and Medicinal Plant Garden; Waterfront or Lake Reserve; Green Walkways and Lawns; Rainwater Harvesting Garden; Community Garden; Environmental Research Zones",
+  "Sustainable Living Practices | 7. Which renewable energy sources are installed on your institution/university campus? (Please select all that apply) | value": "Solar Panels",
+  "Sustainable Living Practices | 8. Does your institution celebrate a dedicated Tree Planting Day or participate in large-scale tree plantation drives? | value": "Annually with large-scale participation (1000+ trees planted each year)",
+  "Sustainable Living Practices | 9. Does your institution in India publicly track and disclose its carbon footprint or other environmental metrics? | value": "The carbon footprint is tracked and disclosed through reports like Green Campus Reports or Sustainability Reports; The institution discloses environmental metrics (e.g., water usage, waste management) as part of government or regulatory requirements like the National Green Tribunal (NGT) directives; Both carbon footprint and other environmental metrics are tracked and disclosed under initiatives like Swachh Bharat Abhiyan or Smart Campus programs",
+  "Sustainable Living Practices | 10. How does the institution address social issues such as poverty, healthcare, and education in the local community? (Select all that apply) | value": "Partnerships with local schools for education programs; Medical camps and healthcare initiatives; Employment or skill development training programs; Social entrepreneurship initiatives",
+  "Sustainable Living Practices | 11. What is the institution’s approach to minimizing food waste? | value": "Food donation programs; Composting systems; Sustainable food procurement",
+  "Sustainable Living Practices | 12. What sustainable transportation options does the institution promote or provide? (Select all that apply) | value": "Public transportation subsidies; Bicycle-sharing programs; Electric vehicle charging stations; Carpooling incentives; Walking paths or pedestrian-friendly campus",
   "Faculty Details | Number of faculty members entered | value": 408
  },
  "words": {

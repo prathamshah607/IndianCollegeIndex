@@ -1,4 +1,4 @@
-NIRF 2025 SDGInstitutions - parser v0.11 - 2026-12-14 19:41
+NIRF 2025 SDGInstitutions - parser v0.12 - 2026-12-15 00:05
 PDFs: 10   parsed with no PARSE problems: 10   crashes: 0
 PARSE issues: 0   DATA flags: 0   NOTES: 0
 
@@ -16,13 +16,13 @@ Every section heading found, and in how many PDFs:
     10/10  sustainable living practices
     10/10  faculty details
 
-IR-B-I-1074  Indian Institute of Technology Delhi  | 148 fields in 12 sections
-IR-B-U-0101  Indian Agricultural Research Institute  | 130 fields in 12 sections
-IR-B-U-0108  JAMIA MILLIA ISLAMIA-NEW DELHI  | 166 fields in 12 sections
-IR-B-U-0109  Jawaharlal Nehru University  | 166 fields in 12 sections
-IR-B-U-0234  Manipal Academy of Higher Education-Manipal  | 216 fields in 12 sections
-IR-B-U-0357  National Institute of Technology Rourkela  | 166 fields in 12 sections
-IR-B-U-0456  Indian Institute of Technology Madras  | 202 fields in 12 sections
-IR-B-U-0473  S.R.M. Institute of Science and Technology  | 216 fields in 12 sections
-IR-B-U-0500  Banaras Hindu University  | 184 fields in 12 sections
-IR-B-U-0560  Indian Institute of Technology Roorkee  | 166 fields in 12 sections
+IR-B-I-1074  Indian Institute of Technology Delhi  | 160 fields in 12 sections
+IR-B-U-0101  Indian Agricultural Research Institute  | 142 fields in 12 sections
+IR-B-U-0108  JAMIA MILLIA ISLAMIA-NEW DELHI  | 178 fields in 12 sections
+IR-B-U-0109  Jawaharlal Nehru University  | 178 fields in 12 sections
+IR-B-U-0234  Manipal Academy of Higher Education-Manipal  | 228 fields in 12 sections
+IR-B-U-0357  National Institute of Technology Rourkela  | 178 fields in 12 sections
+IR-B-U-0456  Indian Institute of Technology Madras  | 214 fields in 12 sections
+IR-B-U-0473  S.R.M. Institute of Science and Technology  | 228 fields in 12 sections
+IR-B-U-0500  Banaras Hindu University  | 196 fields in 12 sections
+IR-B-U-0560  Indian Institute of Technology Roorkee  | 178 fields in 12 sections

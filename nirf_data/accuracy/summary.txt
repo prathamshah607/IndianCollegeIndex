@@ -1,11 +1,11 @@
-check_accuracy.py  years=all  filings=6214  time (a) 20s, total 27s
+check_accuracy.py  years=all  filings=6214  time (a) 26s, total 36s
 
 (a) value appears in the PDF's text
-  values checked        1033000
+  values checked        1034618
   number_in_section     862419
   number_elsewhere_only 4899
   number_not_in_pdf     0
-  text_in_section       165227
+  text_in_section       166845
   text_elsewhere_only   455
   text_not_in_pdf       0
   found_weak_single_digit182540

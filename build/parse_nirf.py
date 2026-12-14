@@ -32,7 +32,7 @@ from collections import Counter, OrderedDict
 
 import pdfplumber
 
-PARSER_VERSION = "0.11"
+PARSER_VERSION = "0.12"
 YEAR = re.compile(r"^(19|20)\d{2}(-\d{2,4})?$")
 DATE = re.compile(r"^\d{1,2}[-/.]\d{1,2}[-/.](19|20)\d{2}$")
 YEAR_RANGE = re.compile(r"^(19|20)\d{2}-\d{2,4}$")
@@ -48,7 +48,8 @@ ROSTER_DROP = re.compile(r"name|date|srno|sr\.? ?no|s\.? ?no|email|phone|pan|aad
 
 
 def clean(cell):
-    return re.sub(r"\s+", " ", cell or "").strip()
+    # "(cid:12)": a glyph the PDF gives no character for (v0.12; 1 filing). pdftotext drops it too.
+    return re.sub(r"\s+", " ", re.sub(r"\(cid:\d+\)", "", cell or "")).strip()
 
 
 def amount(c):
@@ -149,16 +150,21 @@ def is_date(cell):
 
 # ---------------------------------------------------------------- reading the PDF
 
-def heading_lines(page, table_boxes):
-    """Bold text lines outside every table on the page: the PDF's section headings."""
+def text_lines(page, table_boxes):
+    """Text lines outside every table on the page: (top, "heading", text) for bold lines, the PDF's section
+    headings; (top, "loose", text) for a questionnaire question or ticked answer printed outside the table
+    (v0.12: it happens at a page break; 13 lines in 260 filings)."""
     out = []
     for line in page.extract_text_lines(return_chars=True):
         if any(b[1] - 1 <= line["top"] <= b[3] + 1 for b in table_boxes):
             continue
         bold = sum("Bold" in c["fontname"] for c in line["chars"])
+        text = clean(line["text"])
         if bold > len(line["chars"]) / 2:
             # "Faculty Details2": a footnote digit glued to the last word
-            out.append((line["top"], re.sub(r"(?<=[a-z])\d$", "", clean(line["text"]))))
+            out.append((line["top"], "heading", re.sub(r"(?<=[a-z])\d$", "", text)))
+        elif BULLET.match(text) or NUMBERED_QUESTION.match(text):
+            out.append((line["top"], "loose", text))
     return out
 
 
@@ -170,11 +176,14 @@ def read(path):
         first_text = pdf.pages[0].extract_text() or ""
         for page in pdf.pages:
             tables = page.find_tables()
-            events = [(top, "heading", text) for top, text in heading_lines(page, [t.bbox for t in tables])]
+            events = text_lines(page, [t.bbox for t in tables])
             events += [(t.bbox[1], "table", t) for t in tables]
             for _, kind, obj in sorted(events, key=lambda e: e[0]):
                 if kind == "heading":
                     current = obj
+                    continue
+                if kind == "loose":
+                    sections.setdefault(current or "(no heading)", []).append([obj])
                     continue
                 rows = [[clean(c) for c in r] for r in obj.extract()]
                 rows = [r for r in rows if any(r)]
@@ -196,6 +205,10 @@ def is_subheading(row):
 
 
 QUESTION_LABEL = re.compile(r"^(no\.|number) of\b", re.I)
+# v0.12: the 2025 "Sustainable Living Practices" questionnaire: a one-column table of numbered questions, each
+# followed by its ticked answers ("• Solar Panels"; the SDG Institutions form prints them without the "•")
+NUMBERED_QUESTION = re.compile(r"^\d{1,2}\.\s*\S.*\?")
+BULLET = re.compile(r"^•\s*")
 
 
 def is_inline_question(row, cols):
@@ -257,12 +270,18 @@ def flatten(section, rows, fields, issues, words=None, printed=None):
     printed = {} if printed is None else printed
     cols, prefix, data, word_rows = None, "", [], []
     value_headers = set()     # id(cols) of headers over rows whose first cell is a value, not a label
+    answers = OrderedDict()   # questionnaire question -> its ticked answers
+    one_column = all(len(r) == 1 for r in rows)
     for i, row in enumerate(rows):
         nxt = rows[i + 1] if i + 1 < len(rows) else None
         if i == 0 and is_two_column_header(row, nxt):
             cols = unique(row)
             value_headers.add(id(cols))
+        elif one_column and NUMBERED_QUESTION.match(prefix) and not NUMBERED_QUESTION.match(row[0]):
+            answers.setdefault(prefix, []).append(BULLET.sub("", row[0]))
         elif is_subheading(row):
+            if BULLET.match(row[0]):
+                issues.append(f"PARSE: {section!r} has a ticked answer with no question above it: {row[0]!r}")
             prefix = row[0]
         elif is_record_header(row, nxt):
             cols = unique(row)
@@ -346,6 +365,15 @@ def flatten(section, rows, fields, issues, words=None, printed=None):
             if old is not None and old != v:
                 issues.append(f"PARSE: {key!r} given two values in one row ({old!r}, {v!r}); kept the second")
             fields[key] = v
+    for question, ticked in answers.items():
+        # one field per question; several ticked answers are joined with "; " in the order printed
+        key = f"{section} | {question} | value"
+        if key in fields:
+            issues.append(f"PARSE: {key!r} given two values in one row ({fields[key]!r}, {ticked!r}); kept the second")
+        answer = "; ".join(ticked)
+        fields[key] = None if answer.lower() in NULLS else answer
+        if fields[key] is None:
+            printed[key] = answer           # a ticked "None": no value, as for every "None" / "Nil" cell
     for after, cols, row in word_rows:
         above = written.get(after, {})
         for j, cell in enumerate(row[1:], 1):

@@ -1,4 +1,4 @@
-check_second_extraction.py c2_ years=all  filings=6214  time 17s
+check_second_extraction.py c2_ years=all  filings=6214  time 21s
 
 stored non-empty values in checked tables    340249
   agree         340249  (100.00%)
@@ -14,3 +14,4 @@ by ranking year (agree / disagree / unchecked):
   2023    53511 /     0 /      0
   2024    59442 /     0 /      0
   2025    60814 /     0 /      0
+parsed files 89083850e05cd3ac

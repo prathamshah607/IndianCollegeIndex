@@ -22,11 +22,15 @@ import argparse
 import csv
 import html
 import re
+import sys
 import time
 from collections import defaultdict
 from pathlib import Path
 
 import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "fetch"))
+import fetch_nirf as fn  # noqa: E402
 
 BASE = "https://www.nirfindia.org"
 HEADERS = {"User-Agent": "Mozilla/5.0 (Indian College Data research; open-data project)"}
@@ -61,16 +65,12 @@ def categories(page):
 
 
 def top_rows(page):
-    """(id, name, city, state) for each ranked row. The name cell holds a nested score table, so the
-    city and state are the first two plain cells after that nested table closes."""
-    rows = []
-    for m in re.finditer(r"<td>\s*(IR-[A-Z]-[A-Z]-\d+)\s*</td>\s*<td>(.*?)(?:<div|</td>)", page, re.S):
-        rest = page[m.end():m.end() + 20000]
-        cm = re.search(r"</table>\s*</div>\s*</td>\s*<td>(.*?)</td>\s*<td>(.*?)</td>", rest, re.S)
-        if not cm:
-            cm = re.search(r"<td>(.*?)</td>\s*<td>(.*?)</td>", rest, re.S)
-        rows.append((m.group(1), text(m.group(2)), text(cm.group(1)) if cm else "", text(cm.group(2)) if cm else ""))
-    return rows
+    """(id, name, city, state) for each ranked row of a table with a City column, read by fetch/fetch_nirf.py's
+    ranking_rows(): cells by their column header, the nested score table kept apart, rows NIRF commented out
+    skipped. (The regex used until 1.1 took the next college's city and state for a row without a score table:
+    the withdrawn IR-N-N-71, Varanasi, was listed in Mumbai.)"""
+    return [(nid, c.get("Name", ""), c["City"], c.get("State", ""))
+            for nid, c, _ in fn.ranking_rows(page) if "City" in c]
 
 
 def band_rows(page):

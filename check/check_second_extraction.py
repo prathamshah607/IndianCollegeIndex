@@ -24,14 +24,19 @@ student strength) and writes c2_*.
 """
 import argparse
 import csv
+import html
 import json
 import re
 import subprocess
+import sys
 import time
 from collections import Counter, OrderedDict
 from functools import partial
 from multiprocessing import Pool
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "build"))
+from build_dataset import parsed_fingerprint  # noqa: E402
 
 ROOT = Path("nirf_data")
 OUT = ROOT / "accuracy"
@@ -93,6 +98,49 @@ def same(a, b):
     return squash(a) == squash(b)
 
 
+NUMBERED = re.compile(r"^\d{1,2}\.\s*[A-Z]")    # "1. What ...", "5.Which ..."
+PLACEHOLDER = re.compile(r"^\s*\(\d+\)$")    # " (2)": an unnamed spacer column, always empty
+
+
+def page_lines(pdf):
+    """Words of every page with their boxes (pdftotext -bbox), grouped into text lines: [[(x0, x1, text)], ...]
+    per page, top to bottom."""
+    out = subprocess.run(["pdftotext", "-bbox", str(pdf), "-"], capture_output=True, text=True, timeout=120).stdout
+    pages = []
+    for pg in re.findall(r"<page[^>]*>(.*?)</page>", out, re.S):
+        rows = {}
+        for x0, y0, x1, t in re.findall(r'<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="[\d.]+">(.*?)</word>', pg):
+            rows.setdefault(round(float(y0)), []).append((float(x0), float(x1), html.unescape(t)))
+        pages.append([sorted(rows[y]) for y in sorted(rows)])
+    return pages
+
+
+def columns_by_position(pages, label, names, tokens):
+    """Which of the columns `names` each value in `tokens` sits under, from word positions on the page: the
+    nearest column-name centre, using the closest line above the row (or at the foot of the previous page) that
+    holds every column name. None if the row or such a header line cannot be found, or if two copies of the row
+    disagree."""
+    if not all(len(n.split()) == 1 for n in names) or not all(len(t.split()) == 1 for t in tokens):
+        return None
+    want = squash(label)
+    answers = set()
+    for p, lines in enumerate(pages):
+        for i, line in enumerate(lines):
+            if len(line) <= len(tokens) or [w[2] for w in line[-len(tokens):]] != tokens:
+                continue
+            lead = squash(" ".join(w[2] for w in line[:-len(tokens)]))
+            if not lead or not want.startswith(lead):
+                continue
+            above = lines[:i][::-1] + (pages[p - 1][::-1] if p else [])
+            head = next((h for h in above if all(any(w[2] == n for w in h) for n in names)), None)
+            if head is None:
+                return None
+            centre = {n: next((w[0] + w[1]) / 2 for w in head if w[2] == n) for n in names}
+            answers.add(tuple(min(names, key=lambda n: abs(centre[n] - (w[0] + w[1]) / 2))
+                              for w in line[-len(tokens):]))
+    return answers.pop() if len(answers) == 1 else None
+
+
 def check_file(json_path, target=None):
     target = target or TARGET
     jp = Path(json_path)
@@ -125,6 +173,7 @@ def check_file(json_path, target=None):
             lines_of.setdefault(current, []).append(line)
 
     counts, disagree, unchecked = Counter(), [], []
+    boxes = [None]                         # word positions, read only when a row needs them
 
     def compare(sec, row, pairs):
         """pairs: [((col, stored), cell text, [continuation fragments])]"""
@@ -165,6 +214,20 @@ def check_file(json_path, target=None):
                 # label line, then a line of years, then a line of values
                 above = [r for r, _ in pending if squash(r).startswith(first)]
                 if above and len(cells) == 1:
+                    # a questionnaire (2025 "Sustainable Living Practices": one column of text): the lines below a
+                    # numbered question, up to the next one, are its ticked answers, "•" or not
+                    j, ticks = n, []
+                    if NUMBERED.match(cells[0]) and all(len(cells_at(x)) <= 1 for x in lines):
+                        while j < len(lines) and not NUMBERED.match(lines[j].strip()):
+                            if lines[j].strip():
+                                ticks.append(lines[j].strip().lstrip("•").strip())
+                            j += 1
+                    k = next(k for k, (r, _) in enumerate(pending) if r == above[0])
+                    if ticks and len(pending[k][1]) == 1:
+                        compare(sec, above[0], [(pending[k][1][0], "; ".join(ticks), [])])
+                        del pending[k]
+                        n = j
+                        continue
                     waiting, years = above[0], None
                     continue
             if waiting and all(YEARLIKE.match(c) for c in cells):
@@ -200,8 +263,18 @@ def check_file(json_path, target=None):
                 if len(got) == len(cols):
                     match = (i, row, cols, got)
                 elif len(got) == sum(v is not None for _, v in cols):
-                    # blank cells vanish from the text line: compare the filled ones in order
-                    match = (i, row, [(c, v) for c, v in cols if v is not None], got)
+                    # blank cells vanish from the text line: compare the filled ones in order. When a real column
+                    # (not a " (2)" spacer) is blank, which column each value sits under is not known from the
+                    # text line, so it is read from the word positions on the page; unknown -> left unchecked.
+                    filled = [(c, v) for c, v in cols if v is not None]
+                    if any(v is None and not PLACEHOLDER.match(c) for c, v in cols):
+                        if boxes[0] is None:
+                            boxes[0] = page_lines(pdf)
+                        names = [c for c, _ in cols if not PLACEHOLDER.match(c)]
+                        under = columns_by_position(boxes[0], short or row, names, [t for _, t in got])
+                        if under != tuple(c for c, _ in filled):
+                            continue
+                    match = (i, row, filled, got)
                 else:
                     continue
                 break
@@ -278,6 +351,7 @@ def main():
              "by ranking year (agree / disagree / unchecked):"]
     for y, c in sorted(per_year.items()):
         lines.append(f"  {y}  {c['agree']:>7} / {c['disagree']:>5} / {c['unchecked']:>6}")
+    lines.append(f"parsed files {parsed_fingerprint(ROOT)}")      # build_dataset.py trusts this run only for these
     (OUT / (pre + "summary.txt")).write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 

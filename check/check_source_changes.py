@@ -6,8 +6,10 @@ unnoticed. This downloads each one again and compares:
 
   PDFs           SHA-256 of the fresh download vs manifest.csv
                  same / CHANGED (new bytes saved, original untouched) / GONE (404 now) / error (network: re-run)
-  ranking pages  the institutes listed (ID + row text: rank, name, city, score) vs our saved page, so a corrected
-                 rank or an added/removed college shows up even if the page's markup changed
+  ranking pages  the institutes listed (ID + row text: name, city, state, score, rank, parameter scores, read by
+                 fetch_nirf.ranking_rows) vs our saved page, so a corrected rank or score or an added/removed
+                 college shows up even if the page's markup changed. (Until 1.1 the row text held only the ID
+                 for 99% of rows: a changed rank or score was never seen.)
 
 Nothing in pdfs/ or rankings/ is modified. Fresh copies of changed files go to nirf_data/source_changes/<date>/.
 Results go to nirf_data/source_changes_<date>.csv, written as it goes; --resume skips what that file already has.
@@ -84,7 +86,7 @@ def main():
             time.sleep(args.delay)
             if new is None:
                 record(kind="page", year=year, category=cat, id_or_page=name, url=url, saved_copy="",
-                       result="GONE" if "404" in err else "error", detail=err)
+                       result="GONE" if err == "HTTP 404" else "error", detail=err)
                 continue
             old_rows = dict(fn.ids_from_ranking(p.read_text(encoding="utf-8", errors="replace")))
             new_rows = dict(fn.ids_from_ranking(new.decode("utf-8", errors="replace")))
@@ -116,7 +118,9 @@ def main():
             time.sleep(args.delay)
             base = dict(kind="pdf", year=r["year"], category=r["category"], id_or_page=r["nirf_id"], url=r["url"])
             if new is None:
-                record(**base, result="GONE" if "404" in err else "error", detail=err, saved_copy="")
+                record(**base, result="GONE" if err == "HTTP 404" else "error", detail=err, saved_copy="")
+            elif not new.startswith(b"%PDF"):
+                record(**base, result="error", detail="response is not a PDF (an error page?)", saved_copy="")
             elif hashlib.sha256(new).hexdigest() == r["sha256"]:
                 record(**base, result="same", detail="", saved_copy="")
             else:

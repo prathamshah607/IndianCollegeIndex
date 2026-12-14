@@ -10,10 +10,10 @@ national AISHE register, and checks every value twice against the PDF.
 | | |
 |---|---|
 | Filings | 6,214 (2019: 710 · 2020: 761 · 2021: 845 · 2022: 902 · 2023: 933 · 2024: 1,026 · 2025: 1,037) |
-| Values | 953,961 table values in 364 fields, plus 77,491 list values (startups, patents, programmes …). Another 47,460 cells are printed "-", "NA" or "Nil" and are kept as such |
+| Values | 955,579 table values in 382 fields, plus 77,491 list values (startups, patents, programmes …). Another 47,462 cells are printed "-", "NA" or "Nil" and are kept as such |
 | Institutions | 860, of which 836 are linked to an AISHE record (the other 24 have no AISHE entry we could confirm; 7 of these were checked by hand) |
 | Categories | All 17: Overall, University, College, Research, Engineering, Management, Pharmacy, Medical, Dental, Law, Architecture, Agriculture, Innovation, Open, Skill and State Public Universities, SDG Institutions |
-| Checked | Every value read by two independent methods and found to agree, except 46 checked by hand (see [How it was checked](#how-it-was-checked)) |
+| Checked | Every value read by two independent methods and found to agree, except 44 checked by hand (see [How it was checked](#how-it-was-checked)) |
 
 **What these numbers are.** Everything here is what each college reported to NIRF, exactly as it reported it.
 Nothing has been corrected or estimated. Where a college's figures don't add up, or it gave different figures for
@@ -119,15 +119,18 @@ The aim was a dataset whose accuracy can be shown, not just asserted. The checks
 1. **A second, independent reading.** The main reader (`build/parse_nirf.py`) uses the PDF's table borders. A second reader
    (`check/check_second_extraction.py`) uses a different tool, poppler's `pdftotext`, and works only from the positions of
    the text. Every stored value was compared with what the second reader found in the same table, row and column.
-   **Result: 1,031,406 values agree.** The other 46 are values the second reader could not place cleanly (long
+   **Result: 1,033,026 values agree.** The other 44 are values the second reader could not place cleanly (long
    wrapped names, unusual characters, amounts written in words, rows with no label). Each was checked one by one
-   against the PDF text and recorded with a note in `accuracy/hand_checked.csv`. All 46 match the stored value.
+   against the PDF text and recorded with a note in `accuracy/hand_checked.csv`. All 44 match the stored value.
 2. **Every value is in its PDF.** `check/check_accuracy.py` confirms that each value appears in the PDF's text under its
    own section heading. Result: 0 values not found in the PDF.
 3. **The checker was tested.** `check/test_checkers.py` plants errors (changed digits, swapped values, shortened text) and
    confirms the checks catch them. Result: 1,480 of 1,480 caught.
 4. **No values lost.** `check/check_overwrites.py` confirms that no value overwrote another while the tables were read.
-5. **Consistency.** Male + female = total, state totals, placed + higher studies ≤ graduated, salary ranges, and
+5. **Nothing left out.** `check/check_completeness.py` starts from the PDF: every printed number must be in the data,
+   every section must have at least one field, and every ticked questionnaire answer must be stored. Result: nothing
+   missing in 6,214 filings.
+6. **Consistency.** Male + female = total, state totals, placed + higher studies ≤ graduated, salary ranges, and
    the same batch across filings. These flag what *colleges* reported, not reading errors. The results are in
    `accuracy/b_flags.csv`, with a column saying whether the values involved were confirmed in the PDF.
 
@@ -172,7 +175,7 @@ from an ordinary connection.
 | `build/build_institutions.py` | Links institutions to the AISHE register |
 | `build/build_dataset.py` | Builds the dataset files |
 | `build/build_missing.py` | Writes `missing.csv` |
-| `check/check_accuracy.py`, `check/check_second_extraction.py`, `check/check_overwrites.py`, `check/test_checkers.py` | The accuracy checks |
+| `check/check_accuracy.py`, `check/check_second_extraction.py`, `check/check_completeness.py`, `check/check_overwrites.py`, `check/test_checkers.py` | The accuracy checks |
 | `check/check_year_basis.py`, `maintain/diff_fields.py`, `maintain/diff_institutions.py`, `check/check_source_changes.py` | Checks for changes between years and in the sources |
 | `maintain/update_year.sh` | Runs the yearly update in order and stops where a person must decide |
 

@@ -1,0 +1,6 @@
+check_completeness.py  years=all  filings=6214
+numbers printed in the PDFs (outside year-header rows)  867907
+  number_not_stored   0
+  empty_section       0
+  answer_not_stored   0
+  undecoded_glyph     0
