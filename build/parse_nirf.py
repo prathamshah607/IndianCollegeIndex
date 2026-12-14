@@ -108,7 +108,14 @@ def words_to_number(text):
     toks = [x for x in toks if x not in FILLER]
     if not toks:
         return None
-    total, cur, seen = 0, 0, False
+    if {"million", "billion"} & set(toks) and {"lakh", "lakhs", "lac", "lacs", "crore", "crores"} & set(toks):
+        return None               # two number systems mixed ("one million twenty three crore"): no reading is safe
+    # A scale word multiplies everything before it that is at a smaller scale: "one thousand twenty two crore" is
+    # (1000 + 22) crore, not 1000 + 22 crore. A scale that repeats or rises after a bigger part ("thirty four lakh
+    # thirty six lakh", "seventeen thousand forty seven thousand") is words out of order: unreadable, not guessed.
+    # Measured on all 203,334 amounts in words (14 Dec 2026): 230 more agree with their digits (160 had been called
+    # "differ widely" and hidden on the site), 538 garbled ones became unreadable instead of a guessed reading.
+    parts, cur, seen = [], 0, False          # parts: [(amount, scale)], scales strictly falling
     for x in toks:
         if x.isdigit():
             cur += int(x)
@@ -117,12 +124,19 @@ def words_to_number(text):
         elif x == "hundred":
             cur = (cur or 1) * 100
         elif x in SCALES:
-            total += (cur or 1) * SCALES[x]
+            scale = SCALES[x]
+            below = 0
+            while parts and parts[-1][1] < scale:
+                below += parts.pop()[0]
+            amount = (below + cur or 1) * scale
+            if parts and amount >= parts[-1][1]:
+                return None       # out of order: "one crore sixty one thousand seventy two lakh" is no number
+            parts.append((amount, scale))
             cur = 0
         else:
             return None
         seen = True
-    return total + cur if seen else None
+    return sum(a for a, _ in parts) + cur if seen else None
 
 
 def is_year(cell):
@@ -179,6 +193,17 @@ def read(path):
 
 def is_subheading(row):
     return bool(row[0]) and not any(row[1:])
+
+
+QUESTION_LABEL = re.compile(r"^(no\.|number) of\b", re.I)
+
+
+def is_inline_question(row, cols):
+    """'Number of students pursuing PG (MD/MS/DNB) program | | | 638' inside a table of year columns: a question of
+    its own with one answer, not a row of the table above (every Medical filing 2023-2025 has one below the Ph.D
+    graduates; v0.11 filed the answer as Ph.D graduates of the last year)."""
+    return (bool(cols) and sum(1 for c in cols[1:] if c and is_year(c)) >= 2
+            and bool(QUESTION_LABEL.match(clean(row[0]))) and sum(1 for c in row[1:] if c) == 1)
 
 
 def is_question(row):
@@ -248,6 +273,8 @@ def flatten(section, rows, fields, issues, words=None, printed=None):
             cols = unique(row)
         elif "in words" in row[0].lower():
             word_rows.append((len(data), cols, row))   # the amounts of the data row just above, in words
+        elif is_inline_question(row, cols):
+            data.append(("", None, row))                # its own field: no heading prefix, no year column
         else:
             data.append((prefix, cols, row))
 
@@ -278,7 +305,8 @@ def flatten(section, rows, fields, issues, words=None, printed=None):
         else:
             label = row[0] or f"row {n}"
         rowkey = (f"{prefix} / {label}" if label else prefix) if prefix else (label or "value")
-        if is_question(row) or (len(row) == 2 and not (cols and cols[1])) or (under_value_header and not yearcols):
+        if (is_question(row) or (len(row) == 2 and not (cols and cols[1])) or (under_value_header and not yearcols)
+                or (cols is None and sum(1 for c in row[1:] if c) == 1)):
             # question | answer, label | number
             cells = [("value", next((c for c in row[1:] if c), None))]
         else:

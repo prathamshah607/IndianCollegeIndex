@@ -1,4 +1,4 @@
-check_accuracy.py  years=all  filings=6214  time (a) 28s, total 39s
+check_accuracy.py  years=all  filings=6214  time (a) 20s, total 27s
 
 (a) value appears in the PDF's text
   values checked        1033000

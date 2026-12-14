@@ -282,8 +282,8 @@ def phd(f):
                 out["full_time"] = num
             elif r.endswith("part time"):
                 out["part_time"] = num
-        elif "ph.d students graduated" in r and fd["col"] == "{AY}":
-            out["graduated"][period] += num
+        elif "ph.d students graduated" in r and fd["col"] == "{AY}" and r.endswith(("/ full time", "/ part time")):
+            out["graduated"][period] += num     # only these two rows: v0.11 filed an MD/MS/DNB count here
     out["graduated"] = dict(sorted(out["graduated"].items()))
     return out
 
@@ -344,15 +344,31 @@ def list_tables(f):
 
 # ---------- year-by-year series across several filings ----------
 
+class Merged(dict):
+    """merge_periods' result; .said = {period: [(filing year, value)]}: what earlier filings gave for that period
+    when it differs from the figure kept."""
+    said = None
+
+
 def merge_periods(fs, getter):
     """{period: (value, filing)} across filings, oldest period first. Each filing covers ~3 years; where two
-    filings give the same year, the most recent filing wins (colleges sometimes revise figures)."""
-    out = {}
+    filings give the same year, the most recent filing's figure is charted (colleges sometimes revise figures) and
+    the earlier, different ones are kept in .said for the table: they differ often (measured 14 Dec 2026: 434 of
+    6,012 research overlaps, 909 of 8,025 Ph.D, 390 of them 5x or more), so neither is hidden."""
+    out, said = {}, defaultdict(list)
     for f in sorted(fs, key=lambda f: f["year"]):
         for period, v in getter(f).items():
-            if v is not None:
-                out[period] = (v, f)
-    return dict(sorted(out.items()))
+            if v is None:
+                continue
+            if period in out:
+                old, of = out[period]
+                same = abs(old - v) < 1 if isinstance(old, (int, float)) and isinstance(v, (int, float)) else old == v
+                if not same:
+                    said[period].append((of["year"], old))
+            out[period] = (v, f)
+    m = Merged(sorted(out.items()))
+    m.said = {k: [(y, v) for y, v in said[k] if y != out[k][1]["year"]] for k in said}
+    return m
 
 
 def intake(f, prog):

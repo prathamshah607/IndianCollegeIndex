@@ -1,4 +1,4 @@
-check_second_extraction.py c2_ years=all  filings=6214  time 24s
+check_second_extraction.py c2_ years=all  filings=6214  time 17s
 
 stored non-empty values in checked tables    340249
   agree         340249  (100.00%)

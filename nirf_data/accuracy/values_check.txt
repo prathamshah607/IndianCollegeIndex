@@ -9,5 +9,5 @@ DATA as reported by the colleges (not corrected):
   male + female != total            42 of 17,173
   only one of male/female given     0
   state split != total              0 of 17,147
-  amounts in words: agree 189,755, unreadable 6,831, differ 4,842, differ widely 1,921
-  digits vs words differ widely (5x or more): 1,921
+  amounts in words: agree 189,970, unreadable 7,369, differ 4,348, differ widely 1,662
+  digits vs words differ widely (5x or more): 1,662

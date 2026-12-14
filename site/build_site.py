@@ -181,8 +181,12 @@ def general_metrics():
         return get
 
     def recycled(f):
+        """Share of waste recycled, latest year. More recycled than generated (3 of 30 SDG figures, e.g. 29,20,00,000
+        kg recycled of 10,17,900 kg) cannot both be right: not ranked; the college page shows both as filed."""
         ys = [(y, v) for y, v in f["_sdg"].items() if v.get("waste") and v.get("recycled") is not None]
-        return (d.pct(ys[-1][1]["recycled"], ys[-1][1]["waste"]), ys[-1][0]) if ys else None
+        if not ys or ys[-1][1]["recycled"] > ys[-1][1]["waste"]:
+            return None
+        return d.pct(ys[-1][1]["recycled"], ys[-1][1]["waste"]), ys[-1][0]
 
     def energy_share(f):
         ys = [(y, v) for y, v in f["_sdg"].items() if v.get("energy_used") and v.get("energy_made") is not None]
@@ -243,7 +247,8 @@ def general_metrics():
         ("trees-on-campus", "Trees on campus", "num", "Total number of trees on campus, most recent year reported",
          last("_sdg", "trees")),
         ("waste-recycled", "Waste recycled or reused", "pct",
-         "Waste recycled and reused ÷ total waste generated × 100, most recent year reported", recycled),
+         "Waste recycled and reused ÷ total waste generated × 100, most recent year reported. A college reporting "
+         "more recycled than generated is left out (the two figures cannot both be right)", recycled),
         ("energy-made-on-campus", "Energy generated on campus", "pct",
          "Energy generated on campus (solar and others) ÷ energy used, per the electricity bill × 100, "
          "most recent year reported", energy_share),
@@ -480,10 +485,20 @@ class Site:
         return dict(title=label, explain=explain, svg=svg, cols=["Year", "Figure", "Reported in"], rows=rows)
 
     @staticmethod
-    def with_wide(m, wide):
+    def said(m, k, f, kind):
+        """'Reported in' text for one period of a merged series: the filing charted, then what earlier filings
+        said for the same period when they differ ("NIRF 2022; NIRF 2021 said 72")."""
+        return f"NIRF {f['year']}" + "".join(
+            f"; NIRF {y} said {ch.full(v, kind) if isinstance(v, (int, float)) else 'different figures'}"
+            for y, v in (getattr(m, "said", None) or {}).get(k, []))
+
+    def points(self, m, kind):
+        return [(k, v, self.said(m, k, f, kind)) for k, (v, f) in m.items()]
+
+    def with_wide(self, m, wide, kind):
         """Points for a chart: merged values, plus the periods whose only figure was held back because its digits
         and words disagree (shown in the table, never drawn)."""
-        pts = {k: (v, f"NIRF {f['year']}") for k, (v, f) in m.items()}
+        pts = {k: (v, self.said(m, k, f, kind)) for k, (v, f) in m.items()}
         for k, ((digits, words, wv), f) in wide.items():
             if k not in pts:
                 pts[k] = (None, f"NIRF {f['year']}|{digits}|{wv if wv is not None else ''}|{words}")
@@ -515,8 +530,8 @@ class Site:
                 median=self.series(med, "money", f"Median salary, {p['name']} graduates",
                                    "The middle yearly salary of placed graduates, by the year the batch graduated. "
                                    "NIRF does not ask colleges for the average (mean) salary."),
-                intake=self.series([(k, v, src(f)) for k, (v, f) in
-                                    d.merge_periods(fs, lambda f, pk=p["key"]: d.intake(f, pk)).items()], "num",
+                intake=self.series(self.points(d.merge_periods(fs, lambda f, pk=p["key"]: d.intake(f, pk)), "num"),
+                                   "num",
                                    f"Seats approved, {p['name']}",
                                    "First-year seats approved each year for these programmes."))
         blocks = out["blocks"]
@@ -542,14 +557,14 @@ class Site:
         add("Teachers", self.series(spf, "ratio", "Students per teacher",
                                     "All students ÷ faculty members. Lower means more teachers for each student."))
         m = d.merge_periods(fs, lambda f: f["_phd_grad"])
-        add("Research", self.series([(k, v, src(f)) for k, (v, f) in m.items()], "num", "Ph.D degrees awarded",
+        add("Research", self.series(self.points(m, "num"), "num", "Ph.D degrees awarded",
                                     "Full-time and part-time Ph.D graduates each year."))
         m = d.merge_periods(fs, lambda f: f["_research"])
-        add("Research", self.series(self.with_wide(m, d.merge_periods(fs, lambda f: f["_research_wide"])), "money",
+        add("Research", self.series(self.with_wide(m, d.merge_periods(fs, lambda f: f["_research_wide"]), "money"), "money",
                                     "Research funding received",
                                     "Money received for sponsored research projects each financial year."))
         m = d.merge_periods(fs, lambda f: f["_consult"])
-        add("Research", self.series(self.with_wide(m, d.merge_periods(fs, lambda f: f["_consult_wide"])), "money",
+        add("Research", self.series(self.with_wide(m, d.merge_periods(fs, lambda f: f["_consult_wide"]), "money"), "money",
                                     "Consultancy earnings",
                                     "Money received for consultancy work each financial year."))
         for kind, title, explain in [
@@ -569,7 +584,7 @@ class Site:
                 title = f"{title} (₹ {unit})"
                 if svg:
                     trows = [(x, *[ch.full(v, "money") if v is not None else "–" for v in r],
-                              src(m[x][1]) + ("; one part's digits and words do not match, so this year is not "
+                              self.said(m, x, m[x][1], "money") + ("; one part's digits and words do not match, so this year is not "
                                               "charted (see the filing)" if "_wide" in m[x][0] else ""))
                              for x, r in zip(xs, rows)]
                     blocks.append(("Spending", dict(title=title, explain=explain, svg=svg,
@@ -577,12 +592,12 @@ class Site:
 
         def yearly_part(group, key, sub, kind, title, explain, color=ch.BLUE):
             m = d.merge_periods(fs, lambda f: {y: v.get(sub) for y, v in f[key].items()})
-            add(group, self.series([(k, v, src(f)) for k, (v, f) in m.items()], kind, title, explain, color))
+            add(group, self.series(self.points(m, kind), kind, title, explain, color))
 
         yearly_part("Hospital", "_hosp", "beds", "num", "Hospital beds", "Number of beds in the hospital, by calendar year.")
         m = d.merge_periods(fs, lambda f: {y: v.get("opd") for y, v in f["_hosp"].items()})
         held = d.merge_periods(fs, lambda f: {y: v.get("opd_held") for y, v in f["_hosp"].items()})
-        pts = {k: (v, src(f)) for k, (v, f) in m.items()}
+        pts = {k: (v, self.said(m, k, f, "num")) for k, (v, f) in m.items()}
         for k, ((v, times), f) in held.items():
             pts.setdefault(k, (None, f"{src(f)}|held:{d.indian(v)} as filed: about {times} times this college's "
                                      f"figures for other years, while NIRF asks for the average per day; not charted"))
@@ -591,7 +606,7 @@ class Site:
                                     "Average out-patient (OPD) attendance per day, as reported for each calendar year."))
         m = d.merge_periods(fs, lambda f: {y: d.pct(v["occupied"], v["beds"]) for y, v in f["_hosp"].items()
                                            if v.get("beds") and v.get("occupied") is not None})
-        add("Hospital", self.series([(k, v, src(f)) for k, (v, f) in m.items()], "pct", "Hospital beds occupied",
+        add("Hospital", self.series(self.points(m, "pct"), "pct", "Hospital beds occupied",
                                     "Average beds occupied per day ÷ number of beds × 100.", ch.AQUA))
         yearly_part("Hospital", "_medgrad", "pg", "num", "MD/MS/DNB graduates",
                     "Students graduating from MD, MS and DNB programmes each year.")

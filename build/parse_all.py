@@ -4,6 +4,7 @@ then rebuild the dataset once.
 
     python build/parse_all.py                 # all years
     python build/parse_all.py --years 2019 2020
+    python build/parse_all.py --years 2022 2023 --categories Medical --no-build
 """
 import argparse
 import json
@@ -36,10 +37,12 @@ def work(p):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--years", nargs="*")
+    ap.add_argument("--categories", nargs="*")
     ap.add_argument("--no-build", action="store_true")
     args = ap.parse_args()
     pdfs = sorted(str(p) for p in (OUT / "pdfs").glob("*/*/*.pdf")
-                  if not args.years or p.parts[-3] in args.years)
+                  if (not args.years or p.parts[-3] in args.years)
+                  and (not args.categories or p.parts[-2] in args.categories))
     print(f"parsing {len(pdfs)} PDFs with parser v{PARSER_VERSION}")
     groups = {}
     with ProcessPoolExecutor(max_workers=8) as ex:   # more than ~8 pdfplumber workers can exhaust RAM

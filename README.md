@@ -66,8 +66,9 @@ unpack them with `gunzip -k`.
   ("8400000(Eight Lakh Forty Thousand)"). `value` is the digits; `words` is the text in words; `words_value` is the
   number the words spell; `words_check` compares them: `agree`; `differ` (under 5x apart, usually a word left out);
   `differ widely` (5x or more apart, e.g. ₹84 lakh in digits and ₹8.4 lakh in words: one of them is a typo, and
-  nothing says which); `unreadable` (the words could not be read as a number; nothing is guessed). Neither side is
-  ever corrected.
+  nothing says which); `unreadable` (the words could not be read as a number, including words out of order such as
+  "seventeen thousand forty seven thousand", or lakh/crore mixed with million; nothing is guessed). Neither side
+  is ever corrected.
 - **`verified`**: how the value was checked:
   - `read twice`: read by two independent methods, which agree.
   - `hand-checked`: checked one by one against the PDF text (19 values, each listed with a note in
