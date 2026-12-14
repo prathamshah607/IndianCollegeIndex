@@ -7,6 +7,45 @@
 {% if r.score and r.rank.isdigit() %}{{ stat(r.score, "score out of 100") }}{% endif %}
 </div>{% endmacro %}
 
+{% macro peer_list(c, s) %}{% set f = s.f %}
+<h3>Next to other colleges</h3>
+<p class="muted">Each figure next to the same figure from the other colleges in NIRF's {{ CATS[s.cat][1] }} data for {{ f.year }}. "Higher than 70%" means that 70% of the others reported a lower number.</p>
+<ul class="ctx">{% for r in s.ctx.peers %}
+<li><span>{{ r.label }}</span><b>{{ figure(r.kind, r.value) }}</b>
+<small>Higher than {{ "all" if r.pct == 100 else r.pct ~ "% of" }} {{ r.others | num }} other colleges. Middle value: {{ figure(r.kind, r.middle) }}.</small></li>{% endfor %}
+</ul>{% endmacro %}
+
+{% macro context_panel(c, s) %}{% set x = s.ctx %}
+{% if x.peers %}{{ peer_list(c, s) }}{% endif %}
+
+{% if x.changes or x.rank_change %}
+<h3>Change over four years</h3>
+<ul class="ctx">{% for r in x.changes %}
+<li><span>{{ "Median salary" if r.key == "median" else "Seats filled" }}, {{ program_name(r.prog) }}</span><b>{{ change_text(r) }}</b>
+<small>{% if r.key == "median" %}{{ r.old.median | money }} for the batch that joined in {{ r.old.entry }}, {{ r.new.median | money }} for the batch that joined in {{ r.new.entry }}.{% else %}{{ r.old.seats_pct | pct }} for the batch that joined in {{ r.old.entry }}, {{ r.new.seats_pct | pct }} for the batch that joined in {{ r.new.entry }}.{% endif %}
+{% if r.middle is not none %}Middle change among {{ r.others | num }} other colleges, same two batches: {{ change_text(dict(change=r.middle, unit=r.unit)) }}.{% endif %}</small></li>{% endfor %}
+{% if x.rank_change %}{% set a, b = x.rank_change %}
+<li><span>NIRF rank, {{ CATS[s.cat][1] }}</span><b>{{ rank_text(a._rank) }} → {{ rank_text(b._rank) }}</b>
+<small>In {{ a.year }} and in {{ b.year }}. A lower rank number is a higher place in NIRF's list.</small></li>{% endif %}
+</ul>
+{% if x.changes | selectattr("key", "equalto", "median") | list %}<p class="source">Salaries are in the rupees of each year; they are not adjusted for rising prices.</p>{% endif %}
+{% endif %}
+
+{% if x.restated.repeated %}
+<h3>Figures given differently in different filings</h3>
+<p>Each batch appears in up to three filings. Of the {{ x.restated.repeated | num }} batch figures that appear in more than one of {{ c.name }}'s {{ CATS[s.cat][1] }} filings, <b>{{ x.restated.different | num }}</b> {{ "was" if x.restated.different == 1 else "were" }} not the same in all of them.</p>
+<p class="source">A difference can be a correction. The filings do not give a reason.</p>
+{% if x.restated["items"] %}
+<details>
+<summary>See each one</summary>
+<ul class="ctx">{% for i in x.restated["items"] %}
+<li><span>{{ i.label }}, {{ program_name(i.prog) }}, joined {{ i.entry }}</span>
+<small>{% for f, v in i.said %}<a href="{{ f.url }}">NIRF {{ f.year }}</a>: {{ v | money if i.key == "median" else v | num }}{{ "; " if not loop.last }}{% endfor %}</small></li>{% endfor %}
+</ul>
+</details>
+{% endif %}
+{% endif %}{% endmacro %}
+
 {% macro pdf_link(f) %}{% if f.pdf %}<a href="{{ f.pdf }}" rel="nofollow noopener">original PDF on nirfindia.org</a>{% endif %}{% endmacro %}
 
 {% macro source(f) %}<p class="source">Source: {{ f.college.name }}'s NIRF {{ f.year }} {{ CATS[f.category][1] }} filing

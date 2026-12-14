@@ -21,6 +21,7 @@ from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 import charts as ch
+import context as cx
 import data as d
 
 SITE = "https://nirf-data.pages.dev"          # change here once the real address is known
@@ -33,7 +34,7 @@ PIN_ORDER = {"campus": 0, "district": 1, "city": 2}     # map position, most exa
 # NIRF IDs whose AISHE record is a different college: the site shows only what the filing itself says.
 # (The dataset keeps the link as made; this only stops the site showing another college's details.)
 TABS = {"placements": "Placements", "students": "Students", "teachers": "Teachers", "spending": "Spending",
-        "ranking": "NIRF rank",
+        "ranking": "NIRF rank", "context": "In context",
         # only for the categories whose form asks for them
         "hospital": "Hospital", "innovation": "Innovation", "sustainability": "Sustainability"}
 
@@ -357,6 +358,57 @@ def compare_metrics(f):
     return out
 
 
+def figure_str(kind, v):
+    """One figure as text, by its kind (the same kinds compare.js knows)."""
+    return {"money": money_str, "pct": pct_str, "ratio": ratio_str, "num": num_str,
+            "dec": lambda x: f"{x:.2f}"}[kind](v)
+
+
+def peer_figures(f):
+    """{key: (label, kind, value)} of one filing: the figures shown beside other colleges'."""
+    out = {}
+    for prog in f["_pl"]:
+        for key, label, kind, _, get in program_metrics(prog):
+            if (v := get(f["_pl"])):
+                out[key] = (label, kind, v[0])
+    for key, label, kind, value, _ in compare_metrics(f):
+        if key.startswith(("ontime-", "seats-")) or key in ("spending-per-student", "research-per-teacher",
+                                                             "phd-per-teacher"):
+            out[key] = (label, kind, value)
+    if f["_faculty"] and f["_tot"].get("total"):
+        out["students-per-faculty"] = ("Students per faculty member", "ratio", f["_tot"]["total"] / f["_faculty"])
+    return out
+
+
+def change_text(r):
+    """'+37%' or '+6 points'. A change that rounds to nothing is "no change"."""
+    n = round(r["change"])
+    if not n:
+        return "no change"
+    return f"{n:+,}%" if r["unit"] == "percent" else f"{n:+,} point{'s' if abs(n) != 1 else ''}"
+
+
+def context_metrics(ctx):
+    """The same three things for the compare page: (key, label, kind, value, detail)."""
+    out = []
+    for r in ctx["changes"]:
+        name = d.program_name(r["prog"])
+        label = "median salary" if r["key"] == "median" else "seats filled"
+        show = money_str if r["key"] == "median" else pct_str
+        out.append((f"change-{r['key']}-{r['prog']}", f"Change in {label}, {name}", "text", change_text(r),
+                    f"{show(r['old'][r['key']])} (joined {r['old']['entry']}) to "
+                    f"{show(r['new'][r['key']])} (joined {r['new']['entry']})"))
+    if ctx["rank_change"]:
+        a, b = ctx["rank_change"]
+        out.append(("change-rank", "NIRF rank, four years apart", "text",
+                    f"{rank_text(a['_rank'])} → {rank_text(b['_rank'])}", f"{a['year']} → {b['year']}"))
+    s = ctx["restated"]
+    if s["repeated"]:
+        out.append(("restated", "Batch figures given differently in different filings", "text",
+                    f"{s['different']} of {s['repeated']}", "figures that appear in more than one filing"))
+    return out
+
+
 # ---------- the build ----------
 
 class Site:
@@ -371,6 +423,7 @@ class Site:
                                 slug=d.slugify, catname=lambda c: d.CATEGORIES[c][1])
         self.env.globals.update(SITE=SITE, SITE_NAME=SITE_NAME, TAGLINE=TAGLINE, CATS=d.CATEGORIES,
                                 program_name=d.program_name, data_date=self.data_date, latest=d.latest,
+                                figure=figure_str, change_text=change_text, rank_text=rank_text,
                                 chart_split=ch.split, asset=asset,
                                 pct_of=pct_of,
                                 year_now=datetime.now().year)
@@ -439,6 +492,9 @@ class Site:
                 f["url"] = f"{c['url']}{f['_catslug']}-{f['year']}/"
                 f["cat_url"] = c["url"] if len(c["cats"]) == 1 else f"{c['url']}{f['_catslug']}/"
             self.colleges[key] = c
+        self.peers = cx.Peers(self.filings.values(), peer_figures)
+        self.changes = cx.Changes([fs for c in self.colleges.values() for cat in c["cats"]
+                                   if (fs := [f for f in c["filings"] if f["category"] == cat])])
         self.only = only
         self.states = defaultdict(list)
         for c in self.colleges.values():
@@ -528,7 +584,12 @@ class Site:
             groups = {g for g, _ in charts["blocks"]}
             tot = f["_tot"]
             ranked = [x for x in fs if x["_rank"]]
+            ctx = dict(peers=self.peers.rows(f), changes=self.changes.rows(fs), rank_change=cx.rank_change(fs),
+                       restated=cx.restated(fs))
+            f["_context"] = ctx                          # for the compare page's file
             has = dict(ranking=bool(ranked),
+                       context=bool(ctx["peers"] or ctx["changes"] or ctx["rank_change"]
+                                    or ctx["restated"]["repeated"]),
                        placements=any(p["now"] or p["batches"] for p in progs),
                        students=bool(tot.get("total") or f["_shares"] or f["_access"]) or "Students" in groups,
                        teachers=bool(f["_faculty"] or f["_phd"].get("full_time") or f["_phd"].get("graduated")
@@ -538,7 +599,7 @@ class Site:
                        innovation="Innovation" in groups or any(n for _, n in f["_startups"]),
                        sustainability="Sustainability" in groups)
             sections.append(dict(cat=cat, f=f, fs=fs, progs=progs, url=url, faq=faq_cat, charts=charts,
-                                 spend=spend, has=has, ranked=ranked, tabs=self.tabs(has, faq_cat)))
+                                 spend=spend, has=has, ranked=ranked, ctx=ctx, tabs=self.tabs(has, faq_cat)))
         ld = [self.crumbs_ld(self.college_crumbs(c)), {
             "@context": "https://schema.org", "@type": "CollegeOrUniversity", "name": c["name"],
             "url": SITE + c["url"],
@@ -799,7 +860,7 @@ class Site:
         for cat in c["cats"]:
             f = next(x for x in c["filings"] if x["category"] == cat)
             m = {}
-            new = compare_metrics(f)
+            new = compare_metrics(f) + context_metrics(f["_context"])
             for key, label, kind, value, detail in new:          # rank first
                 if key.startswith("nirf-"):
                     m[key] = [label, kind, value, detail]
@@ -808,6 +869,11 @@ class Site:
                 m[key] = [label, kind, v[0] if v else None, v[1] if v else ""]
             for key, label, kind, value, detail in new:
                 m.setdefault(key, [label, kind, value, detail])
+            for r in f["_context"]["peers"]:        # where each figure sits, said under the figure itself
+                if r["key"] in m:
+                    share = "all" if r["pct"] == 100 else f"{r['pct']}% of"
+                    pos = f"higher than {share} {r['others']} others"
+                    m[r["key"]][3] = f"{m[r['key']][3]}; {pos}" if m[r["key"]][3] else pos
             out["cats"][cat] = dict(name=d.CATEGORIES[cat][1], year=f["year"], url=f["url"], metrics=m)
         p = DIST / "data" / "college" / f"{c['slug']}.json"
         p.parent.mkdir(parents=True, exist_ok=True)

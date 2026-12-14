@@ -173,6 +173,12 @@ svg.chart .na { font-size: 12px; fill: #999; }
 .segbar span { border-radius: 4px; font-size: .8rem; font-weight: 600; line-height: 28px; padding-left: .4rem; white-space: nowrap; overflow: visible; min-width: 3px; }
 .orow > span { display: block; font-size: .88rem; color: var(--muted); }
 .orow .segbar { margin-top: .1rem; }
+/* "in context": one figure per row, its place in words under it */
+.ctx { list-style: none; margin: .4rem 0; padding: 0; }
+.ctx li { border-top: 1px solid var(--line); padding: .5rem 0; }
+.ctx span, .ctx small { display: block; }
+.ctx b { font-size: 1.15rem; }
+.ctx small { color: var(--muted); font-size: .9rem; line-height: 1.45; }
 /* "include students who did not graduate on time": swaps the .off bars for the .on ones, no script */
 input.late { margin: 0 .5rem 0 0; width: 1.1rem; height: 1.1rem; vertical-align: middle; accent-color: var(--accent); }
 input.late + label { font-size: .9rem; display: inline-block; max-width: calc(100% - 2rem); vertical-align: middle; padding: .45rem 0; cursor: pointer; }
@@ -232,13 +238,13 @@ details.tbl table { font-size: .88rem; }
 .subj { border-bottom: 1px solid var(--line); padding-bottom: .4rem; }
 .subj h3 small { font-weight: 400; font-size: .9rem; }
 .sub { font-weight: 600; margin: .8rem 0 0; }
-/* 5 or more tabs (Medical: + Hospital) do not fit one row on a phone: two rows of three boxes */
-.tabs.n5 ul, .tabs.n6 ul, .tabs.n7 ul { display: grid; grid-template-columns: repeat(3, 1fr); }
-.tabs.n5 li:nth-child(n+4) a, .tabs.n6 li:nth-child(n+4) a, .tabs.n7 li:nth-child(n+4) a { border-top: 1px solid var(--line); }
-.tabs.n5 li:nth-child(3n+1) a, .tabs.n6 li:nth-child(3n+1) a, .tabs.n7 li:nth-child(3n+1) a { box-shadow: none; }
+/* 5 or more tabs (Medical: + Hospital) do not fit one row on a phone: rows of three boxes */
+.tabs.n5 ul, .tabs.n6 ul, .tabs.n7 ul, .tabs.n8 ul { display: grid; grid-template-columns: repeat(3, 1fr); }
+.tabs.n5 li:nth-child(n+4) a, .tabs.n6 li:nth-child(n+4) a, .tabs.n7 li:nth-child(n+4) a, .tabs.n8 li:nth-child(n+4) a { border-top: 1px solid var(--line); }
+.tabs.n5 li:nth-child(3n+1) a, .tabs.n6 li:nth-child(3n+1) a, .tabs.n7 li:nth-child(3n+1) a, .tabs.n8 li:nth-child(3n+1) a { box-shadow: none; }
 @media (min-width: 60rem) {
-  .tabs.n5 ul, .tabs.n6 ul, .tabs.n7 ul { display: flex; }
-  .tabs.n5 li a, .tabs.n6 li a, .tabs.n7 li a { border-top: 0; }
+  .tabs.n5 ul, .tabs.n6 ul, .tabs.n7 ul, .tabs.n8 ul { display: flex; }
+  .tabs.n5 li a, .tabs.n6 li a, .tabs.n7 li a, .tabs.n8 li a { border-top: 0; }
   .tabs { margin: .4rem 0 0; padding: 0; }
   .tabs li { flex: 0 0 auto; }
   .tabs li + li a { box-shadow: none; }

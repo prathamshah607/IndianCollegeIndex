@@ -107,6 +107,13 @@ Seats filled = admitted ÷ approved seats; over 100% means more were admitted th
 </section>
 {% endif %}
 
+{% if s.has.context %}
+<section class="panel" id="context" role="tabpanel" aria-labelledby="tab-context">
+<h2>In context</h2>
+{{ m.context_panel(c, s) }}
+</section>
+{% endif %}
+
 {% set t = f._tot %}
 {% if s.has.students %}
 <section class="panel" id="students" role="tabpanel" aria-labelledby="tab-students">

@@ -9,6 +9,9 @@
 <h3><a href="{{ s.url }}">{{ CATS[s.cat][1] }}</a> <small class="muted">· NIRF {{ f.year }} filing</small></h3>
 {% if id == "ranking" %}
 {{ m.rank_panel(c, s) }}
+{% elif id == "context" %}
+{% if s.ctx.peers %}<details><summary>Next to other colleges ({{ s.ctx.peers|length }} figures)</summary>{{ m.peer_list(c, s) }}</details>{% endif %}
+<p class="muted">Change over four years and figures that differ between filings are on the subject's page.</p>
 {% elif id == "placements" %}
 {% for p in s.progs %}{% set b = p.now %}{% if b %}
 <p class="sub">{{ p.name | capitalize }} programmes · graduated {{ b.grad_year or b.entry }}</p>
