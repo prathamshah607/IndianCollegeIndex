@@ -5,7 +5,7 @@
 First release.
 
 - Ranking years 2019–2025, all 17 categories: 6,214 filings, 953,818 table values in 362 fields, 79,039 list values.
-- 860 institutions; 844 linked to an AISHE record.
+- 860 institutions; 840 linked to an AISHE record (20 have no AISHE entry; 4 of these confirmed by hand).
 - Parser v0.10.
 - Verification: 1,032,838 values read twice by independent methods and in agreement; 19 checked one by one
   (`accuracy/hand_checked.csv`); 0 values not found in their PDF; 1,473 of 1,473 planted errors caught.
