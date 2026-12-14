@@ -4,7 +4,8 @@
 {% if c.inst.year_established %} · Established {{ c.inst.year_established }}{% endif %}
 {% if c.inst.aishe_kind %} · {{ c.inst.aishe_kind | capitalize }}{% endif %}
 {% if c.inst.management %} · {{ c.inst.management }}{% endif %}</p>
-{% if c.pin %}<p><a class="maplink" href="/map/?c={{ c.slug }}">See on map</a></p>{% endif %}
+{% if c.pin or c.web %}<p class="herolinks">{% if c.pin %}<a class="maplink" href="/map/?c={{ c.slug }}">See on map</a>{% endif %}
+{% if c.web %}<a class="maplink" href="{{ c.web }}" rel="nofollow noopener">Visit website</a>{% endif %}</p>{% endif %}
 {% if s is not defined %}
 <p>What {{ c.name }} reported to NIRF, the Government of India's college ranking framework,
 in {{ c.filings|length }} filing{{ "s" if c.filings|length != 1 }} from {{ c.filings[-1].year }} to {{ c.filings[0].year }}.{% if sections|length == 1 %} Latest figures are from {{ c.filings[0].year }}.{% endif %}</p>

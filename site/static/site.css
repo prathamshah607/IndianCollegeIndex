@@ -196,6 +196,7 @@ details.tbl table { font-size: .88rem; }
 .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #257de0; }
 .dot.hollow { background: #fff; border: 3px solid #257de0; }
 .maplink { display: inline-block; padding: .5rem 0; font-weight: 600; }
+.herolinks { display: flex; flex-wrap: wrap; column-gap: 1.5rem; }
 .maplibregl-popup-content .links { margin: 0; }
 @media (min-width: 60rem) { #map { height: 75vh; } }
 

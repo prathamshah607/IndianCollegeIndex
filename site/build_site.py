@@ -10,6 +10,7 @@ reported by the college to NIRF.
 """
 import argparse
 import json
+import re
 import shutil
 import time
 from collections import Counter, defaultdict
@@ -111,6 +112,16 @@ def site_groups(insts):
 
 
 # ---------- small helpers used by templates ----------
+
+def official_site(text):
+    """AISHE's website field -> a link, or None if it is not one web address (an email, "-", two addresses).
+    Nothing is corrected."""
+    m = re.fullmatch(r"(?i)(https?://)?([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,})(/\S*)?", text.strip())
+    if not m:
+        return None
+    scheme, host, rest = m.groups()
+    return (scheme or "http://") + host + (rest or "")
+
 
 def pct_str(x):
     return "" if x is None else f"{x:.0f}%" if x >= 10 or x == 0 else f"{x:.1f}%"
@@ -344,6 +355,7 @@ class Site:
             c["pin"] = placed and dict(lat=float(placed[0]["lat"]), lon=float(placed[0]["lon"]),
                                        precision=placed[0]["precision"],
                                        district=insts.get(placed[0]["inst_key"], {}).get("district", ""))
+            c["web"] = official_site(inst.get("website", ""))
             for f in fs:
                 f["college"] = c
                 f["url"] = f"{c['url']}{f['_catslug']}-{f['year']}/"
