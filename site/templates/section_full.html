@@ -31,11 +31,18 @@ Seats filled = admitted ÷ approved seats; over 100% means more were admitted th
 <div class="charts">
 {% if pc.outcomes %}
 <figure class="chartbox">
-<figcaption><b>What graduates did, batch by batch</b><small>Out of the students who graduated on time in each year.</small></figcaption>
-{{ pc.legend | safe }}
+{% set can_join = pc.outcomes | selectattr("joined") | list %}
+<figcaption><b>What graduates did, batch by batch</b><small class="off">Out of the students who graduated on time in each year.</small>{% if can_join %}<small class="on">Out of everyone who joined each batch, including lateral entry.</small>{% endif %}</figcaption>
+{% if can_join %}<input type="checkbox" class="late" id="late-{{ p.key }}"><label for="late-{{ p.key }}">Include students who did not graduate on time</label>{% endif %}
+<div class="bars">
+<div class="off">{{ pc.legend | safe }}</div>
+{% if can_join %}<div class="on">{{ pc.legend_joined | safe }}</div>{% endif %}
 {% for o in pc.outcomes %}
-<div class="orow"><span>{{ o.b.grad_year or o.b.entry }} · {{ o.b.graduated | num }} graduates</span>{{ o.bar | safe }}</div>
+<div class="orow off"><span>{{ o.b.grad_year or o.b.entry }} · {{ o.b.graduated | num }} graduates</span>{{ o.bar | safe }}</div>
+{% if can_join %}<div class="orow on"><span>{{ o.b.grad_year or o.b.entry }} · {% if o.joined %}{{ o.b.joined | num }} joined</span>{{ o.joined | safe }}{% else %}not shown: the filing's numbers for this batch do not allow it</span>{% endif %}</div>{% endif %}
 {% endfor %}
+{% if can_join %}<p class="source on">"Did not graduate on time" is everyone who joined minus those who graduated in the normal number of years. It includes students who finished later and students who left; NIRF does not say which.</p>{% endif %}
+</div>
 {% if pc.outcomes | selectattr("over") | list %}<p class="source">In some years placed and higher studies add up to more than the graduates (a student can be counted in both), so those bars show only the two.</p>{% endif %}
 </figure>
 {% endif %}

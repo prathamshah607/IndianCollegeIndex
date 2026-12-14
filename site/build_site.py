@@ -9,6 +9,7 @@ Every sentence with a number is generated here from the data, never written by h
 reported by the college to NIRF.
 """
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -160,6 +161,12 @@ def money_str(x):
 
 def ratio_str(x):
     return "" if x is None else f"{x:.1f}"
+
+
+def asset(name):
+    """'/static/site.css?v=1a2b3c4d'. Browsers keep /static/ files for a week (_headers below), so a changed file needs
+    a new address, or a returning visitor gets this build's pages with the old styles and scripts."""
+    return f"/static/{name}?v={hashlib.sha256((HERE / 'static' / name).read_bytes()).hexdigest()[:8]}"
 
 
 # ---------- metrics: one number per filing, for lists and comparisons ----------
@@ -364,7 +371,7 @@ class Site:
                                 slug=d.slugify, catname=lambda c: d.CATEGORIES[c][1])
         self.env.globals.update(SITE=SITE, SITE_NAME=SITE_NAME, TAGLINE=TAGLINE, CATS=d.CATEGORIES,
                                 program_name=d.program_name, data_date=self.data_date, latest=d.latest,
-                                chart_split=ch.split,
+                                chart_split=ch.split, asset=asset,
                                 pct_of=pct_of,
                                 year_now=datetime.now().year)
         self.urls = defaultdict(list)       # sitemap group -> [path]
@@ -643,7 +650,7 @@ class Site:
             for b in reversed(bs):
                 bar, over = ch.outcome_bar(b)
                 if bar:
-                    rows.append(dict(b=b, bar=bar, over=over))
+                    rows.append(dict(b=b, bar=bar, over=over, joined=ch.joined_bar(b)))
             med = [(b.get("grad_year") or b["entry"], b["median"] if isinstance(b.get("median"), (int, float))
                     and b["median"] > 0 else None,
                     src(b["filing"]) + ("|{}|{}|{}".format(b["median_wide"][0], b["median_wide"][2] or "",
@@ -652,9 +659,10 @@ class Site:
                                                                   else "not charted")
                                          if b.get("median") == 0 else "")))
                    for b in bs]
+            names, colors = map(list, zip(*ch.OUTCOMES))
             out["progs"][p["key"]] = dict(
-                outcomes=rows, legend=ch.legend(["Placed", "Higher studies", "Neither, or not reported"],
-                                                [ch.BLUE, ch.ORANGE, ch.GREY]),
+                outcomes=rows, legend=ch.legend(names, colors),
+                legend_joined=ch.legend(names + [ch.LATE[0]], colors + [ch.LATE[1]]),
                 median=self.series(med, "money", f"Median salary, {p['name']} graduates",
                                    "The middle yearly salary of placed graduates, by the year the batch graduated. "
                                    "NIRF does not ask colleges for the average (mean) salary."),

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block head %}<link rel="stylesheet" href="/static/vendor/maplibre-gl.css">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ asset('vendor/maplibre-gl.css') }}">{% endblock %}
 {% block main %}
 <h1>Map of colleges</h1>
 <p>{{ n_points | indian }} colleges. Tap a circle to zoom in, a dot to see the college.</p>
@@ -18,6 +18,6 @@ college's district, as recorded by AISHE (Ministry of Education), which can be f
 GeoNames (via Open-Meteo). "Near me" uses your phone's location only inside your browser; it is never sent
 anywhere.</p>
 <noscript><p>The map needs JavaScript. You can also <a href="/states/">browse colleges by state</a>.</p></noscript>
-<script src="/static/vendor/maplibre-gl.js" defer></script>
-<script src="/static/map.js" defer></script>
+<script src="{{ asset('vendor/maplibre-gl.js') }}" defer></script>
+<script src="{{ asset('map.js') }}" defer></script>
 {% endblock %}

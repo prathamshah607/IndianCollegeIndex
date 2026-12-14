@@ -173,6 +173,13 @@ svg.chart .na { font-size: 12px; fill: #999; }
 .segbar span { border-radius: 4px; font-size: .8rem; font-weight: 600; line-height: 28px; padding-left: .4rem; white-space: nowrap; overflow: visible; min-width: 3px; }
 .orow > span { display: block; font-size: .88rem; color: var(--muted); }
 .orow .segbar { margin-top: .1rem; }
+/* "include students who did not graduate on time": swaps the .off bars for the .on ones, no script */
+input.late { margin: 0 .5rem 0 0; width: 1.1rem; height: 1.1rem; vertical-align: middle; accent-color: var(--accent); }
+input.late + label { font-size: .9rem; display: inline-block; max-width: calc(100% - 2rem); vertical-align: middle; padding: .45rem 0; cursor: pointer; }
+.chartbox .on, input.late:checked ~ .bars .off { display: none; }
+input.late:checked ~ .bars .on { display: block; }
+.chartbox:has(input.late:checked) figcaption .off { display: none; }
+.chartbox:has(input.late:checked) figcaption small.on { display: block; }
 details.tbl { border: 0; padding: 0; margin: .3rem 0 0; }
 details.tbl summary { font-weight: 400; font-size: .9rem; color: var(--link); min-height: 36px; padding: .4rem 0; }
 details.tbl table { font-size: .88rem; }

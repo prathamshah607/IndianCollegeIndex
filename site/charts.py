@@ -201,6 +201,21 @@ def segbar(parts, label):
     return "".join(out)
 
 
+OUTCOMES = [("Placed", BLUE), ("Higher studies", ORANGE), ("Neither, or not reported", GREY)]
+LATE = ("Did not graduate on time", YELLOW)
+
+
+def joined_bar(b):
+    """The same batch out of everyone who joined it (lateral entry included): outcome_bar's parts plus those who did
+    not graduate on time. Empty when the filing gives no number who joined (b["joined"], see data.batch_shares), or
+    when placed + higher studies pass the graduates: the parts would then add up to more than the batch."""
+    g, p, hs, joined = b.get("graduated"), b.get("placed"), b.get("higher"), b.get("joined")
+    if not all(isinstance(x, (int, float)) for x in (g, p, hs, joined)) or p + hs > g:
+        return ""
+    parts = [(n, v, c) for (n, c), v in zip(OUTCOMES + [LATE], (p, hs, g - p - hs, joined - g))]
+    return segbar(parts, f"Batch graduating {b.get('grad_year', '')}, out of everyone who joined")
+
+
 def outcome_bar(b):
     """Placed / higher studies / other, out of the students who graduated on time, for one batch."""
     g, p, hs = b.get("graduated"), b.get("placed"), b.get("higher")
