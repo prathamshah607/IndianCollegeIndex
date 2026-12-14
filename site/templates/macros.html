@@ -11,8 +11,9 @@
 <figcaption><b>{{ b.title }}</b><small>{{ b.explain }}</small></figcaption>
 {{ b.svg | safe }}
 <details class="tbl"><summary>See the numbers</summary>
-<table><thead><tr>{% for col in b.cols %}<th>{{ col }}</th>{% endfor %}</tr></thead>
-<tbody>{% for r in b.rows %}<tr>{% for v in r %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+<div class="scroll"><table><thead><tr>{% for col in b.cols %}<th>{{ col }}</th>{% endfor %}</tr></thead>
+<tbody>{% for r in b.rows %}<tr>{% for v in r %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+{% for n in b.notes %}<p class="source">* {{ n }}</p>{% endfor %}
 </details>
 </figure>{% endmacro %}
 

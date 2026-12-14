@@ -59,6 +59,27 @@ def hold_back_opd(filings):
                 del f["_hosp"][y]["opd"]
 
 
+def as_said(old, kept, kind):
+    """An earlier filing's figure as text. Amounts are shown rounded; when it rounds to the same text as the figure
+    charted it is given to the rupee, so the note never looks like a repeat (224 cases, 14 Dec 2026)."""
+    text = ch.full(old, kind)
+    if kind == "money" and text == ch.full(kept, kind):
+        return f"₹{d.indian(old)}"
+    return text
+
+
+def footnote(rows):
+    """Keep the last column ('Reported in') short enough for a phone: anything after the filing's name moves under
+    the table, and its row is marked *. -> (rows, notes)"""
+    out, notes = [], []
+    for r in rows:
+        head, sep, rest = r[-1].partition("; ")
+        out.append((*r[:-1], head + (" *" if sep else "")))
+        if sep:
+            notes.append(f"{r[0]}: {rest}")
+    return out, notes
+
+
 def wide_text(note, kind):
     """Table text for a chart point left empty: 'not reported', a held-back figure's own note ('held:...'), or both
     readings when digits and words disagree."""
@@ -482,15 +503,32 @@ class Site:
             label = f"{label} (₹ {unit})"
         rows = [(x, ch.full(v, kind) if v is not None else wide_text(note, kind), note.split("|")[0])
                 for x, v, note in points]
-        return dict(title=label, explain=explain, svg=svg, cols=["Year", "Figure", "Reported in"], rows=rows)
+        rows, notes = footnote(rows)
+        return dict(title=label, explain=explain, svg=svg, cols=["Year", "Figure", "Reported in"], rows=rows,
+                    notes=notes)
 
     @staticmethod
     def said(m, k, f, kind):
         """'Reported in' text for one period of a merged series: the filing charted, then what earlier filings
-        said for the same period when they differ ("NIRF 2022; NIRF 2021 said 72")."""
-        return f"NIRF {f['year']}" + "".join(
-            f"; NIRF {y} said {ch.full(v, kind) if isinstance(v, (int, float)) else 'different figures'}"
-            for y, v in (getattr(m, "said", None) or {}).get(k, []))
+        gave for the same period where it differs ("NIRF 2022; NIRF 2021 said 72"). For spending (a dict of parts)
+        each differing part is named; a year whose parts are all the same gets no clause."""
+        out = f"NIRF {f['year']}"
+        for y, old in (getattr(m, "said", None) or {}).get(k, []):
+            if not isinstance(old, dict):
+                out += f"; NIRF {y} said {as_said(old, m[k][0], kind)}"
+                continue
+            kept = m[k][0]
+            if "_wide" in kept:
+                continue                # the year is not charted, and its row says why
+            if "_wide" in old:          # a sum there may be missing an item: its parts cannot be compared
+                out += f"; NIRF {y}'s digits and words for this year did not match"
+                continue
+            parts = [f"{name} {as_said(old[name], kept.get(name), 'money')}" if name in old else f"nothing for {name}"
+                     for name in dict.fromkeys([*kept, *old])
+                     if name not in old or name not in kept or abs(old[name] - kept[name]) >= 1]
+            if parts:
+                out += f"; NIRF {y} said " + ", ".join(parts)
+        return out
 
     def points(self, m, kind):
         return [(k, v, self.said(m, k, f, kind)) for k, (v, f) in m.items()]
@@ -502,6 +540,11 @@ class Site:
         for k, ((digits, words, wv), f) in wide.items():
             if k not in pts:
                 pts[k] = (None, f"NIRF {f['year']}|{digits}|{wv if wv is not None else ''}|{words}")
+            elif f["year"] > m[k][1]["year"]:     # an older filing's figure is charted: say what the newer one gave
+                v, note = pts[k]
+                said = f'{ch.full(float(wv), kind)} in words' if wv is not None else f'"{words}" in words'
+                pts[k] = (v, f"{note}; NIRF {f['year']} gave {ch.full(float(digits), kind)} in digits but {said}, "
+                             "so its figure is not charted")
         return [(k, v, note) for k, (v, note) in sorted(pts.items())]
 
     def college_charts(self, fs, progs):
@@ -587,8 +630,9 @@ class Site:
                               self.said(m, x, m[x][1], "money") + ("; one part's digits and words do not match, so this year is not "
                                               "charted (see the filing)" if "_wide" in m[x][0] else ""))
                              for x, r in zip(xs, rows)]
+                    trows, notes = footnote(trows)
                     blocks.append(("Spending", dict(title=title, explain=explain, svg=svg,
-                                                    cols=["Year", *names, "Reported in"], rows=trows)))
+                                                    cols=["Year", *names, "Reported in"], rows=trows, notes=notes)))
 
         def yearly_part(group, key, sub, kind, title, explain, color=ch.BLUE):
             m = d.merge_periods(fs, lambda f: {y: v.get(sub) for y, v in f[key].items()})
