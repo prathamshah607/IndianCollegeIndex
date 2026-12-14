@@ -1,0 +1,25 @@
+inst_key,aishe_code,reason
+C-16897,U-1337,"St. Aloysius College, Mangaluru became St. Aloysius (Deemed to be University); AISHE U-1337 is in Dakshina Kannada (Mangaluru). Other St. Aloysius entries are its evening college and institutions in Bengaluru, Kerala, Jabalpur. Web-verified: own NIRF 2026 file shows IR-O-U-1337."
+C-20830,C-21115,"St. Joseph's College of Commerce, Bengaluru; AISHE C-21115 is in Bengaluru Urban. The other match, C-49633, is a different college in Dharwad. Web-verified: AISHE file only (SJCC's AQAR leaves the AISHE field blank)."
+I-1045,C-8993,"R. C. Patel Institute of Pharmaceutical Education and Research, Shirpur (Dhule); exact name in AISHE. Web-verified: AISHE file only."
+I-1048,S-198,"IMT Nagpur is run by the Centre for Advanced Education; AISHE S-198 'Centre for Advanced Education Institute of Management Technology', Nagpur. Only IMT entry in Nagpur. Web-verified: NIRF 2026 ID IR-M-S-198. Its own older disclosure gives C-4154, which is not in AISHE."
+I-1064,S-17631,"IMI Delhi = International Management Institute; AISHE S-17631, New Delhi. Three IMI entries in AISHE, one per city. Web-verified: NIRF 2026 ID IR-M-S-17631."
+I-1124,S-16690,"IMI Bhubaneswar = International Management Institute; AISHE S-16690, Khordha district (Bhubaneswar). Web-verified: NIRF 2026 ID IR-M-S-16690 and its IIQA."
+I-1408,S-10917,IMI Kolkata = International Management Institute Kolkata; AISHE S-10917. Web-verified: its own IIQA documents.
+I-1243,C-45416,"College of Pharmacy, Madras Medical College; AISHE C-45416 'Madras Medical College, College of Pharmacy', Chennai. Web-verified: AISHE file only."
+I-1289,C-32766,"Acharya Nagarjuna University College of Pharmaceutical Sciences; AISHE C-32766 'University College of Pharmaceutical Sciences', Guntur (ANU is in Guntur). The only other such name is Kakatiya University's, in Telangana. Web-verified: AISHE file only."
+I-1322,C-8106,"St. Joseph's College listed by NIRF in Thrissur; AISHE C-8106 St. Joseph's College, Irinjalakuda, Thrissur district. Other St. Joseph's colleges in Kerala are outside Thrissur district or are teacher-training colleges. Web-verified: NIRF 2026 ID IR-C-C-8106 and NIRF 2018 IR-1-C-C-C-8106."
+I-1335,C-41223,"Dr. D. Y. Patil Institute of Pharmaceutical Sciences and Research, Pimpri, Pune; AISHE C-41223 (Padmashri Dr. D.Y. Patil ..., Pimpri). Web-verified: AISHE file only."
+I-1373,C-29440,"Goswami Ganesh Dutta S.D. College, Chandigarh; AISHE C-29440 'G.G.D.S.D. College, Sector-32'. Web-verified: AISHE file plus directory listing."
+I-1385,C-41431,"Fergusson College, Pune; AISHE C-41431 'Deccan Education Society's Fergusson College'. C-41635 is the law college on the same campus. Web-verified: college documents."
+I-1409,C-6430,"University College of Medical Sciences, Delhi; AISHE C-6430 'University College of Medical Science & Guru Teg Bahadur Hospital'. Web-verified: AISHE file only."
+I-1441,U-0475,Saveetha Institute of Medical and Technical Sciences; AISHE U-0475 (Deemed to be University). Only Saveetha institute entry. Web-verified: AISHE file only.
+I-1486,U-0478,Sri Ramachandra Institute of Higher Education and Research; AISHE U-0478 (Deemed University). Web-verified: third-party listing.
+N-10,U-0319,"SVKM's Narsee Monjee Institute of Management Studies, Mumbai; AISHE U-0319 (Deemed University), Mumbai. U-1400 is the separate NMIMS Global University in Dhule. Web-verified: its own IIQA."
+N-17,C-47118,"Sawai Man Singh (SMS) Medical College, Jaipur; AISHE C-47118 'S M S Medical College, Jaipur'. Web-verified: AISHE file only."
+N-238,C-63267,"SDM College of Dental Sciences & Hospital, Dharwad; AISHE C-63267. Web-verified: NIRF 2026 ID IR-N-C-63267."
+I-1093,,"Noida Institute of Engineering & Technology (engineering): AISHE lists only its pharmacy institute (C-62971, which is NIRF I-1256). No entry for the engineering institute. NIET's own NIRF 2026 files are for its business school (C-46254) and pharmacy (C-62971), not the engineering college."
+I-1450,C-24055,"AU College of Pharmaceutical Sciences, Andhra University: Andhra University's NIRF 2026 file lists it as IR-P-C-24055; AISHE C-24055 'College of Pharmaceutical Sciences', Visakhapatnam."
+N-4,,"Bharathidasan Institute of Management, Tiruchirappalli: no entry found in AISHE under any spelling tried. NIRF 2026 ID is IR-M-C-76346, but C-76346 is not in the AISHE snapshot (probably registered later)."
+N-352,,"SRM Dental College, Ramapuram: no entry found in AISHE."
+N-353,,"SRM Kattankulathur Dental College: no entry found in AISHE (likely counted under SRM Institute of Science and Technology). Parent university is SRMIST, AISHE U-0473; not linked because the dental college is a constituent unit."

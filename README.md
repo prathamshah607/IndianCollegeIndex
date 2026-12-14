@@ -1,0 +1,170 @@
+# NIRF Institutional Data, 2019–2025
+
+Every Indian college ranked by **NIRF** (National Institutional Ranking Framework) files a "Data Submitted by
+Institution" PDF: intake, student numbers, placements, median salaries, Ph.D numbers, spending, research money,
+patents and more. The PDFs are public but scattered, with one per college, per category, per year.
+
+This project collects all of them for 2019–2025, reads every table into structured data, links each college to the
+national AISHE register, and checks every value twice against the PDF.
+
+| | |
+|---|---|
+| Filings | 6,214 (2019: 710 · 2020: 761 · 2021: 845 · 2022: 902 · 2023: 933 · 2024: 1,026 · 2025: 1,037) |
+| Values | 953,818 table values in 362 fields, plus 79,039 list values (startups, patents, programmes …) |
+| Institutions | 860, of which 844 are linked to an AISHE record |
+| Categories | All 17: Overall, University, College, Research, Engineering, Management, Pharmacy, Medical, Dental, Law, Architecture, Agriculture, Innovation, Open, Skill and State Public Universities, SDG Institutions |
+| Checked | Every value read by two independent methods and found to agree (see [How it was checked](#how-it-was-checked)) |
+
+**What these numbers are.** Everything here is what each college reported to NIRF, exactly as it reported it.
+Nothing has been corrected or estimated. Where a college's figures don't add up, or it gave different figures for
+the same batch in different years, the data keeps what it filed and the checks flag the difference.
+
+---
+
+## The data files
+
+The data is published as a separate download, not in this git repository. To build it yourself, see
+[Building it yourself](#building-it-yourself).
+
+| File | What it holds |
+|---|---|
+| `dataset/long.csv` | **Start here.** One row per value: `nirf_id, inst_key, ranking_year, category, field, period, value, verified` |
+| `dataset/wide_<year>.csv` | One row per filing, one column per field, for that ranking year. Good for spreadsheets. |
+| `dataset/lists.csv` | Lists that are not fixed tables (startups, FDPs, new programmes …): `nirf_id, inst_key, ranking_year, category, list, item_no, item, column, value, verified` |
+| `dataset/fields.csv` | The field catalogue: section, row, column, which years report it, how many filings, the wording as printed, and notes |
+| `dataset/submissions.csv` | One row per filing: `nirf_id, inst_key, institute, ranking_year, category, parser_version, values_reported` |
+| `dataset/nirf.sqlite` | All of the above in one SQLite file (tables `submissions`, `fields`, `vals`, `lists`, `institutions`) |
+| `institutions.csv` | One row per institution, linked to AISHE: code, official name, state, district, type, management, parent university, and how the link was made |
+| `missing.csv` | 1,449 filings that should exist but are not in the data, each with the reason (see [Gaps](#gaps)) |
+| `manifest.csv` | Every source PDF: URL, size, SHA-256, download time |
+| `accuracy/` | The check results (see below) |
+
+### Columns you need to know
+
+- **`nirf_id`**: NIRF's ID for one filing, e.g. `IR-E-U-0490`. The letters give the category (E = Engineering),
+  then the type, then a number.
+- **`inst_key`**: one institution across all its categories and years, e.g. `U-0490`. Use it to join a college's
+  Engineering, Overall and Management filings, or its filings across years. For types `U` and `C` it is the AISHE
+  code.
+- **`ranking_year`**: the NIRF edition (2025 = the ranking published in 2025). The data inside is from earlier years.
+- **`field`**: `section | row | column`, in lower case. Years inside a name are replaced by `{AY}` so the same
+  field lines up across years. The actual year goes in `period`.
+- **`period`**: the year a value belongs to, e.g. `2022-23`. **For placement tables it is the year the batch
+  *entered*, not the year it graduated.** Empty when the field has no year.
+- **`value`**: the number or text as reported. Commas are removed. "NA", "Nil", "-" and blanks are left out, not
+  stored as zero.
+- **`verified`**: how the value was checked:
+  - `read twice`: read by two independent methods, which agree.
+  - `hand-checked`: checked one by one against the PDF text (19 values, each listed with a note in
+    `accuracy/hand_checked.csv`).
+  - `single-read` or `not checked`: not used in this release. Every value is one of the two above.
+
+### Things to watch
+
+- **Don't add up categories.** One institution files separately for Overall, Engineering, Management and so on, with
+  different scopes. A university-wide filing is not like the filing of one of its colleges.
+- **Colleges revise figures.** Each placement batch appears in three filings in a row. About 20,500 of these differ
+  between filings. All versions are kept, and `accuracy/b_flags.csv` lists them.
+- **2019 spending is by academic year, 2020 onward by financial year.** These are different definitions, so they are
+  kept as separate fields. `fields.csv` has a note on both.
+- **Some fields exist only in some years** because NIRF changed its forms. `ranking_years` in `fields.csv` says which.
+
+### Examples
+
+pandas:
+
+```python
+import pandas as pd
+df = pd.read_csv("dataset/long.csv", dtype=str)
+salary = df[df.field.str.contains("median salary") & (df.ranking_year == "2025")]
+```
+
+SQLite: the highest median salaries reported for 4-year UG programmes, Engineering 2025:
+
+```sql
+SELECT s.institute, v.period AS entry_year, v.num AS median_salary
+FROM vals v
+JOIN fields f      ON f.id = v.field_id
+JOIN submissions s ON s.id = v.submission_id
+WHERE s.ranking_year = 2025 AND s.category = 'Engineering'
+  AND f.field = 'ug [4 years program(s)]: placement & higher studies for previous 3 years | {AY} | median salary of placed graduates per annum(amount in rs.)'
+ORDER BY v.num DESC LIMIT 10;
+```
+
+---
+
+## How it was checked
+
+The aim was a dataset whose accuracy can be shown, not just asserted. The checks are:
+
+1. **A second, independent reading.** The main reader (`parse_nirf.py`) uses the PDF's table borders. A second reader
+   (`check_second_extraction.py`) uses a different tool, poppler's `pdftotext`, and works only from the positions of
+   the text. Every stored value was compared with what the second reader found in the same table, row and column.
+   **Result: 1,032,838 values agree.** The other 19 are values the second reader could not place cleanly (long
+   wrapped names, unusual characters, amounts written in words). Each was checked one by one against the PDF text
+   and recorded with a note in `accuracy/hand_checked.csv`. All 19 match the stored value.
+2. **Every value is in its PDF.** `check_accuracy.py` confirms that each value appears in the PDF's text under its
+   own section heading. Result: 0 values not found in the PDF.
+3. **The checker was tested.** `test_checkers.py` plants errors (changed digits, swapped values, shortened text) and
+   confirms the checks catch them. Result: 1,473 of 1,473 caught.
+4. **No values lost.** `check_overwrites.py` confirms that no value overwrote another while the tables were read.
+5. **Consistency.** Male + female = total, state totals, placed + higher studies ≤ graduated, salary ranges, and
+   the same batch across filings. These flag what *colleges* reported, not reading errors. The results are in
+   `accuracy/b_flags.csv`, with a column saying whether the values involved were confirmed in the PDF.
+
+Every source PDF is listed in `manifest.csv` with its SHA-256, so anyone can download a PDF again and confirm it is
+the same document.
+
+---
+
+## Gaps
+
+`missing.csv` lists every filing we know of but could not include, and why:
+
+- **Rank bands without IDs.** For colleges ranked in bands (e.g. 151–200), NIRF's pages give only the name, not the
+  ID needed to find the PDF. Where the same college had an ID in another category, it was used.
+- **Not hosted.** NIRF does not host PDFs for most band colleges.
+- **Not served.** NIRF links the PDF, but the link returns an error (8 in 2023 Overall, 1 in 2025 Dental).
+
+Band colleges are listed for 2023–2025 only. 2019–2022 band colleges are not yet in `missing.csv`.
+
+---
+
+## Building it yourself
+
+Needs Python 3.10+ and poppler-utils (`sudo apt install poppler-utils`).
+
+```bash
+pip install -r requirements.txt
+./update_year.sh 2025                 # ranking pages, IDs, PDFs, parse; then stops for a field review
+./update_year.sh 2025 --from checks   # after the review: build, accuracy checks, missing list
+python3 build_dataset.py              # rebuild only nirf_data/dataset/ from the parsed PDFs
+```
+
+The full procedure is in [MAINTENANCE.md](MAINTENANCE.md). It covers the yearly update, the AISHE refresh, changes
+colleges make to past filings, and troubleshooting. nirfindia.org may block requests from cloud servers; it works
+from an ordinary connection.
+
+| Script | Does |
+|---|---|
+| `fetch_nirf.py` | Downloads ranking pages and PDFs (PDFs are saved byte-for-byte and never modified) |
+| `build_id_directory.py` | Finds NIRF IDs for colleges in rank bands |
+| `parse_nirf.py` / `parse_all.py` | Reads one PDF / every PDF into fields |
+| `build_institutions.py` | Links institutions to the AISHE register |
+| `build_dataset.py` | Builds the dataset files |
+| `build_missing.py` | Writes `missing.csv` |
+| `check_accuracy.py`, `check_second_extraction.py`, `check_overwrites.py`, `test_checkers.py` | The accuracy checks |
+| `check_year_basis.py`, `diff_fields.py`, `diff_institutions.py`, `check_source_changes.py` | Checks for changes between years and in the sources |
+| `update_year.sh` | Runs the yearly update in order and stops where a person must decide |
+
+---
+
+## Sources and licences
+
+- **Source:** NIRF, Ministry of Education, Government of India (nirfindia.org): the "Data Submitted by Institution"
+  PDFs and the ranking pages. Institution details come from AISHE (aishe.gov.in). This project is not affiliated
+  with NIRF, the Ministry of Education or AISHE.
+- **Code:** Apache License 2.0 ([LICENSE](LICENSE)).
+- **Data** (the dataset files, `institutions.csv`, `missing.csv` and the check results): Open Database License (ODbL)
+  1.0 ([LICENSE-DATA-ODbL.txt](LICENSE-DATA-ODbL.txt)). You may use, share and adapt it, including commercially, if
+  you credit this project, and share any adapted database under the ODbL as well.

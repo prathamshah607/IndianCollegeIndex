@@ -1,0 +1,18 @@
+# Private working notes
+HANDOFF.md
+PROJECT_NOTES.md
+
+# Python / tooling
+__pycache__/
+*.pyc
+.ruff_cache/
+.venv/
+
+# Generated data: published as release downloads, not kept in git
+nirf_data/*
+# ...except the hand-made inputs, which the pipeline cannot recreate
+!nirf_data/institutions_overrides.csv
+!nirf_data/band_ids_*.csv
+!nirf_data/accuracy/
+nirf_data/accuracy/*
+!nirf_data/accuracy/hand_checked.csv
