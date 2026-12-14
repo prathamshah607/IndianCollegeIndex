@@ -5,21 +5,6 @@
   var form = document.getElementById("pick"), out = document.getElementById("out"), list = document.getElementById("all");
   var bySlug = {}, byLabel = {};
 
-  function money(v) {
-    if (v >= 1e7) return "₹" + (v / 1e7).toFixed(2).replace(/\.?0+$/, "") + " crore";
-    if (v >= 1e5) return "₹" + (v / 1e5).toFixed(2).replace(/\.?0+$/, "") + " lakh";
-    return "₹" + Math.round(v).toLocaleString("en-IN");
-  }
-  function show(kind, v) {
-    if (v === null || v === undefined) return "–";
-    if (kind === "text") return esc(v);
-    if (kind === "dec") return v.toFixed(2);
-    if (kind === "money") return money(v);
-    if (kind === "pct") return (v >= 10 || v === 0 ? v.toFixed(0) : v.toFixed(1)) + "%";
-    if (kind === "ratio") return v.toFixed(1);
-    if (kind === "grade") return v.toFixed(2);
-    return Math.round(v).toLocaleString("en-IN");
-  }
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
   }
@@ -64,7 +49,7 @@
       order.forEach(function (k) {
         h += "<tr class=\"lbl\"><th colspan=\"" + cs.length + "\">" + esc(rows[k].label) + "</th></tr><tr>" + cs.map(function (c) {
           var m = c.cats[cat] && c.cats[cat].metrics[k];
-          return "<td>" + (m ? show(m[1], m[2]) + (m[3] ? "<br><small>" + esc(m[3]) + "</small>" : "") : "–") + "</td>";
+          return "<td>" + (m ? esc(CollegeFormat.show(m[1], m[2])) + (m[3] ? "<br><small>" + esc(m[3]) + "</small>" : "") : "–") + "</td>";
         }).join("") + "</tr>";
       });
       h += "</tbody></table><p class=\"source\">Each college's most recent filing in this subject, as reported to NIRF. " +

@@ -13,6 +13,7 @@ read each college's page before comparing.</p>
 <small>{{ f.college.city }}{% if detail %} · {{ detail }}{% endif %} · <a href="{{ f.url }}">source</a></small></li>
 {% endfor %}
 </ol>
+<p><a href="/rank/">Rank by more figures</a></p>
 <h2>Other lists for {{ name }} {{ year }}</h2>
 <ul class="links cols">
 {% for o in others if o.key != m.key %}<li><a href="/{{ CATS[cat][0] }}/{{ year }}/{{ o.key }}/">{{ o.label }}</a></li>{% endfor %}
