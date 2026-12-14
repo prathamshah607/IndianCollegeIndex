@@ -1,0 +1,52 @@
+NIRF 2020 Dental - parser v0.10 - 2026-12-14 15:38
+PDFs: 30   parsed with no PARSE problems: 30   crashes: 0
+PARSE issues: 0   DATA flags: 0   NOTES: 7
+
+Every section heading found, and in how many PDFs:
+    30/30  sanctioned (approved) intake
+    30/30  total actual student strength (program(s) offered by your institution)
+    30/30  ug [5 years program(s)]: placement & higher studies for previous 3 years
+    30/30  financial resources: utilised amount for the capital expenditure for previous 3 years
+    30/30  financial resources: utilised amount for the operational expenditure for previous 3 years
+    30/30  pcs facilities: facilities of physically challenged students
+    29/30  pg [3 years program(s)]: placement & higher studies for previous 3 years
+    29/30  ph.d student details
+     1/30  ph.d (student pursuing doctoral program till 2018-19)
+
+IR-N-C-19320  A. B. S. M. Institute of Dental Sciences  | 123 fields in 8 sections
+IR-N-C-24504  KLE Vishwanath Katti Institute of Dental Sciences  | 123 fields in 8 sections
+IR-N-C-28507  Maulana Azad Institute of Dental Sciences  | 123 fields in 8 sections
+IR-N-C-29150  Christian Dental College  | 123 fields in 8 sections
+IR-N-C-29701  Government Dental College  | 123 fields in 8 sections
+IR-N-C-30756  Postgraduate Institute of Dental Sciences  | 123 fields in 8 sections
+    NOTE: UG [5 Years Program(s)] batch 2014-15: no placements reported (42 graduated)
+IR-N-C-35008  JSS Dental College and Hospital  | 123 fields in 8 sections
+IR-N-C-40192  College of Dental Sciences  | 123 fields in 8 sections
+IR-N-C-40193  Bapuji Dental College & Hospital  | 123 fields in 8 sections
+    NOTE: UG [5 Years Program(s)] batch 2012-13: no placements reported (70 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2013-14: no placements reported (65 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2014-15: no placements reported (74 graduated)
+IR-N-C-40531  Sri Dharmasthala Manjunatheswara College of Dharwad  | 123 fields in 8 sections
+IR-N-C-7240  Manipal College of Dental Sciences  | 123 fields in 8 sections
+IR-N-C-7254  Manipal College of Dental Sciences  | 123 fields in 8 sections
+IR-N-C-8528  Yenepoya Dental College  | 123 fields in 8 sections
+    NOTE: UG [5 Years Program(s)] batch 2014-15: no placements reported (64 graduated)
+IR-N-I-1110  Dr. D. Y. Patil Vidyapeeth  | 123 fields in 8 sections
+IR-N-I-1441  Saveetha Institute of Medical and Technical Sciences  | 123 fields in 8 sections
+    NOTE: UG [5 Years Program(s)] batch 2012-13: no placements reported (83 graduated)
+IR-N-I-1486  Sri Ramachandra Institute of Higher Education And Research  | 123 fields in 8 sections
+IR-N-N-116  Pacific Dental College  | 123 fields in 8 sections
+IR-N-N-153  Nair Hospital Dental College  | 123 fields in 8 sections
+IR-N-N-352  SRM Dental College  | 123 fields in 8 sections
+IR-N-N-71  Institute of Medical Sciences  | 123 fields in 8 sections
+    NOTE: UG [5 Years Program(s)] batch 2014-15: no placements reported (43 graduated)
+IR-N-N-73  Army College of Dental Sciences  | 123 fields in 8 sections
+IR-N-U-0078  Panjab University  | 123 fields in 8 sections
+IR-N-U-0108  Jamia Millia Islamia  | 78 fields in 7 sections
+IR-N-U-0168  Maharishi Markandeshwar  | 123 fields in 8 sections
+IR-N-U-0295  Datta Meghe Institute of Medical Sciences  | 123 fields in 8 sections
+IR-N-U-0356  Kalinga Institute of Industrial Technology  | 123 fields in 8 sections
+IR-N-U-0363  Siksha `O` Anusandhan  | 123 fields in 8 sections
+IR-N-U-0436  Amrita Vishwa Vidyapeetham  | 123 fields in 8 sections
+IR-N-U-0461  M. G. R. Educational and Research Institute  | 123 fields in 8 sections
+IR-N-U-0724  M. S. Ramaiah University of Applied Sciences  | 123 fields in 8 sections

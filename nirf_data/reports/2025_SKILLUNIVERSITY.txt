@@ -1,0 +1,24 @@
+NIRF 2025 SKILLUNIVERSITY - parser v0.10 - 2026-12-14 15:38
+PDFs: 3   parsed with no PARSE problems: 3   crashes: 0
+PARSE issues: 0   DATA flags: 0   NOTES: 0
+
+Every section heading found, and in how many PDFs:
+     3/3  sanctioned (approved) intake
+     3/3  total actual student strength (program(s) offered by your institution)
+     3/3  prior learning at different levels (certificate/diploma/ug)
+     3/3  ug [3 years program(s)]: placement & higher studies for previous 3 years
+     3/3  ug [4 years program(s)]: placement & higher studies for previous 3 years
+     3/3  pg [2 years program(s)]: placement & higher studies for previous 3 years
+     3/3  vocational certificate courses
+     3/3  ph.d student details
+     3/3  financial resources: utilised amount for the capital expenditure for previous 3 years
+     3/3  financial resources: utilised amount for the operational expenditure for previous 3 years
+     3/3  sponsored research details
+     3/3  consultancy project details
+     3/3  pcs facilities: facilities of physically challenged students
+     3/3  1.details of the programs where qualifications are embedded in the curriculum.
+     3/3  faculty details
+
+IR-S-U-0921  Symbiosis University of Applied Sciences  | 211 fields in 15 sections
+IR-S-U-0979  Symbiosis Skills and Professional University (Formerly Symbiosis Skill and Open University)  | 211 fields in 15 sections
+IR-S-U-1048  Shri Vishwakarma Skill University  | 211 fields in 15 sections

@@ -1,0 +1,118 @@
+NIRF 2023 Management - parser v0.10 - 2026-12-14 15:38
+PDFs: 100   parsed with no PARSE problems: 100   crashes: 0
+PARSE issues: 0   DATA flags: 0   NOTES: 0
+
+Every section heading found, and in how many PDFs:
+   100/100  sanctioned (approved) intake
+   100/100  total actual student strength (program(s) offered by your institution)
+   100/100  pg [2 years program(s)]: placement & higher studies for previous 3 years
+   100/100  ph.d student details
+   100/100  financial resources: utilised amount for the capital expenditure for previous 3 years
+   100/100  financial resources: utilised amount for the operational expenditure for previous 3 years
+   100/100  sponsored research details
+   100/100  consultancy project details
+   100/100  executive development program/management development programs
+   100/100  pcs facilities: facilities of physically challenged students
+   100/100  faculty details
+     5/100  pg-integrated [5 years program(s)]: placement & higher studies for previous 3 years
+
+IR-M-C-19343  Symbiosis Institute of Business Management  | 100 fields in 11 sections
+IR-M-C-32855  Jagan Institute of Management Studies  | 100 fields in 11 sections
+IR-M-C-32887  New Delhi Institute Of Management  | 100 fields in 11 sections
+IR-M-C-34129  Principal L N Welingkar Institute of Management Development and Research  | 100 fields in 11 sections
+IR-M-C-36557  Thiagarajar School of Management  | 100 fields in 11 sections
+IR-M-C-37013  PSG College of Technology  | 100 fields in 11 sections
+IR-M-C-56616  K J Somaiya Institute of Management Studies and Research  | 100 fields in 11 sections
+IR-M-I-1044  S. P. JAIN INSTITUTE OF MANAGEMENT & RESEARCH  | 100 fields in 11 sections
+IR-M-I-1064  INTERNATIONAL MANAGEMENT INSTITUTE  | 100 fields in 11 sections
+IR-M-I-1066  FORE SCHOOL OF MANAGEMENT  | 100 fields in 11 sections
+IR-M-I-1074  Indian Institute of Technology Delhi  | 100 fields in 11 sections
+IR-M-I-1075  Indian Institute of Technology Kanpur  | 100 fields in 11 sections
+IR-M-I-1124  INTERNATIONAL MANAGEMENT INSTITUTE, BHUBANESWAR  | 100 fields in 11 sections
+IR-M-I-1132  Institute of Management Technology  | 100 fields in 11 sections
+IR-M-I-1170  Management Development Institute  | 100 fields in 11 sections
+IR-M-I-1238  Krea University  | 100 fields in 11 sections
+IR-M-I-1408  INTERNATIONAL MANAGEMENT INSTITUTE, KOLKATA  | 100 fields in 11 sections
+IR-M-I-1441  Saveetha Institute of Medical and Technical Sciences  | 100 fields in 11 sections
+IR-M-I-1480  Thapar Institute of Engineering and Technology (Deemed-to-be-university)  | 100 fields in 11 sections
+IR-M-N-10  SVKM`s Narsee Monjee Institute of Management Studies  | 100 fields in 11 sections
+IR-M-N-16  Great Lakes Institute of Management  | 100 fields in 11 sections
+IR-M-N-4  Bharathidasan Institute of Management  | 100 fields in 11 sections
+IR-M-S-132  XLRI - XAVIER SCHOOL OF MANAGEMENT  | 100 fields in 11 sections
+IR-M-S-14553  National Institute of Agricultural Extension Management  | 100 fields in 11 sections
+IR-M-S-14565  National Institute of Bank Management  | 100 fields in 11 sections
+IR-M-S-14875  MICA  | 100 fields in 11 sections
+IR-M-S-156  T. A. Pai Management Institute Manipal  | 100 fields in 11 sections
+IR-M-S-15911  INDIAN INSTITUTE OF MANAGEMENT SIRMAUR  | 100 fields in 11 sections
+IR-M-S-15962  Indian Institute of Management  | 100 fields in 11 sections
+IR-M-S-164  Rajagiri Business School  | 100 fields in 11 sections
+IR-M-S-16881  Indian Institute of Management, Amritsar  | 100 fields in 11 sections
+IR-M-S-17295  Great Lakes Institute of Management,Gurgaon  | 100 fields in 11 sections
+IR-M-S-309  JAIPURIA INSTITUTE OF MANAGEMENT  | 100 fields in 11 sections
+IR-M-S-3283  Jaipuria Institute of Management  | 100 fields in 11 sections
+IR-M-S-354  Birla Institute of Management Technology  | 100 fields in 11 sections
+IR-M-S-394  Institute of Management Technology, Ghaziabad  | 100 fields in 11 sections
+IR-M-S-419  JAIPURIA ISNTITUTE OF MANAGEMENT, LUCKNOW  | 100 fields in 11 sections
+IR-M-S-6  Indian Institute of Management Sambalpur  | 100 fields in 11 sections
+IR-M-S-87  GOA INSTITUTE OF MANAGEMENT  | 100 fields in 11 sections
+IR-M-S-8868  Indian Institute of Management Raipur  | 100 fields in 11 sections
+IR-M-S-8890  Indian Institute of Management Ahmedabad  | 100 fields in 11 sections
+IR-M-S-8895  Indian Institute of Management Rohtak  | 100 fields in 11 sections
+IR-M-S-8903  Indian Institute of Management Bangalore  | 100 fields in 11 sections
+IR-M-S-8904  Indian Institute of Management Ranchi  | 139 fields in 12 sections
+IR-M-S-8909  Indian Institute of Management Kozhikode  | 100 fields in 11 sections
+IR-M-S-8918  Indian Institute of Management Indore  | 100 fields in 11 sections
+IR-M-S-8931  National Institute of Industrial Engineering, Mumbai  | 100 fields in 11 sections
+IR-M-S-8937  Indian Institute of Management Shillong  | 100 fields in 11 sections
+IR-M-S-8942  Indian Institute of Management Udaipur  | 100 fields in 11 sections
+IR-M-S-8948  Indian Institute of Management Tiruchirappalli  | 100 fields in 11 sections
+IR-M-S-8959  Indian Institute of Management Lucknow  | 100 fields in 11 sections
+IR-M-S-8967  Indian Institute of Management Kashipur  | 100 fields in 11 sections
+IR-M-S-8972  Indian Institute of Management Calcutta  | 100 fields in 11 sections
+IR-M-S-92  Institute of Rural Management Anand  | 100 fields in 11 sections
+IR-M-U-0012  ICFAI Foundation for Higher Education, Hyderabad  | 100 fields in 11 sections
+IR-M-U-0020  Koneru Lakshmaiah Education Foundation University (K L College of Engineering)  | 100 fields in 11 sections
+IR-M-U-0056  Tezpur University  | 100 fields in 11 sections
+IR-M-U-0078  Panjab University  | 100 fields in 11 sections
+IR-M-U-0099  Guru Gobind Singh Indraprastha University  | 100 fields in 11 sections
+IR-M-U-0102  Indian Institute of Foreign Trade  | 100 fields in 11 sections
+IR-M-U-0107  Jamia Hamdard  | 139 fields in 12 sections
+IR-M-U-0108  Jamia Millia Islamia,New Delhi  | 100 fields in 11 sections
+IR-M-U-0146  Nirma University  | 100 fields in 11 sections
+IR-M-U-0147  Pandit Deendayal Energy University  | 100 fields in 11 sections
+IR-M-U-0155  Amity University Haryana, Gurgaon  | 100 fields in 11 sections
+IR-M-U-0162  Guru Jambheshwar University of Science and Technology, Hissar  | 100 fields in 11 sections
+IR-M-U-0202  Birla Institute of Technology  | 100 fields in 11 sections
+IR-M-U-0205  Indian Institute of Technology (Indian School of Mines)  | 100 fields in 11 sections
+IR-M-U-0213  Alliance University  | 100 fields in 11 sections
+IR-M-U-0217  Christ University  | 100 fields in 11 sections
+IR-M-U-0223  Jain university,Bangalore  | 100 fields in 11 sections
+IR-M-U-0249  Visvesvaraya Technological University  | 100 fields in 11 sections
+IR-M-U-0263  National Institute of Technology Calicut  | 100 fields in 11 sections
+IR-M-U-0267  Atal Bihari Vajpayee Indian Institute of Information Technology and Management  | 139 fields in 12 sections
+IR-M-U-0306  Indian Institute of Technology Bombay  | 100 fields in 11 sections
+IR-M-U-0356  Kalinga Institute of Industrial Technology  | 100 fields in 11 sections
+IR-M-U-0363  Siksha `O` Anusandhan  | 100 fields in 11 sections
+IR-M-U-0373  Chitkara University  | 100 fields in 11 sections
+IR-M-U-0379  Lovely Professional University  | 100 fields in 11 sections
+IR-M-U-0410  Malaviya National Institute of Technology  | 100 fields in 11 sections
+IR-M-U-0436  Amrita Vishwa Vidyapeetham  | 100 fields in 11 sections
+IR-M-U-0439  Anna University  | 100 fields in 11 sections
+IR-M-U-0456  Indian Institute of Technology Madras  | 100 fields in 11 sections
+IR-M-U-0467  National Institute of Technology Tiruchirappalli  | 100 fields in 11 sections
+IR-M-U-0496  Aligarh Muslim University  | 100 fields in 11 sections
+IR-M-U-0497  Amity University  | 139 fields in 12 sections
+IR-M-U-0498  Babasheb Bhimrao Ambedkar University  | 100 fields in 11 sections
+IR-M-U-0500  Banaras Hindu University  | 100 fields in 11 sections
+IR-M-U-0555  Graphic Era University  | 100 fields in 11 sections
+IR-M-U-0560  Indian Institute of Technology Roorkee  | 100 fields in 11 sections
+IR-M-U-0564  UPES  | 100 fields in 11 sections
+IR-M-U-0573  Indian Institute of Technology Kharagpur  | 100 fields in 11 sections
+IR-M-U-0643  Galgotias University  | 139 fields in 12 sections
+IR-M-U-0715  XIM University  | 100 fields in 11 sections
+IR-M-U-0735  BML Munjal University  | 100 fields in 11 sections
+IR-M-U-0747  Chandigarh University  | 100 fields in 11 sections
+IR-M-U-0749  Manipal University Jaipur  | 100 fields in 11 sections
+IR-M-U-1004  Indian Institute of Management Jammu (IIMJ)  | 100 fields in 11 sections
+IR-M-U-1006  Indian Institute of Management Bodh Gaya  | 100 fields in 11 sections
+IR-M-U-1007  Indian Institute of Management Visakhapatnam  | 100 fields in 11 sections

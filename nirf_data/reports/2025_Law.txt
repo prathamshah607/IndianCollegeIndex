@@ -1,0 +1,71 @@
+NIRF 2025 Law - parser v0.10 - 2026-12-14 15:38
+PDFs: 40   parsed with no PARSE problems: 40   crashes: 0
+PARSE issues: 0   DATA flags: 1   NOTES: 10
+
+Every section heading found, and in how many PDFs:
+    40/40  sanctioned (approved) intake
+    40/40  total actual student strength (program(s) offered by your institution)
+    40/40  ph.d student details
+    40/40  financial resources: utilised amount for the capital expenditure for previous 3 years
+    40/40  financial resources: utilised amount for the operational expenditure for previous 3 years
+    40/40  sponsored research details
+    40/40  consultancy project details
+    40/40  pcs facilities: facilities of physically challenged students
+    40/40  faculty details
+    37/40  ug [5 years program(s)]: placement & higher studies for previous 3 years
+    31/40  pg [1 years program(s)]: placement & higher studies for previous 3 years
+    11/40  ug [3 years program(s)]: placement & higher studies for previous 3 years
+    10/40  pg [2 years program(s)]: placement & higher studies for previous 3 years
+     1/40  pg [3 years program(s)]: placement & higher studies for previous 3 years
+
+IR-L-C-19328  Symbiosis Law School, Pune  | 181 fields in 12 sections
+IR-L-C-22215  Army Institute of Law  | 136 fields in 11 sections
+    NOTE: PG [1 Years Program(s)] batch 2021-22: no placements reported (14 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2022-23: no placements reported (12 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2023-24: no placements reported (8 graduated)
+IR-L-C-23907  Dr. B. R. Ambedkar College of Law  | 181 fields in 12 sections
+IR-L-I-1441  Saveetha Institute of Medical and Technical Sciences  | 136 fields in 11 sections
+IR-L-N-18  Nalsar University of Law  | 175 fields in 12 sections
+IR-L-U-0011  Gandhi Institute of Technology And Management (GITAM)  | 136 fields in 11 sections
+IR-L-U-0012  ICFAI Foundation for Higher Education, Hyderabad  | 136 fields in 11 sections
+IR-L-U-0062  Central University of South Bihar  | 136 fields in 11 sections
+IR-L-U-0063  Chanakya National Law University  | 136 fields in 11 sections
+    DATA: UG [5 Years Program(s)]: male 349 + female 316 != total 666
+IR-L-U-0099  Guru Gobind Singh Indraprastha University  | 136 fields in 11 sections
+IR-L-U-0108  Jamia Millia Islamia  | 136 fields in 11 sections
+IR-L-U-0111  National Law University  | 136 fields in 11 sections
+IR-L-U-0134  Gujarat National Law University  | 136 fields in 11 sections
+IR-L-U-0146  Nirma University  | 136 fields in 11 sections
+IR-L-U-0155  Amity University Haryana, Gurgaon  | 136 fields in 11 sections
+IR-L-U-0213  Alliance University  | 181 fields in 12 sections
+IR-L-U-0217  Christ University  | 136 fields in 11 sections
+IR-L-U-0238  National Law School of India University  | 181 fields in 12 sections
+IR-L-U-0253  Cochin University of Science and Technology  | 136 fields in 11 sections
+IR-L-U-0285  National Law Institute University, Bhopal  | 175 fields in 12 sections
+IR-L-U-0356  Kalinga Institute of Industrial Technology  | 136 fields in 11 sections
+IR-L-U-0358  National Law University  | 181 fields in 12 sections
+IR-L-U-0363  Siksha `O` Anusandhan  | 181 fields in 12 sections
+IR-L-U-0372  Central University of Punjab  | 91 fields in 10 sections
+IR-L-U-0379  Lovely Professional University  | 181 fields in 12 sections
+IR-L-U-0473  S.R.M. Institute of Science and Technology  | 181 fields in 12 sections
+IR-L-U-0476  Shanmugha Arts Science Technology & Research Academy  | 97 fields in 10 sections
+IR-L-U-0496  Aligarh Muslim University  | 136 fields in 11 sections
+IR-L-U-0498  Babasheb Bhimrao Ambedkar University  | 91 fields in 10 sections
+IR-L-U-0511  Dr. Ram Manohar Lohiya National Law University, Lucknow  | 136 fields in 11 sections
+    NOTE: PG [1 Years Program(s)] batch 2023-24: no placements reported (27 graduated)
+IR-L-U-0524  University of Lucknow  | 181 fields in 12 sections
+IR-L-U-0564  UPES  | 136 fields in 11 sections
+    NOTE: PG [1 Years Program(s)] batch 2021-22: no placements reported (74 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2022-23: no placements reported (41 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2023-24: no placements reported (33 graduated)
+IR-L-U-0573  Indian Institute of Technology Kharagpur  | 136 fields in 11 sections
+IR-L-U-0585  The West Bengal National University of Juridical Sciences  | 136 fields in 11 sections
+IR-L-U-0600  National University of Study & Research in Law, Ranchi  | 136 fields in 11 sections
+IR-L-U-0643  Galgotias University  | 181 fields in 12 sections
+IR-L-U-0677  National Law University and Judicial Academy  | 136 fields in 11 sections
+    NOTE: UG [5 Years Program(s)] batch 2017-18: no placements reported (53 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2021-22: no placements reported (29 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2022-23: no placements reported (35 graduated)
+IR-L-U-0749  Manipal University Jaipur  | 181 fields in 12 sections
+IR-L-U-0880  Maharashtra National Law University, Nagpur  | 136 fields in 11 sections
+IR-L-U-1035  Himachal Pradesh National Law University, Shimla  | 136 fields in 11 sections

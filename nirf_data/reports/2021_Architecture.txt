@@ -1,0 +1,48 @@
+NIRF 2021 Architecture - parser v0.10 - 2026-12-14 15:38
+PDFs: 25   parsed with no PARSE problems: 25   crashes: 0
+PARSE issues: 0   DATA flags: 0   NOTES: 6
+
+Every section heading found, and in how many PDFs:
+    25/25  sanctioned (approved) intake
+    25/25  total actual student strength (program(s) offered by your institution)
+    25/25  ug [5 years program(s)]: placement & higher studies for previous 3 years
+    25/25  financial resources: utilised amount for the capital expenditure for previous 3 years
+    25/25  financial resources: utilised amount for the operational expenditure for previous 3 years
+    25/25  sponsored research details
+    25/25  consultancy project details
+    25/25  pcs facilities: facilities of physically challenged students
+    25/25  faculty details
+    22/25  pg [2 years program(s)]: placement & higher studies for previous 3 years
+     1/25  ug [4 years program(s)]: placement & higher studies for previous 3 years
+
+IR-A-C-26794  Thiagarajar College of Engineering  | 127 fields in 10 sections
+IR-A-C-43708  College of Engineering Trivandrum  | 127 fields in 10 sections
+IR-A-C-46330  Faculty of Architecture, Manipal Academy of Higher Education, Manipal  | 127 fields in 10 sections
+IR-A-C-57952  BMS College of Arhitecture  | 127 fields in 10 sections
+IR-A-U-0108  Jamia Millia Islamia  | 127 fields in 10 sections
+IR-A-U-0116  School of Planning and Architecture, New Delhi  | 127 fields in 10 sections
+IR-A-U-0127  Centre for Environmental Planning and Technology University  | 127 fields in 10 sections
+IR-A-U-0189  National Institute of Technology Hamirpur  | 127 fields in 10 sections
+    NOTE: PG [2 Years Program(s)] batch 2016-17: no placements reported (9 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2017-18: no placements reported (9 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2018-19: no placements reported (9 graduated)
+IR-A-U-0201  Shri Mata Vaishno Devi University  | 88 fields in 9 sections
+IR-A-U-0202  Birla Institute of Technology  | 127 fields in 10 sections
+    NOTE: PG [2 Years Program(s)] batch 2018-19: no placements reported (10 graduated)
+IR-A-U-0263  National Institute of Technology Calicut  | 127 fields in 10 sections
+IR-A-U-0284  Maulana Azad National Institute of Technology  | 172 fields in 11 sections
+    NOTE: PG [2 Years Program(s)] batch 2016-17: no placements reported (15 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2017-18: no placements reported (26 graduated)
+IR-A-U-0334  Visvesvaraya National Institute of Technology  | 127 fields in 10 sections
+IR-A-U-0373  Chitkara University  | 88 fields in 9 sections
+IR-A-U-0379  Lovely Professional University  | 88 fields in 9 sections
+IR-A-U-0439  Anna University  | 127 fields in 10 sections
+IR-A-U-0461  M. G. R. Educational and Research Institute  | 127 fields in 10 sections
+IR-A-U-0467  National Institute of Technology Tiruchirappalli  | 127 fields in 10 sections
+IR-A-U-0496  Aligarh Muslim University  | 127 fields in 10 sections
+IR-A-U-0560  Indian Institute of Technology Roorkee  | 127 fields in 10 sections
+IR-A-U-0573  Indian Institute of Technology Kharagpur  | 127 fields in 10 sections
+IR-A-U-0584  Indian Institute of Engineering Science and Technology  | 127 fields in 10 sections
+IR-A-U-0626  School of Planning and Architecture Bhopal  | 127 fields in 10 sections
+IR-A-U-0627  School of Planning & Architecture  | 127 fields in 10 sections
+IR-A-U-0747  Chandigarh University  | 127 fields in 10 sections

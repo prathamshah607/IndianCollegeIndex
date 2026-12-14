@@ -1,0 +1,176 @@
+NIRF 2025 College - parser v0.10 - 2026-12-14 15:38
+PDFs: 100   parsed with no PARSE problems: 100   crashes: 0
+PARSE issues: 0   DATA flags: 9   NOTES: 49
+
+Every section heading found, and in how many PDFs:
+   100/100  sanctioned (approved) intake
+   100/100  total actual student strength (program(s) offered by your institution)
+   100/100  financial resources: utilised amount for the capital expenditure for previous 3 years
+   100/100  financial resources: utilised amount for the operational expenditure for previous 3 years
+   100/100  pcs facilities: facilities of physically challenged students
+   100/100  faculty details
+    99/100  ug [3 years program(s)]: placement & higher studies for previous 3 years
+    95/100  pg [2 years program(s)]: placement & higher studies for previous 3 years
+    31/100  ug [4 years program(s)]: placement & higher studies for previous 3 years
+    13/100  pg-integrated [5 years program(s)]: placement & higher studies for previous 3 years
+     7/100  pg [1 years program(s)]: placement & higher studies for previous 3 years
+     2/100  pg [3 years program(s)]: placement & higher studies for previous 3 years
+
+IR-C-C-11582  St. Teresa's College, Ernakulam  | 139 fields in 9 sections
+IR-C-C-11691  Rajagiri College of Social Sciences  | 100 fields in 8 sections
+IR-C-C-11697  Maharaja's College, Ernakulam  | 139 fields in 9 sections
+IR-C-C-11708  Sacred Heart College  | 139 fields in 9 sections
+    DATA: UG [3 Years Program(s)]: male 1293 + female 1588 != total 2883
+IR-C-C-11742  Union Christian College  | 100 fields in 8 sections
+IR-C-C-11771  CMS College Kottayam  | 100 fields in 8 sections
+IR-C-C-11815  Mar Athanasius College  | 139 fields in 9 sections
+IR-C-C-11831  St Berchmans College (Autonomous), Changanacherry, Kerala  | 100 fields in 8 sections
+IR-C-C-11881  St. Xavier`s College  | 139 fields in 9 sections
+IR-C-C-11926  Ramakrishna Mission Vidyamandira  | 100 fields in 8 sections
+IR-C-C-11971  Lady Brabourne College  | 145 fields in 9 sections
+IR-C-C-16897  St. Aloysius College  | 100 fields in 8 sections
+IR-C-C-19103  Midnapore College  | 145 fields in 9 sections
+IR-C-C-20653  Kristu Jayanti College  | 100 fields in 8 sections
+IR-C-C-20729  M S Ramaiah College of Arts, Science, and Commerce  | 100 fields in 8 sections
+IR-C-C-20830  St. Joseph`s College of Commerce  | 100 fields in 8 sections
+IR-C-C-22462  Atma Ram Sanatan Dharm College  | 145 fields in 9 sections
+IR-C-C-22467  PGDAV College  | 100 fields in 8 sections
+    NOTE: UG [3 Years Program(s)] batch 2019-20: admitted 1353 vs sanctioned intake 1120
+    NOTE: PG [2 Years Program(s)] batch 2020-21: no placements reported (47 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2021-22: no placements reported (50 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2022-23: no placements reported (19 graduated)
+IR-C-C-22470  St. Stephens's College  | 100 fields in 8 sections
+IR-C-C-27608  Lady Irwin College  | 184 fields in 10 sections
+IR-C-C-28526  Alagappa Government Arts College, Karaikudi  | 100 fields in 8 sections
+IR-C-C-29284  Govt Home Science College  | 184 fields in 10 sections
+IR-C-C-33555  St. Xavier`s College  | 100 fields in 8 sections
+IR-C-C-35787  Holy Cross College, Tiruchirappalli  | 184 fields in 10 sections
+IR-C-C-35825  Bishop Heber College  | 139 fields in 9 sections
+IR-C-C-35832  Jamal Mohamed College, Tiruchirappalli  | 100 fields in 8 sections
+IR-C-C-35846  Rajah Serfoji Government College, Thanjavur - 613 005.  | 100 fields in 8 sections
+IR-C-C-35848  Government Arts College  | 100 fields in 8 sections
+IR-C-C-35860  St. Joseph's College, Tiruchirappalli  | 100 fields in 8 sections
+IR-C-C-35868  Dhanalakshmi Srinivasan College of Arts & Science for Women  | 100 fields in 8 sections
+IR-C-C-36411  Sacred Heart College (Autonomous)  | 100 fields in 8 sections
+    DATA: UG [3 Years Program(s)]: male 2315 + female 1397 != total 3714
+    DATA: PG [2 Year Program(s)]: male 473 + female 405 != total 879
+IR-C-C-36513  Thiagarajar College  | 100 fields in 8 sections
+IR-C-C-36529  Fatima College  | 100 fields in 8 sections
+IR-C-C-36547  The American College  | 100 fields in 8 sections
+IR-C-C-36579  Ayya Nadar Janaki Ammal College  | 100 fields in 8 sections
+IR-C-C-41035  Government Arts College  | 100 fields in 8 sections
+IR-C-C-41046  PSGR Krishnammal College for Women  | 100 fields in 8 sections
+IR-C-C-41054  Dr. N. G. P. Arts and Science College  | 100 fields in 8 sections
+IR-C-C-41100  Sri Ramakrishna College of Arts and Science  | 100 fields in 8 sections
+IR-C-C-41124  PSG College of Arts and Science  | 139 fields in 9 sections
+IR-C-C-41126  Sri Krishna Arts and Science College  | 139 fields in 9 sections
+IR-C-C-41140  A.P.C. Mahalaxmi College for Women  | 100 fields in 8 sections
+IR-C-C-41154  Nesamony Memorial Christian College, Marthandam, Kanyakumari Dist.  | 100 fields in 8 sections
+IR-C-C-41157  V.O. Chidambaram College  | 100 fields in 8 sections
+IR-C-C-41173  St. Xavier's College, Palayamkottai  | 100 fields in 8 sections
+    DATA: UG [3 Years Program(s)]: male 2154 + female 1588 != total 3743
+IR-C-C-42814  Ramakrishna Mission Residential College  | 100 fields in 8 sections
+IR-C-C-43229  Shri Shivaji Science College , Morshi Road , Amravati.  | 100 fields in 8 sections
+IR-C-C-43646  Government College, Attingal  | 100 fields in 8 sections
+    DATA: UG [3 Years Program(s)]: male 102 + female 509 != total 613
+IR-C-C-43671  University College, Thiruvananthapuram  | 100 fields in 8 sections
+    DATA: UG [3 Years Program(s)]: male 867 + female 1442 != total 2311
+IR-C-C-43705  Govt. College for Women, Thiruvananthapuram  | 100 fields in 8 sections
+IR-C-C-43767  Mar Ivanios College, Thiruvananthapuram  | 100 fields in 8 sections
+IR-C-C-43902  Ethiraj College for Women  | 100 fields in 8 sections
+IR-C-C-43921  Presidency College  | 139 fields in 9 sections
+    DATA: UG [3 Years Program(s)]: male 2461 + female 1302 != total 3765
+IR-C-C-43931  Stella Maris College for Women  | 145 fields in 9 sections
+    DATA: UG [3 Years Program(s)]: male 0 + female 4600 != total 4603
+IR-C-C-43964  Madras School of Social Work  | 100 fields in 8 sections
+IR-C-C-43965  Madras Christian College  | 100 fields in 8 sections
+IR-C-C-43968  DG Vaishnav College  | 100 fields in 8 sections
+IR-C-C-44006  Loyola College  | 100 fields in 8 sections
+    DATA: UG [3 Years Program(s)]: male 7473 + female 377 != total 7851
+IR-C-C-6353  Sri Guru Tegh Bahadur Khalsa College  | 145 fields in 9 sections
+    NOTE: UG [3 Years Program(s)] batch 2019-20: admitted 1125 vs sanctioned intake 866
+    NOTE: UG [3 Years Program(s)] batch 2020-21: admitted 1364 vs sanctioned intake 866
+    NOTE: UG [3 Years Program(s)] batch 2021-22: admitted 1166 vs sanctioned intake 866
+    NOTE: PG [2 Years Program(s)] batch 2020-21: no placements reported (84 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2021-22: no placements reported (83 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2022-23: no placements reported (39 graduated)
+IR-C-C-6355  Miranda House  | 145 fields in 9 sections
+    NOTE: UG [3 Years Program(s)] batch 2019-20: admitted 1513 vs sanctioned intake 1102
+    NOTE: UG [3 Years Program(s)] batch 2020-21: admitted 1666 vs sanctioned intake 1257
+    NOTE: UG [3 Years Program(s)] batch 2021-22: admitted 1860 vs sanctioned intake 1257
+IR-C-C-6357  Shyam Lal College  | 100 fields in 8 sections
+IR-C-C-6358  Ram Lal Anand College  | 145 fields in 9 sections
+    NOTE: PG [2 Years Program(s)] batch 2021-22: no placements reported (12 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2022-23: no placements reported (4 graduated)
+IR-C-C-6361  Deen Dayal Upadhyaya College  | 106 fields in 8 sections
+    NOTE: UG [3 Years Program(s)] batch 2019-20: admitted 975 vs sanctioned intake 779
+    NOTE: UG [3 Years Program(s)] batch 2020-21: admitted 1124 vs sanctioned intake 912
+    NOTE: UG [3 Years Program(s)] batch 2021-22: admitted 1167 vs sanctioned intake 912
+IR-C-C-6366  Shivaji College  | 145 fields in 9 sections
+    NOTE: PG [2 Years Program(s)] batch 2020-21: no placements reported (65 graduated)
+IR-C-C-6367  Daulat Ram College  | 145 fields in 9 sections
+IR-C-C-6369  Sri Venkateswara College  | 139 fields in 9 sections
+    NOTE: PG [1 Years Program(s)] batch 2021-22: no placements reported (8 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2022-23: no placements reported (7 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2023-24: no placements reported (14 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2020-21: no placements reported (135 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2021-22: no placements reported (105 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2022-23: no placements reported (72 graduated)
+IR-C-C-6371  Ramjas College  | 100 fields in 8 sections
+    NOTE: PG [2 Years Program(s)] batch 2020-21: no placements reported (464 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2022-23: no placements reported (210 graduated)
+IR-C-C-6376  Delhi College of Arts & Commerce  | 106 fields in 8 sections
+    NOTE: UG [3 Years Program(s)] batch 2019-20: admitted 770 vs sanctioned intake 641
+    NOTE: UG [3 Years Program(s)] batch 2020-21: admitted 1025 vs sanctioned intake 818
+IR-C-C-6377  Hindu College  | 145 fields in 9 sections
+    NOTE: UG [3 Years Program(s)] batch 2019-20: admitted 1063 vs sanctioned intake 827
+    NOTE: UG [3 Years Program(s)] batch 2020-21: admitted 1195 vs sanctioned intake 956
+    NOTE: UG [3 Years Program(s)] batch 2021-22: admitted 1329 vs sanctioned intake 956
+IR-C-C-6380  Acharya Narendra Dev College  | 145 fields in 9 sections
+IR-C-C-6381  Keshav Mahavidyalya  | 106 fields in 8 sections
+IR-C-C-6385  Kirori Mal College  | 145 fields in 9 sections
+    NOTE: UG [3 Years Program(s)] batch 2019-20: admitted 1743 vs sanctioned intake 1324
+IR-C-C-6387  Bhaskaracharya College of Applied Sciences  | 106 fields in 8 sections
+IR-C-C-6391  Maitreyi College  | 145 fields in 9 sections
+    NOTE: PG [2 Years Program(s)] batch 2022-23: no placements reported (19 graduated)
+IR-C-C-6409  Deshbandhu College  | 100 fields in 8 sections
+IR-C-C-6413  Sri Guru Gobind Singh College of Commerce  | 184 fields in 10 sections
+    NOTE: UG [3 Years Program(s)] batch 2020-21: admitted 659 vs sanctioned intake 517
+IR-C-C-6415  Lady Shri Ram College For Women  | 145 fields in 9 sections
+    NOTE: UG [3 Years Program(s)] batch 2021-22: admitted 1309 vs sanctioned intake 1048
+IR-C-C-6417  Kamala Nehru College  | 145 fields in 9 sections
+    NOTE: UG [3 Years Program(s)] batch 2020-21: admitted 1502 vs sanctioned intake 1095
+IR-C-C-6419  Shri Ram College of Commerce  | 145 fields in 9 sections
+    NOTE: UG [3 Years Program(s)] batch 2019-20: admitted 854 vs sanctioned intake 686
+    NOTE: UG [3 Years Program(s)] batch 2020-21: admitted 975 vs sanctioned intake 781
+    NOTE: UG [3 Years Program(s)] batch 2021-22: admitted 1007 vs sanctioned intake 781
+IR-C-C-6420  Jesus & Mary College  | 145 fields in 9 sections
+    NOTE: UG [3 Years Program(s)] batch 2019-20: admitted 976 vs sanctioned intake 665
+    NOTE: UG [3 Years Program(s)] batch 2020-21: admitted 1011 vs sanctioned intake 665
+    NOTE: UG [3 Years Program(s)] batch 2021-22: admitted 958 vs sanctioned intake 665
+IR-C-C-6421  Shaheed Bhagat Singh College  | 100 fields in 8 sections
+IR-C-C-6425  Hans Raj College  | 145 fields in 9 sections
+    NOTE: UG [3 Years Program(s)] batch 2020-21: admitted 2648 vs sanctioned intake 1714
+IR-C-C-6426  Shaheed Rajguru College of Applied Sciences for Women  | 106 fields in 8 sections
+IR-C-C-6429  Gargi College  | 145 fields in 9 sections
+IR-C-C-6431  Ramanujan College  | 145 fields in 9 sections
+IR-C-C-6432  Dyal Singh College  | 145 fields in 9 sections
+    NOTE: PG [2 Years Program(s)] batch 2021-22: no placements reported (19 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2022-23: no placements reported (9 graduated)
+IR-C-C-6502  Kanchi Mamunivar Govt. Institute for Postgraduate Studies and Research  | 61 fields in 7 sections
+IR-C-C-8008  Vimala College, Thrissur  | 100 fields in 8 sections
+IR-C-C-8010  St. Joseph's College, Devagiri  | 100 fields in 8 sections
+IR-C-C-8023  Farook College, Kozhikkode  | 178 fields in 10 sections
+IR-C-C-8169  St. Thomas College, Thrissur  | 139 fields in 9 sections
+IR-C-C-8213  Christ College (Autonomous)  | 223 fields in 11 sections
+IR-C-C-8308  Pachhunga University College  | 100 fields in 8 sections
+    NOTE: UG [3 Years Program(s)] batch 2020-21: admitted 1128 vs sanctioned intake 880
+IR-C-C-9552  Sri Sarada College for Women(Autonomous)  | 100 fields in 8 sections
+IR-C-I-1293  Sri Ramakrishna Mission Vidyalaya College of Arts and Science  | 100 fields in 8 sections
+IR-C-I-1317  Rama Krishna Mission Vivekananda Centenary College  | 100 fields in 8 sections
+IR-C-I-1322  St. Joseph's College  | 139 fields in 9 sections
+IR-C-I-1373  Goswami Ganesh Dutta S.D. College  | 139 fields in 9 sections
+    NOTE: UG [3 Years Program(s)] batch 2020-21: admitted 2698 vs sanctioned intake 2145
+    NOTE: UG [3 Years Program(s)] batch 2021-22: admitted 2938 vs sanctioned intake 2130
+IR-C-I-1385  Fergusson College (Autonomous)  | 139 fields in 9 sections
+IR-C-N-6  Queen Mary`s College  | 100 fields in 8 sections

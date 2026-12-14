@@ -30,10 +30,14 @@ Writes:
                           plus `institutions` (from institutions.csv, made by build/build_institutions.py) when present.
                           submissions.inst_key links to institutions.inst_key: the last two parts of the NIRF ID
                           (IR-E-U-0490 -> U-0490), shared by one institution's filings in every category and year.
+  dataset/long.csv.gz, lists.csv.gz, nirf.sqlite.gz   compressed copies of the three large files, the ones kept in
+                          git (long.csv is over GitHub's 100 MB limit). Same bytes on every rebuild of the same data.
 """
 import csv
 import json
+import gzip
 import re
+import shutil
 import sqlite3
 import sys
 from collections import Counter, defaultdict
@@ -293,6 +297,17 @@ def main(root):
           f"{n_vals:,} values, {len(fields)} fields, {n_items:,} list values -> {out}")
     ver = Counter(x[-1] for s in subs for x in s["vals"] + s["items"])
     print("verification: " + ", ".join(f"{k} {n:,}" for k, n in ver.most_common()))
+    for name in ("long.csv", "lists.csv", "nirf.sqlite"):
+        compress(out / name)
+    print("compressed: long.csv.gz, lists.csv.gz, nirf.sqlite.gz")
+
+
+def compress(path):
+    """path -> path.gz, reproducibly: no timestamp or file name in the gzip header, so unchanged data gives
+    unchanged bytes and git sees no change."""
+    with path.open("rb") as src, open(f"{path}.gz", "wb") as raw, \
+            gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0, compresslevel=9) as gz:
+        shutil.copyfileobj(src, gz, 1 << 20)
 
 
 if __name__ == "__main__":

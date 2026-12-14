@@ -8,11 +8,17 @@ __pycache__/
 .ruff_cache/
 .venv/
 
-# Generated data: published as release downloads, not kept in git
-nirf_data/*
-# ...except the hand-made inputs, which the pipeline cannot recreate
-!nirf_data/institutions_overrides.csv
-!nirf_data/band_ids_*.csv
-!nirf_data/accuracy/
-nirf_data/accuracy/*
-!nirf_data/accuracy/hand_checked.csv
+# Data: everything in nirf_data/ is published, except:
+# - the three large files, which are published compressed (*.gz, made by build/build_dataset.py);
+#   long.csv is over GitHub's 100 MB file limit
+nirf_data/dataset/long.csv
+nirf_data/dataset/lists.csv
+nirf_data/dataset/nirf.sqlite
+# - run logs
+*.log
+# - dated copies made by the yearly update (git history keeps every version already)
+nirf_data/releases/
+nirf_data/source_changes/
+
+# Website build output (rebuilt from the data by site/build_site.py)
+site/dist/

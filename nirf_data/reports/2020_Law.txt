@@ -1,0 +1,56 @@
+NIRF 2020 Law - parser v0.10 - 2026-12-14 15:38
+PDFs: 20   parsed with no PARSE problems: 20   crashes: 0
+PARSE issues: 0   DATA flags: 0   NOTES: 20
+
+Every section heading found, and in how many PDFs:
+    20/20  sanctioned (approved) intake
+    20/20  total actual student strength (program(s) offered by your institution)
+    20/20  ph.d student details
+    20/20  financial resources: utilised amount for the capital expenditure for previous 3 years
+    20/20  financial resources: utilised amount for the operational expenditure for previous 3 years
+    20/20  pcs facilities: facilities of physically challenged students
+    18/20  ug [5 years program(s)]: placement & higher studies for previous 3 years
+    17/20  pg [1 years program(s)]: placement & higher studies for previous 3 years
+     6/20  pg [2 years program(s)]: placement & higher studies for previous 3 years
+     4/20  ug [3 years program(s)]: placement & higher studies for previous 3 years
+
+IR-L-C-19328  Symbiosis Law School  | 162 fields in 9 sections
+IR-L-N-18  Nalsar University of Law  | 117 fields in 8 sections
+IR-L-U-0078  Panjab University  | 201 fields in 10 sections
+    NOTE: UG [3 Years Program(s)] batch 2014-15: no placements reported (276 graduated)
+    NOTE: UG [3 Years Program(s)] batch 2015-16: no placements reported (294 graduated)
+    NOTE: UG [3 Years Program(s)] batch 2016-17: no placements reported (284 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2017-18: no placements reported (20 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2018-19: no placements reported (15 graduated)
+IR-L-U-0103  Indian Law Institute  | 72 fields in 7 sections
+IR-L-U-0108  Jamia Millia Islamia  | 117 fields in 8 sections
+    NOTE: UG [5 Years Program(s)] batch 2013-14: no placements reported (77 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2016-17: no placements reported (20 graduated)
+IR-L-U-0111  National Law University  | 117 fields in 8 sections
+IR-L-U-0134  Gujarat National Law University  | 117 fields in 8 sections
+IR-L-U-0217  Christ University  | 117 fields in 8 sections
+IR-L-U-0238  National Law School of India University  | 117 fields in 8 sections
+IR-L-U-0285  National Law Institute University, Bhopal  | 156 fields in 9 sections
+    NOTE: PG [1 Years Program(s)] batch 2016-17: no placements reported (33 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2017-18: no placements reported (28 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2018-19: no placements reported (30 graduated)
+IR-L-U-0356  Kalinga Institute of Industrial Technology  | 117 fields in 8 sections
+    NOTE: UG [5 Years Program(s)] batch 2012-13: no placements reported (249 graduated)
+IR-L-U-0358  National Law University  | 117 fields in 8 sections
+IR-L-U-0386  The Rajiv Gandhi National University of Law  | 117 fields in 8 sections
+IR-L-U-0414  National Law University  | 117 fields in 8 sections
+    NOTE: PG [1 Years Program(s)] batch 2016-17: no placements reported (97 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2017-18: no placements reported (71 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2018-19: no placements reported (76 graduated)
+IR-L-U-0496  Aligarh Muslim University  | 117 fields in 8 sections
+IR-L-U-0500  Banaras Hindu University  | 201 fields in 10 sections
+IR-L-U-0511  Dr. Ram Manohar Lohiya National Law University  | 117 fields in 8 sections
+    NOTE: PG [1 Years Program(s)] batch 2017-18: no placements reported (21 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2018-19: no placements reported (22 graduated)
+IR-L-U-0573  Indian Institute of Technology Kharagpur  | 117 fields in 8 sections
+IR-L-U-0585  The West Bengal National University of Juridicial Sciences  | 117 fields in 8 sections
+IR-L-U-0677  National Law University and Judicial Academy  | 117 fields in 8 sections
+    NOTE: UG [5 Years Program(s)] batch 2012-13: no placements reported (58 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2016-17: no placements reported (8 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2017-18: no placements reported (19 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2018-19: no placements reported (31 graduated)

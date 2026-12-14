@@ -1,0 +1,66 @@
+NIRF 2023 Agriculture - parser v0.10 - 2026-12-14 15:38
+PDFs: 40   parsed with no PARSE problems: 40   crashes: 0
+PARSE issues: 0   DATA flags: 0   NOTES: 6
+
+Every section heading found, and in how many PDFs:
+    40/40  sanctioned (approved) intake
+    40/40  total actual student strength (program(s) offered by your institution)
+    40/40  pg [2 years program(s)]: placement & higher studies for previous 3 years
+    40/40  financial resources: utilised amount for the capital expenditure for previous 3 years
+    40/40  financial resources: utilised amount for the operational expenditure for previous 3 years
+    40/40  sponsored research details
+    40/40  consultancy project details
+    40/40  pcs facilities: facilities of physically challenged students
+    40/40  faculty details
+    39/40  ph.d student details
+    35/40  ug [4 years program(s)]: placement & higher studies for previous 3 years
+    11/40  ug [5 years program(s)]: placement & higher studies for previous 3 years
+     1/40  ph.d (student pursuing doctoral program till 2021-22)
+     1/40  ug [6 years program(s)]: placement & higher studies for previous 3 years
+
+IR-G-C-45375  National Institute of Food Technology, Entrepreneurship and Management - Thanjavur (NIFTEM - Thanjavur)  | 139 fields in 11 sections
+IR-G-S-14553  National Institute of Agricultural Extension Management  | 94 fields in 10 sections
+IR-G-S-8898  National Institute of Food Technology, Enterprenurship & Management  | 139 fields in 11 sections
+IR-G-U-0004  Acharya NG Ranga Agricultural University, Guntur  | 139 fields in 11 sections
+IR-G-U-0039  Sri Venkateswara Veterinary University  | 184 fields in 12 sections
+IR-G-U-0048  Assam Agricultural University, Jorhat  | 139 fields in 11 sections
+IR-G-U-0075  Dr Rajendra Prasad Central Agricultural University, Samastipur  | 139 fields in 11 sections
+IR-G-U-0101  Indian Agricultural Research Institute  | 94 fields in 10 sections
+IR-G-U-0123  Anand Agricultural University  | 139 fields in 11 sections
+IR-G-U-0140  Junagadh Agricultural University  | 139 fields in 11 sections
+IR-G-U-0159  Chaudhary Charan Singh Haryana Agricultural University  | 178 fields in 12 sections
+IR-G-U-0165  Lala lajpat Rai University of Veterinary and Animal Sciences  | 184 fields in 12 sections
+    NOTE: UG [4 Years Program(s)] batch 2017-18: no placements reported (14 graduated)
+IR-G-U-0171  ICAR - National Dairy Research Institute  | 139 fields in 11 sections
+IR-G-U-0179  Chaudhary Sarwan Kumar Himachal Pardesh Krishi Vishvavidyalaya  | 139 fields in 11 sections
+IR-G-U-0181  Dr. Y.S. Parmar University of Horticulture and Forestry, Solan  | 139 fields in 11 sections
+IR-G-U-0200  Sher-e-Kashmir University of Agricultural Science & Technology of Kashmir, Srinagar  | 139 fields in 11 sections
+IR-G-U-0231  Karnataka Vetrinary, Animal & Fisheries Science University, Nandinagar  | 184 fields in 12 sections
+IR-G-U-0246  University of Agricultural Sciences  | 139 fields in 11 sections
+IR-G-U-0247  University of Agricultural Sciences, Raichur  | 139 fields in 11 sections
+    NOTE: UG [4 Years Program(s)] batch 2018-19: no placements reported (328 graduated)
+IR-G-U-0248  University of Agricultural Sciences, Bangalore  | 139 fields in 11 sections
+IR-G-U-0257  Kerala Agricultural University, Thrissur  | 184 fields in 12 sections
+IR-G-U-0259  Kerala University of Fisheries & Ocean Studies  | 139 fields in 11 sections
+IR-G-U-0293  Central Institute of Fisheries Education, Fishries University  | 94 fields in 10 sections
+IR-G-U-0315  Mahatma Phule Krishi Vidyapeeth, Rahuri  | 139 fields in 11 sections
+IR-G-U-0336  Central Agricultural University  | 184 fields in 12 sections
+IR-G-U-0360  Orissa University of Agriculture & Technology, Bhubaneswar  | 184 fields in 12 sections
+    NOTE: UG [4 Years Program(s)] batch 2018-19: admitted 726 vs sanctioned intake 585
+    NOTE: UG [5 Years Program(s)] batch 2015-16: no placements reported (65 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2017-18: no placements reported (58 graduated)
+IR-G-U-0375  Guru Angad Dev Veterinary & Animal Sciences University  | 184 fields in 12 sections
+IR-G-U-0379  Lovely Professional University  | 139 fields in 11 sections
+IR-G-U-0381  Punjab Agricultural University, Ludhiana  | 139 fields in 11 sections
+IR-G-U-0443  Annamalai University  | 139 fields in 11 sections
+IR-G-U-0485  Tamil Nadu Agricultural University  | 139 fields in 11 sections
+IR-G-U-0487  Tamil Nadu Veterinary & Animal Sciences University  | 184 fields in 12 sections
+    NOTE: UG [5 Years Program(s)] batch 2017-18: no placements reported (352 graduated)
+IR-G-U-0500  Banaras Hindu University  | 139 fields in 11 sections
+IR-G-U-0504  Chandra Shekhar Azad University of Agriculture & Technology, Kanpur  | 139 fields in 11 sections
+IR-G-U-0518  Indian Veterinary Research Institute, Izatnagar  | 94 fields in 10 sections
+IR-G-U-0531  Acharya Narendra Deva University of Agriculture & Technology, Kumarganj, Ayodhya  | 184 fields in 12 sections
+IR-G-U-0554  G.B. Pant Universtiy of Agriculture and Technology, Pantnagar  | 184 fields in 12 sections
+IR-G-U-0568  Bidhan Chandra Krishi Vishwavidyalaya  | 139 fields in 11 sections
+IR-G-U-0591  West Bengal University of Animal and Fishery Sciences, Kolkata  | 139 fields in 11 sections
+IR-G-U-0665  Tamil Nadu Dr.J.Jayalalithaa Fisheries University  | 139 fields in 11 sections

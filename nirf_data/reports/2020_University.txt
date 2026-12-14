@@ -1,0 +1,196 @@
+NIRF 2020 University - parser v0.10 - 2026-12-14 15:38
+PDFs: 100   parsed with no PARSE problems: 100   crashes: 0
+PARSE issues: 0   DATA flags: 0   NOTES: 74
+
+Every section heading found, and in how many PDFs:
+   100/100  sanctioned (approved) intake
+   100/100  total actual student strength (program(s) offered by your institution)
+   100/100  pg [2 years program(s)]: placement & higher studies for previous 3 years
+   100/100  financial resources: utilised amount for the capital expenditure for previous 3 years
+   100/100  financial resources: utilised amount for the operational expenditure for previous 3 years
+   100/100  pcs facilities: facilities of physically challenged students
+    93/100  ph.d student details
+    77/100  pg [3 years program(s)]: placement & higher studies for previous 3 years
+    76/100  ug [4 years program(s)]: placement & higher studies for previous 3 years
+    73/100  ug [3 years program(s)]: placement & higher studies for previous 3 years
+    60/100  ug [5 years program(s)]: placement & higher studies for previous 3 years
+    46/100  pg [1 years program(s)]: placement & higher studies for previous 3 years
+    43/100  pg-integrated [5 years program(s)]: placement & higher studies for previous 3 years
+    12/100  pg [6 years program(s)]: placement & higher studies for previous 3 years
+     7/100  ph.d (student pursuing doctoral program till 2018-19)
+     4/100  ug [6 years program(s)]: placement & higher studies for previous 3 years
+
+IR-O-C-23033  Krishna Institute of Medical Sciences  | 210 fields in 10 sections
+IR-O-I-1110  Dr. D. Y. Patil Vidyapeeth  | 249 fields in 11 sections
+IR-O-I-1280  Maharshi Dayanand University  | 372 fields in 14 sections
+IR-O-I-1357  University of Madras  | 120 fields in 8 sections
+IR-O-I-1361  Bharati Vidyapeeth  | 333 fields in 13 sections
+    NOTE: PG [1 Years Program(s)] batch 2016-17: no placements reported (67 graduated)
+IR-O-I-1441  Saveetha Institute of Medical and Technical Sciences  | 249 fields in 11 sections
+IR-O-I-1480  Thapar Institute of Engineering & Technology  | 204 fields in 10 sections
+IR-O-I-1486  Sri Ramachandra Institute of Higher Education And Research  | 411 fields in 15 sections
+IR-O-N-10  SVKM`s Narsee Monjee Institute of Management Studies  | 249 fields in 11 sections
+IR-O-U-0006  Andhra University  | 294 fields in 12 sections
+IR-O-U-0011  Gandhi Institute of Technology and Management  | 294 fields in 12 sections
+IR-O-U-0014  International Institute of Information Technology Hyderabad  | 165 fields in 9 sections
+IR-O-U-0020  Koneru Lakshmaiah Education Foundation University  | 120 fields in 8 sections
+IR-O-U-0027  Osmania University  | 250 fields in 11 sections
+IR-O-U-0035  Sri Sathya Sai Institute of Higher Learning  | 120 fields in 8 sections
+IR-O-U-0037  Sri Venkateswara University  | 251 fields in 11 sections
+    NOTE: UG [3 Years Program(s)] batch 2014-15: no placements reported (92 graduated)
+    NOTE: UG [3 Years Program(s)] batch 2015-16: no placements reported (124 graduated)
+    NOTE: UG [3 Years Program(s)] batch 2016-17: no placements reported (125 graduated)
+IR-O-U-0042  University of Hyderabad  | 159 fields in 9 sections
+IR-O-U-0043  Vignan's Foundation for Science, Technology & Research  | 165 fields in 9 sections
+IR-O-U-0051  Dibrugarh University  | 333 fields in 13 sections
+    NOTE: UG [3 Years Program(s)] batch 2016-17: no placements reported (82 graduated)
+    NOTE: PG-Integrated [5 Years Program(s)] batch 2012-13: no placements reported (17 graduated)
+IR-O-U-0052  Gauhati University  | 333 fields in 13 sections
+    NOTE: UG [3 Years Program(s)] batch 2014-15: no placements reported (98 graduated)
+    NOTE: UG [3 Years Program(s)] batch 2015-16: no placements reported (97 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2012-13: no placements reported (49 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2013-14: no placements reported (45 graduated)
+IR-O-U-0056  Tezpur University  | 288 fields in 12 sections
+    NOTE: PG [1 Years Program(s)] batch 2018-19: no placements reported (13 graduated)
+IR-O-U-0078  Panjab University  | 333 fields in 13 sections
+    NOTE: PG [1 Years Program(s)] batch 2016-17: no placements reported (34 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2017-18: no placements reported (35 graduated)
+    NOTE: PG-Integrated [5 Years Program(s)] batch 2013-14: no placements reported (77 graduated)
+IR-O-U-0098  Delhi Technological University  | 165 fields in 9 sections
+IR-O-U-0099  Guru Gobind Singh Indraprastha University  | 249 fields in 11 sections
+    NOTE: UG [4 Years Program(s)] batch 2014-15: admitted 383 vs sanctioned intake 295
+    NOTE: UG [4 Years Program(s)] batch 2015-16: admitted 366 vs sanctioned intake 295
+IR-O-U-0107  Jamia Hamdard  | 251 fields in 11 sections
+    NOTE: UG [3 Years Program(s)] batch 2014-15: no placements reported (13 graduated)
+    NOTE: UG [3 Years Program(s)] batch 2015-16: no placements reported (13 graduated)
+    NOTE: UG [3 Years Program(s)] batch 2016-17: no placements reported (13 graduated)
+IR-O-U-0108  Jamia Millia Islamia  | 255 fields in 11 sections
+IR-O-U-0109  Jawaharlal Nehru University  | 204 fields in 10 sections
+IR-O-U-0120  University of Delhi  | 288 fields in 12 sections
+    NOTE: UG [4 Years Program(s)] batch 2013-14: no placements reported (33 graduated)
+    NOTE: PG-Integrated [5 Years Program(s)] batch 2012-13: no placements reported (15 graduated)
+    NOTE: PG-Integrated [5 Years Program(s)] batch 2014-15: no placements reported (19 graduated)
+IR-O-U-0121  Goa University  | 243 fields in 11 sections
+IR-O-U-0136  Gujarat University  | 75 fields in 7 sections
+IR-O-U-0162  Guru Jambheshwar University of Science and Technology  | 245 fields in 11 sections
+IR-O-U-0164  Kurukshetra University  | 333 fields in 13 sections
+    NOTE: UG [3 Years Program(s)] batch 2015-16: no placements reported (175 graduated)
+    NOTE: UG [3 Years Program(s)] batch 2016-17: no placements reported (170 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2013-14: no placements reported (99 graduated)
+IR-O-U-0168  Maharishi Markandeshwar  | 294 fields in 12 sections
+IR-O-U-0195  University of Jammu  | 249 fields in 11 sections
+    NOTE: UG [5 Years Program(s)] batch 2012-13: no placements reported (44 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2013-14: no placements reported (56 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2016-17: no placements reported (19 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2017-18: no placements reported (19 graduated)
+IR-O-U-0196  University of Kashmir  | 333 fields in 13 sections
+    NOTE: PG [1 Years Program(s)] batch 2017-18: no placements reported (4 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2018-19: no placements reported (9 graduated)
+IR-O-U-0202  Birla Institute of Technology  | 249 fields in 11 sections
+IR-O-U-0215  Bangalore University  | 201 fields in 9 sections
+IR-O-U-0220  Indian Institute of Science  | 120 fields in 8 sections
+IR-O-U-0222  JSS Academy of Higher Education and Research  | 294 fields in 12 sections
+IR-O-U-0223  Jain University  | 165 fields in 9 sections
+IR-O-U-0225  KLE Academy of Higher Education and Research  | 333 fields in 13 sections
+IR-O-U-0232  Kuvempu University  | 120 fields in 8 sections
+IR-O-U-0234  Manipal Academy of Higher Education  | 333 fields in 13 sections
+    NOTE: PG [1 Years Program(s)] batch 2016-17: no placements reported (61 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2017-18: no placements reported (29 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2018-19: no placements reported (23 graduated)
+IR-O-U-0235  Mysore University  | 204 fields in 10 sections
+IR-O-U-0239  NITTE  | 333 fields in 13 sections
+IR-O-U-0249  Visvesvaraya Technological University  | 120 fields in 8 sections
+IR-O-U-0250  Yenepoya University  | 333 fields in 13 sections
+    NOTE: UG [5 Years Program(s)] batch 2014-15: no placements reported (64 graduated)
+IR-O-U-0251  Calicut University  | 249 fields in 11 sections
+    NOTE: UG [3 Years Program(s)] batch 2014-15: no placements reported (13 graduated)
+    NOTE: UG [3 Years Program(s)] batch 2015-16: no placements reported (52 graduated)
+    NOTE: UG [4 Years Program(s)] batch 2013-14: no placements reported (25 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2016-17: no placements reported (55 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2017-18: no placements reported (57 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2015-16: no placements reported (1028 graduated)
+IR-O-U-0253  Cochin University of Science and Technology  | 333 fields in 13 sections
+    NOTE: UG [5 Years Program(s)] batch 2012-13: no placements reported (37 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2013-14: no placements reported (57 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2016-17: no placements reported (15 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2017-18: no placements reported (20 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2018-19: no placements reported (33 graduated)
+    NOTE: PG [3 Years Program(s)] batch 2015-16: admitted 73 vs sanctioned intake 60
+    NOTE: PG [3 Years Program(s)] batch 2016-17: admitted 73 vs sanctioned intake 60
+    NOTE: PG-Integrated [5 Years Program(s)] batch 2012-13: no placements reported (14 graduated)
+    NOTE: PG-Integrated [5 Years Program(s)] batch 2014-15: no placements reported (15 graduated)
+IR-O-U-0260  Kerala University  | 114 fields in 8 sections
+IR-O-U-0262  Mahatma Gandhi University  | 204 fields in 10 sections
+IR-O-U-0295  Datta Meghe Institute of Medical Sciences  | 255 fields in 11 sections
+IR-O-U-0298  Dr. Babasaheb Ambedkar Marathwada University  | 249 fields in 11 sections
+IR-O-U-0304  Homi Bhabha National Institute  | 195 fields in 10 sections
+    NOTE: PG-Integrated [5 Years Program(s)] batch 2012-13: no placements reported (48 graduated)
+    NOTE: PG-Integrated [5 Years Program(s)] batch 2014-15: no placements reported (88 graduated)
+IR-O-U-0308  Institute of Chemical Technology  | 159 fields in 9 sections
+IR-O-U-0318  Mumbai University  | 243 fields in 11 sections
+IR-O-U-0321  Padmashree Dr. D. Y. Patil Vidyapeeth  | 294 fields in 12 sections
+IR-O-U-0323  Savitribai Phule Pune University  | 243 fields in 11 sections
+IR-O-U-0329  Symbiosis International  | 249 fields in 11 sections
+    NOTE: UG [3 Years Program(s)] batch 2016-17: admitted 1209 vs sanctioned intake 960
+IR-O-U-0331  Tata Institute of Social Sciences  | 159 fields in 9 sections
+    NOTE: UG [3 Years Program(s)] batch 2014-15: no placements reported (173 graduated)
+    NOTE: UG [3 Years Program(s)] batch 2015-16: no placements reported (154 graduated)
+    NOTE: UG [3 Years Program(s)] batch 2016-17: no placements reported (154 graduated)
+IR-O-U-0341  North Eastern Hill University  | 210 fields in 10 sections
+    NOTE: UG [5 Years Program(s)] batch 2012-13: no placements reported (51 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2013-14: no placements reported (60 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2014-15: no placements reported (46 graduated)
+IR-O-U-0345  Mizoram University  | 204 fields in 10 sections
+IR-O-U-0356  Kalinga Institute of Industrial Technology  | 294 fields in 12 sections
+IR-O-U-0363  Siksha `O` Anusandhan  | 294 fields in 12 sections
+IR-O-U-0366  Utkal University  | 288 fields in 12 sections
+IR-O-U-0369  Pondicherry University  | 204 fields in 10 sections
+IR-O-U-0370  Sri Balaji Vidyapeeth Mahatma Gandhi Medical College Campus  | 294 fields in 12 sections
+IR-O-U-0372  Central University of Punjab  | 75 fields in 7 sections
+IR-O-U-0376  Guru Nanak Dev University  | 294 fields in 12 sections
+IR-O-U-0379  Lovely Professional University  | 333 fields in 13 sections
+IR-O-U-0383  Punjabi University  | 380 fields in 14 sections
+IR-O-U-0389  Banasthali Vidyapith  | 294 fields in 12 sections
+IR-O-U-0391  Birla Institute of Technology & Science  | 120 fields in 8 sections
+IR-O-U-0435  Alagappa University  | 288 fields in 12 sections
+IR-O-U-0436  Amrita Vishwa Vidyapeetham  | 411 fields in 15 sections
+    NOTE: UG [5 Years Program(s)] batch 2012-13: no placements reported (221 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2016-17: no placements reported (37 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2017-18: no placements reported (35 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2018-19: no placements reported (40 graduated)
+    NOTE: PG-Integrated [5 Years Program(s)] batch 2012-13: no placements reported (77 graduated)
+IR-O-U-0439  Anna University  | 249 fields in 11 sections
+IR-O-U-0446  Bharath Institute of Higher Education & Research  | 255 fields in 11 sections
+IR-O-U-0447  Bharathiar University  | 165 fields in 9 sections
+IR-O-U-0448  Bharathidasan University  | 239 fields in 11 sections
+IR-O-U-0451  Chettinad Academy of Research and Education  | 333 fields in 13 sections
+IR-O-U-0453  The Gandhigram Rural Institute  | 288 fields in 12 sections
+IR-O-U-0458  Kalasalingam Academy of Research and Higher Education  | 255 fields in 11 sections
+IR-O-U-0463  Madurai Kamaraj University  | 159 fields in 9 sections
+IR-O-U-0470  Periyar University  | 165 fields in 9 sections
+IR-O-U-0473  S. R. M. Institute of Science and Technology  | 333 fields in 13 sections
+    NOTE: PG [1 Years Program(s)] batch 2016-17: no placements reported (28 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2017-18: no placements reported (20 graduated)
+IR-O-U-0474  Sathyabama Institute of Science and Technology  | 255 fields in 11 sections
+IR-O-U-0476  Shanmugha Arts Science Technology & Research Academy  | 245 fields in 11 sections
+IR-O-U-0490  Vellore Institute of Technology  | 249 fields in 11 sections
+IR-O-U-0496  Aligarh Muslim University  | 294 fields in 12 sections
+IR-O-U-0497  Amity University Noida  | 333 fields in 13 sections
+IR-O-U-0500  Banaras Hindu University  | 251 fields in 11 sections
+    NOTE: UG [4 Years Program(s)] batch 2013-14: no placements reported (206 graduated)
+    NOTE: UG [4 Years Program(s)] batch 2014-15: no placements reported (205 graduated)
+    NOTE: UG [4 Years Program(s)] batch 2015-16: no placements reported (186 graduated)
+IR-O-U-0507  Dayalbagh Educational Institute  | 249 fields in 11 sections
+IR-O-U-0523  King George`s Medical University  | 251 fields in 11 sections
+    NOTE: UG [5 Years Program(s)] batch 2014-15: no placements reported (198 graduated)
+IR-O-U-0555  Graphic Era University  | 210 fields in 10 sections
+IR-O-U-0569  The University of Burdwan  | 120 fields in 8 sections
+IR-O-U-0570  Calcutta University  | 333 fields in 13 sections
+IR-O-U-0575  Jadavpur University  | 255 fields in 11 sections
+    NOTE: UG [3 Years Program(s)] batch 2014-15: no placements reported (587 graduated)
+    NOTE: UG [3 Years Program(s)] batch 2015-16: no placements reported (618 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2013-14: no placements reported (111 graduated)
+    NOTE: PG [3 Years Program(s)] batch 2015-16: no placements reported (139 graduated)
+IR-O-U-0576  Kalyani University  | 204 fields in 10 sections
+IR-O-U-0589  Visva Bharati  | 243 fields in 11 sections
+IR-O-U-0642  Shiv Nadar University  | 120 fields in 8 sections

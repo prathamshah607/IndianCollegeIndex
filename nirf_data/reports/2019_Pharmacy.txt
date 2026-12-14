@@ -1,0 +1,104 @@
+NIRF 2019 Pharmacy - parser v0.10 - 2026-12-14 15:38
+PDFs: 75   parsed with no PARSE problems: 75   crashes: 0
+PARSE issues: 0   DATA flags: 0   NOTES: 12
+
+Every section heading found, and in how many PDFs:
+    75/75  sanctioned (approved) intake
+    75/75  total actual student strength (program(s) offered by your institution)
+    75/75  ph.d student details
+    75/75  financial resources: utilised amount for the capital expenditure for previous 3 years
+    75/75  financial resources: utilised amount for the operational expenditure for previous 3 years
+    75/75  pcs facilities: facilities of physically challenged students
+    73/75  pg [2 years program(s)]: placement & higher studies for previous 3 years
+    72/75  ug [4 years program(s)]: placement & higher studies for previous 3 years
+    24/75  pg [6 years program(s)]: placement & higher studies for previous 3 years
+    20/75  pg [3 years program(s)]: placement & higher studies for previous 3 years
+     1/75  pg-integrated [5 years program(s)]: placement & higher studies for previous 3 years
+
+IR-P-C-10250  Amar Shaheed Baba Ajit Singh Jujhar Singh Memorial College of  | 117 fields in 8 sections
+IR-P-C-10398  I. S. F. College of Pharmacy  | 117 fields in 8 sections
+IR-P-C-11091  Bharati Vidyapeeth`s College of Pharmacy  | 117 fields in 8 sections
+IR-P-C-18900  Smt. Kishoritai Bhoyar College of Pharmacy  | 117 fields in 8 sections
+IR-P-C-19322  N. G. S. M. Institute of Pharmaceutical Sciences  | 156 fields in 9 sections
+IR-P-C-19591  Sultan Ul Uloom College of Pharmacy  | 201 fields in 10 sections
+IR-P-C-241  B. K. Modi Goverment Pharmacy College  | 117 fields in 8 sections
+IR-P-C-24505  KLE College of Pharmacy  | 156 fields in 9 sections
+IR-P-C-26904  Sri Venkateswara College of Pharmacy  | 156 fields in 9 sections
+IR-P-C-26907  Raghavendra Institute of Pharmaceuatical Education & Research  | 201 fields in 10 sections
+    NOTE: UG [4 Years Program(s)] batch 2012-13: no placements reported (108 graduated)
+    NOTE: UG [4 Years Program(s)] batch 2013-14: no placements reported (108 graduated)
+IR-P-C-30858  Goa College of Pharmacy  | 117 fields in 8 sections
+IR-P-C-33553  Vivekanand Education Society`s College of Pharmacy  | 117 fields in 8 sections
+IR-P-C-33635  Principal K.M. Kundanani College of Pharmacy  | 117 fields in 8 sections
+IR-P-C-33814  Bharati Vidyapeeth`s College of Pharmacy  | 117 fields in 8 sections
+IR-P-C-33873  Bombay College of Pharmacy  | 117 fields in 8 sections
+IR-P-C-33877  SVKM`s Dr. Bhanuben Nanavati College of Pharmacy  | 117 fields in 8 sections
+IR-P-C-34531  Y. B. Chavan College of Pharmacy  | 117 fields in 8 sections
+IR-P-C-35006  JSS College of Pharmacy  | 201 fields in 10 sections
+IR-P-C-35007  JSS College of Pharmacy  | 201 fields in 10 sections
+IR-P-C-35430  Poona College of Pharmacy  | 156 fields in 9 sections
+IR-P-C-39486  Chalapathi Institute of Pharmaceutical Sciences  | 201 fields in 10 sections
+IR-P-C-40298  Al-Ameen College of Pharmacy  | 201 fields in 10 sections
+    NOTE: PG [3 Years Program(s)] batch 2014-15: no placements reported (1 graduated)
+IR-P-C-40354  Acharya & B M Reddy College of Pharmacy  | 201 fields in 10 sections
+IR-P-C-409  L. M. College of Pharmacy  | 156 fields in 9 sections
+IR-P-C-41561  MAEERS Maharashtra Institute of Pharmacy  | 117 fields in 8 sections
+IR-P-C-41951  Padamshree Dr. D. Y. Patil College of Pharmacy  | 117 fields in 8 sections
+IR-P-C-42167  P. E. Society`s Modern College of Pharmacy  | 117 fields in 8 sections
+IR-P-C-45540  PSG College of Pharmacy  | 201 fields in 10 sections
+IR-P-C-54626  Girijananda Chowdhury Institute of Pharmaceutical Science  | 117 fields in 8 sections
+IR-P-C-6269  NSHM Knowledge Campus  | 117 fields in 8 sections
+IR-P-C-6370  Delhi Institute of Pharmaceutical Sciences & Research  | 117 fields in 8 sections
+IR-P-C-7249  Manipal College of Pharmaceutical Sciences  | 201 fields in 10 sections
+    NOTE: PG [3 Years Program(s)] batch 2014-15: no placements reported (2 graduated)
+IR-P-C-8257  AL Shifa College of Pharmacy  | 197 fields in 10 sections
+IR-P-I-1045  R. C. Patel Institute of Pharmaceutical Education & Research  | 117 fields in 8 sections
+IR-P-I-1077  National Institute of Pharmaceutical Education and Research  | 72 fields in 7 sections
+IR-P-I-1243  College of Pharmacy, Madras Medical College  | 117 fields in 8 sections
+IR-P-I-1262  Sri Ramakrishna Institute of Paramedical Sciences  | 201 fields in 10 sections
+    NOTE: PG [2 Years Program(s)] batch 2014-15: no placements reported (22 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2015-16: no placements reported (28 graduated)
+    NOTE: PG [3 Years Program(s)] batch 2014-15: no placements reported (7 graduated)
+IR-P-I-1280  Maharshi Dayanand University  | 117 fields in 8 sections
+IR-P-I-1289  Acharya Nagarjuna University College of Pharmaceutical Sciences  | 117 fields in 8 sections
+IR-P-I-1335  Dr. D. Y. Patil Institute of Pharmaceutical Sciences & Research  | 117 fields in 8 sections
+IR-P-I-1339  MVP Samaj`s College of Pharmacy  | 117 fields in 8 sections
+IR-P-I-1450  AU College of Pharmaceutical Sciences  | 201 fields in 10 sections
+IR-P-I-1486  Sri Ramachandra Institute of Higher Education and Research  | 201 fields in 10 sections
+IR-P-N-10  SVKM`s Narsee Monjee Institute of Management Studies  | 162 fields in 9 sections
+    NOTE: UG [4 Years Program(s)] batch 2012-13: no placements reported (20 graduated)
+IR-P-N-14  National Institute of Pharmaceutical Education and Research  | 72 fields in 7 sections
+IR-P-S-10906  Guru Nanak Institute of Pharmaceutical Science & Technology  | 117 fields in 8 sections
+IR-P-U-0034  Sri Padmavathi Mahila Visva Vidyalayam  | 117 fields in 8 sections
+IR-P-U-0051  Dibrugarh University  | 117 fields in 8 sections
+IR-P-U-0078  Panjab University  | 117 fields in 8 sections
+    NOTE: UG [4 Years Program(s)] batch 2013-14: no placements reported (34 graduated)
+IR-P-U-0085  Guru Ghasidas Vishwavidyalaya  | 117 fields in 8 sections
+IR-P-U-0093  Pt. Ravishankar Shukla University  | 117 fields in 8 sections
+IR-P-U-0107  Jamia Hamdard  | 117 fields in 8 sections
+IR-P-U-0143  Maharaja Sayajirao University of Baroda  | 117 fields in 8 sections
+IR-P-U-0146  Nirma University  | 117 fields in 8 sections
+IR-P-U-0162  Guru Jambheshwar University of Science and Technology  | 117 fields in 8 sections
+IR-P-U-0164  Kurukshetra University  | 117 fields in 8 sections
+IR-P-U-0168  Maharishi Markandeshwar  | 201 fields in 10 sections
+IR-P-U-0190  Shoolini University of Biotechnology and Management Sciences  | 117 fields in 8 sections
+    NOTE: UG [4 Years Program(s)] batch 2012-13: no placements reported (48 graduated)
+    NOTE: UG [4 Years Program(s)] batch 2013-14: no placements reported (40 graduated)
+IR-P-U-0202  Birla Institute of Technology  | 117 fields in 8 sections
+IR-P-U-0270  Devi Ahilya Vishwavidyalaya  | 117 fields in 8 sections
+IR-P-U-0308  Institute of Chemical Technology  | 117 fields in 8 sections
+IR-P-U-0332  The Rashtrasant Tukadoji Maharaj Nagpur University  | 117 fields in 8 sections
+IR-P-U-0373  Chitkara University  | 201 fields in 10 sections
+IR-P-U-0379  Lovely Professional University  | 117 fields in 8 sections
+IR-P-U-0380  National Institute of Pharmaceutical Education and Research  | 72 fields in 7 sections
+IR-P-U-0383  Punjabi University  | 117 fields in 8 sections
+IR-P-U-0389  Banasthali Vidyapith  | 117 fields in 8 sections
+IR-P-U-0391  Birla Institute of Technology & Science  | 117 fields in 8 sections
+IR-P-U-0436  Amrita Vishwa Vidyapeetham  | 201 fields in 10 sections
+IR-P-U-0443  Annamalai University  | 197 fields in 10 sections
+IR-P-U-0473  SRM Institute of Science and Technology  | 201 fields in 10 sections
+    NOTE: PG [6 Years Program(s)] batch 2010-11: no placements reported (17 graduated)
+IR-P-U-0491  VELS Institute of Science Technology & Advanced Studies  | 201 fields in 10 sections
+IR-P-U-0497  Amity University  | 117 fields in 8 sections
+IR-P-U-0519  Integral University  | 117 fields in 8 sections
+IR-P-U-0536  Sam Higginbottom Institute of Agriculture, Technology & Sciences  | 78 fields in 7 sections

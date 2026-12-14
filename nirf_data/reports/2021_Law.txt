@@ -1,0 +1,78 @@
+NIRF 2021 Law - parser v0.10 - 2026-12-14 15:38
+PDFs: 30   parsed with no PARSE problems: 30   crashes: 0
+PARSE issues: 0   DATA flags: 0   NOTES: 29
+
+Every section heading found, and in how many PDFs:
+    30/30  sanctioned (approved) intake
+    30/30  total actual student strength (program(s) offered by your institution)
+    30/30  ph.d student details
+    30/30  financial resources: utilised amount for the capital expenditure for previous 3 years
+    30/30  financial resources: utilised amount for the operational expenditure for previous 3 years
+    30/30  sponsored research details
+    30/30  consultancy project details
+    30/30  pcs facilities: facilities of physically challenged students
+    30/30  faculty details
+    28/30  ug [5 years program(s)]: placement & higher studies for previous 3 years
+    25/30  pg [1 years program(s)]: placement & higher studies for previous 3 years
+     6/30  pg [2 years program(s)]: placement & higher studies for previous 3 years
+     5/30  ug [3 years program(s)]: placement & higher studies for previous 3 years
+
+IR-L-C-19328  Symbiosis Law School  | 181 fields in 12 sections
+IR-L-C-22215  Army Institute of Law  | 136 fields in 11 sections
+    NOTE: PG [1 Years Program(s)] batch 2017-18: no placements reported (9 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2018-19: no placements reported (11 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2019-20: no placements reported (11 graduated)
+IR-L-C-6601  Sikkim Government Law College,Burtuk  | 97 fields in 10 sections
+IR-L-I-1291  Damodaram Sanjivayya National Law University  | 136 fields in 11 sections
+IR-L-I-1441  Saveetha Institute of Medical and Technical Sciences  | 136 fields in 11 sections
+IR-L-N-18  NALSAR University of Law  | 136 fields in 11 sections
+IR-L-U-0012  ICFAI Foundation for Higher Education  | 136 fields in 11 sections
+    NOTE: PG [1 Years Program(s)] batch 2017-18: no placements reported (6 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2018-19: no placements reported (2 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2019-20: no placements reported (4 graduated)
+IR-L-U-0078  Panjab University  | 220 fields in 13 sections
+    NOTE: UG [3 Years Program(s)] batch 2015-16: no placements reported (294 graduated)
+    NOTE: UG [3 Years Program(s)] batch 2016-17: no placements reported (284 graduated)
+    NOTE: UG [3 Years Program(s)] batch 2017-18: no placements reported (280 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2017-18: no placements reported (20 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2018-19: no placements reported (15 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2019-20: no placements reported (20 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2018-19: no placements reported (1 graduated)
+IR-L-U-0099  Guru Gobind Singh Indraprastha University  | 136 fields in 11 sections
+IR-L-U-0103  Indian Law Institute  | 91 fields in 10 sections
+IR-L-U-0108  Jamia Millia Islamia  | 136 fields in 11 sections
+    NOTE: UG [5 Years Program(s)] batch 2013-14: no placements reported (77 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2016-17: no placements reported (20 graduated)
+IR-L-U-0111  National Law University  | 136 fields in 11 sections
+IR-L-U-0134  Gujarat National Law University  | 136 fields in 11 sections
+IR-L-U-0217  Christ University  | 136 fields in 11 sections
+IR-L-U-0238  National Law School of India University  | 136 fields in 11 sections
+IR-L-U-0264  National University of Advanced Legal Studies (NUALS)  | 136 fields in 11 sections
+IR-L-U-0285  National Law Institute University, Bhopal  | 175 fields in 12 sections
+    NOTE: PG [1 Years Program(s)] batch 2017-18: no placements reported (34 graduated)
+IR-L-U-0356  Kalinga Institute of Industrial Technology  | 136 fields in 11 sections
+IR-L-U-0358  National Law University  | 136 fields in 11 sections
+IR-L-U-0379  Lovely Professional University  | 181 fields in 12 sections
+IR-L-U-0386  The Rajiv Gandhi National University of Law, Patiala  | 136 fields in 11 sections
+IR-L-U-0414  National Law University, Jodhpur  | 136 fields in 11 sections
+    NOTE: PG [1 Years Program(s)] batch 2017-18: no placements reported (71 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2018-19: no placements reported (76 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2019-20: no placements reported (45 graduated)
+IR-L-U-0476  Shanmugha Arts Science Technology & Research Academy  | 97 fields in 10 sections
+IR-L-U-0496  Aligarh Muslim University  | 136 fields in 11 sections
+IR-L-U-0500  Banaras Hindu University  | 220 fields in 13 sections
+    NOTE: UG [5 Years Program(s)] batch 2014-15: no placements reported (53 graduated)
+IR-L-U-0511  Dr. Ram Manohar Lohiya National Law University  | 136 fields in 11 sections
+    NOTE: PG [1 Years Program(s)] batch 2017-18: no placements reported (21 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2018-19: no placements reported (22 graduated)
+IR-L-U-0564  University of Petroleum and Energy Studies  | 136 fields in 11 sections
+    NOTE: PG [1 Years Program(s)] batch 2017-18: no placements reported (23 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2018-19: no placements reported (11 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2019-20: no placements reported (13 graduated)
+IR-L-U-0573  Indian Institute of Technology Kharagpur  | 136 fields in 11 sections
+IR-L-U-0585  The West Bengal National University of Juridicial Sciences  | 136 fields in 11 sections
+IR-L-U-0677  National Law University and Judicial Academy  | 136 fields in 11 sections
+    NOTE: UG [5 Years Program(s)] batch 2015-16: no placements reported (63 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2017-18: no placements reported (19 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2018-19: no placements reported (31 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2019-20: no placements reported (31 graduated)

@@ -23,21 +23,28 @@ the same batch in different years, the data keeps what it filed and the checks f
 
 ## The data files
 
-The data is published as a separate download, not in this git repository. To build it yourself, see
-[Building it yourself](#building-it-yourself).
+Everything is in this repository, under `nirf_data/`: the dataset, the source PDFs, every intermediate file and the
+check results. The three largest files are stored compressed (`.gz`). pandas and most tools read them directly, or
+unpack them with `gunzip -k`.
 
-| File | What it holds |
+| File (in `nirf_data/`) | What it holds |
 |---|---|
-| `dataset/long.csv` | **Start here.** One row per value: `nirf_id, inst_key, ranking_year, category, field, period, value, verified` |
+| `dataset/long.csv.gz` | **Start here.** One row per value: `nirf_id, inst_key, ranking_year, category, field, period, value, verified` |
 | `dataset/wide_<year>.csv` | One row per filing, one column per field, for that ranking year. Good for spreadsheets. |
-| `dataset/lists.csv` | Lists that are not fixed tables (startups, FDPs, new programmes …): `nirf_id, inst_key, ranking_year, category, list, item_no, item, column, value, verified` |
+| `dataset/lists.csv.gz` | Lists that are not fixed tables (startups, FDPs, new programmes …): `nirf_id, inst_key, ranking_year, category, list, item_no, item, column, value, verified` |
 | `dataset/fields.csv` | The field catalogue: section, row, column, which years report it, how many filings, the wording as printed, and notes |
 | `dataset/submissions.csv` | One row per filing: `nirf_id, inst_key, institute, ranking_year, category, parser_version, values_reported` |
-| `dataset/nirf.sqlite` | All of the above in one SQLite file (tables `submissions`, `fields`, `vals`, `lists`, `institutions`) |
+| `dataset/nirf.sqlite.gz` | All of the above in one SQLite file (tables `submissions`, `fields`, `vals`, `lists`, `institutions`). Unpack before use. |
 | `institutions.csv` | One row per institution, linked to AISHE: code, official name, state, district, type, management, parent university, and how the link was made |
 | `missing.csv` | 1,449 filings that should exist but are not in the data, each with the reason (see [Gaps](#gaps)) |
 | `manifest.csv` | Every source PDF: URL, size, SHA-256, download time |
-| `accuracy/` | The check results (see below) |
+| `accuracy/` | The check results (see [How it was checked](#how-it-was-checked)) |
+| `pdfs/<year>/<category>/<NIRF ID>.pdf` | The 6,214 source PDFs, exactly as downloaded from NIRF |
+| `parsed/<year>/<category>/<NIRF ID>.json` | What the reader took from each PDF, before merging |
+| `rankings/` | NIRF's ranking pages, as downloaded |
+| `aishe/` | The AISHE register files used to link institutions |
+| `reports/` | The reader's report for each year and category: sections found, any problems |
+| `band_ids_<year>.csv`, `institutions_overrides.csv`, `institutions_review.csv` | Working files for finding band colleges' IDs and linking institutions |
 
 ### Columns you need to know
 
@@ -75,11 +82,12 @@ pandas:
 
 ```python
 import pandas as pd
-df = pd.read_csv("dataset/long.csv", dtype=str)
+df = pd.read_csv("nirf_data/dataset/long.csv.gz", dtype=str)
 salary = df[df.field.str.contains("median salary") & (df.ranking_year == "2025")]
 ```
 
-SQLite: the highest median salaries reported for 4-year UG programmes, Engineering 2025:
+SQLite (first `gunzip -k nirf_data/dataset/nirf.sqlite.gz`): the highest median salaries reported for 4-year UG
+programmes, Engineering 2025:
 
 ```sql
 SELECT s.institute, v.period AS entry_year, v.num AS median_salary
@@ -112,8 +120,8 @@ The aim was a dataset whose accuracy can be shown, not just asserted. The checks
    the same batch across filings. These flag what *colleges* reported, not reading errors. The results are in
    `accuracy/b_flags.csv`, with a column saying whether the values involved were confirmed in the PDF.
 
-Every source PDF is listed in `manifest.csv` with its SHA-256, so anyone can download a PDF again and confirm it is
-the same document.
+Every source PDF is in `nirf_data/pdfs/`, and `manifest.csv` lists each one's SHA-256. Anyone can download a PDF
+again from NIRF and confirm it is the same document.
 
 ---
 
@@ -164,7 +172,11 @@ from an ordinary connection.
 - **Source:** NIRF, Ministry of Education, Government of India (nirfindia.org): the "Data Submitted by Institution"
   PDFs and the ranking pages. Institution details come from AISHE (aishe.gov.in). This project is not affiliated
   with NIRF, the Ministry of Education or AISHE.
+- **Source documents:** the PDFs (`pdfs/`), ranking pages (`rankings/`) and AISHE files (`aishe/`) are NIRF's and
+  AISHE's own publications, included unchanged so every figure can be checked against its source. They are not
+  covered by this project's licences.
 - **Code:** Apache License 2.0 ([LICENSE](LICENSE)).
-- **Data** (the dataset files, `institutions.csv`, `missing.csv` and the check results): Open Database License (ODbL)
+- **Data** (everything else in `nirf_data/`: the dataset, the parsed files, `institutions.csv`, `missing.csv`
+  and the check results): Open Database License (ODbL)
   1.0 ([LICENSE-DATA-ODbL.txt](LICENSE-DATA-ODbL.txt)). You may use, share and adapt it, including commercially, if
   you credit this project, and share any adapted database under the ODbL as well.

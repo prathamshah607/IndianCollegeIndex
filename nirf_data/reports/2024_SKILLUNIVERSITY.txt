@@ -1,0 +1,23 @@
+NIRF 2024 SKILLUNIVERSITY - parser v0.10 - 2026-12-14 15:38
+PDFs: 3   parsed with no PARSE problems: 3   crashes: 0
+PARSE issues: 0   DATA flags: 0   NOTES: 1
+
+Every section heading found, and in how many PDFs:
+     3/3  sanctioned (approved) intake
+     3/3  total actual student strength (program(s) offered by your institution)
+     3/3  ug [3 years program(s)]: placement & higher studies for previous 3 years
+     3/3  pg [2 years program(s)]: placement & higher studies for previous 3 years
+     3/3  financial resources: utilised amount for the capital expenditure for previous 3 years
+     3/3  financial resources: utilised amount for the operational expenditure for previous 3 years
+     3/3  sponsored research details
+     3/3  consultancy project details
+     3/3  pcs facilities: facilities of physically challenged students
+     3/3  faculty details
+     2/3  ug [4 years program(s)]: placement & higher studies for previous 3 years
+     2/3  vocational certificate courses
+     1/3  pg [1 years program(s)]: placement & higher studies for previous 3 years
+
+IR-S-U-0949  Bhartiya Skill Development University  | 124 fields in 10 sections
+    NOTE: PG [2 Years Program(s)] batch 2021-22: no placements reported (1 graduated)
+IR-S-U-0979  Symbiosis Skills and Professional University (Formerly Symbiosis Skill and Open University)  | 187 fields in 12 sections
+IR-S-U-1048  Shri Vishwakarma Skill University  | 226 fields in 13 sections

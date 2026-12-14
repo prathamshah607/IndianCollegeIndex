@@ -312,11 +312,12 @@ every category and year. U/C/S numbers are AISHE codes; I/N are not, and are mat
    AISHE changes, and the verification line.
 4. Update `README.md` / data dictionary if fields or meanings changed. Remember: for placement tables `period` is
    the cohort's **entry** year, not the graduation year.
-5. Package the data download (everything under ODbL, plus `LICENSE-DATA-ODbL.txt`):
-   `nirf_data/dataset/`, `nirf_data/institutions.csv`, `nirf_data/missing.csv`, `nirf_data/manifest.csv`, and from
-   `nirf_data/accuracy/`: `summary.txt`, `c_summary.txt`, `c2_summary.txt`, `c3_summary.txt`, `hand_checked.csv`,
-   `a_not_in_pdf.csv`, `b_flags.csv`.
-6. Upload (Kaggle + Zenodo) with a new version number. Tag the code in git with the same version.
+5. Commit everything: the data lives in git. `git add -A` picks up the new PDFs, parsed files, ranking pages and
+   the rebuilt dataset; `.gitignore` leaves out the three large raw files (their `.gz` copies, made by
+   `build/build_dataset.py`, are committed instead), logs, and the dated snapshot folders. `git status` should show
+   no file over 100 MB (GitHub's limit): `find nirf_data -size +90M -not -path '*/releases/*'` lists only the
+   ignored raw files.
+6. Tag the commit with the version (`git tag v1.1`), push, and upload the same version to Zenodo/Kaggle if used.
 
 ---
 

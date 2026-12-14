@@ -1,0 +1,33 @@
+NIRF 2025 Innovation - parser v0.10 - 2026-12-14 15:38
+PDFs: 10   parsed with no PARSE problems: 10   crashes: 0
+PARSE issues: 0   DATA flags: 0   NOTES: 0
+
+Every section heading found, and in how many PDFs:
+    10/10  sanctioned (approved) intake
+    10/10  total actual student strength (program(s) offered by your institution)
+    10/10  start up recognized by dpiit/startup india
+    10/10  startups which have got vc investment in previous 3 years
+    10/10  seed funding
+    10/10  fdi investment in previous 3 years
+    10/10  innovation grant received from govt. organization in previous 3 years
+    10/10  patents
+    10/10  patents commercialized & technology transferred
+    10/10  innovations at various stages of technology readiness level
+    10/10  ventures/startups grown to turnover of 50 lacs
+    10/10  alumni that are founders of forbes/fortune 500 companies
+    10/10  pre-incubation:expenditure/income
+    10/10  incubation:expenditure/income
+    10/10  fdp
+    10/10  academic courses in innovation, entrepreneurship and ipr
+    10/10  faculty details
+
+IR-I-I-1074  Indian Institute of Technology Delhi  | 1112 fields in 17 sections
+IR-I-I-1075  Indian Institute of Technology Kanpur  | 3178 fields in 17 sections
+IR-I-U-0013  Indian Institute of Technology Hyderabad  | 3150 fields in 17 sections
+IR-I-U-0184  Indian Institute of Technology Mandi  | 2809 fields in 17 sections
+IR-I-U-0220  Indian Institute of Science  | 1959 fields in 17 sections
+IR-I-U-0306  Indian Institute of Technology Bombay  | 8835 fields in 17 sections
+IR-I-U-0439  Anna University  | 1796 fields in 17 sections
+IR-I-U-0456  Indian Institute of Technology Madras  | 6420 fields in 17 sections
+IR-I-U-0560  Indian Institute of Technology Roorkee  | 4842 fields in 17 sections
+IR-I-U-0573  Indian Institute of Technology Kharagpur  | 8158 fields in 17 sections

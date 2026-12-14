@@ -1,0 +1,41 @@
+NIRF 2020 Architecture - parser v0.10 - 2026-12-14 15:38
+PDFs: 20   parsed with no PARSE problems: 20   crashes: 0
+PARSE issues: 0   DATA flags: 0   NOTES: 7
+
+Every section heading found, and in how many PDFs:
+    20/20  sanctioned (approved) intake
+    20/20  total actual student strength (program(s) offered by your institution)
+    20/20  ug [5 years program(s)]: placement & higher studies for previous 3 years
+    20/20  ph.d student details
+    20/20  financial resources: utilised amount for the capital expenditure for previous 3 years
+    20/20  financial resources: utilised amount for the operational expenditure for previous 3 years
+    20/20  pcs facilities: facilities of physically challenged students
+    19/20  pg [2 years program(s)]: placement & higher studies for previous 3 years
+
+IR-A-C-26794  Thiagarajar College of Engineering  | 120 fields in 8 sections
+IR-A-C-43708  College of Engineering Trivandrum  | 120 fields in 8 sections
+IR-A-C-46330  Manipal Academy of Higher Education  | 120 fields in 8 sections
+IR-A-C-57952  BMS College of Arhitecture  | 120 fields in 8 sections
+IR-A-U-0108  Jamia Millia Islamia  | 120 fields in 8 sections
+IR-A-U-0116  School of Planning and Architecture  | 120 fields in 8 sections
+IR-A-U-0127  Centre for Environmental Planning and Technology University  | 120 fields in 8 sections
+IR-A-U-0189  National Institute of Technology Hamirpur  | 120 fields in 8 sections
+    NOTE: PG [2 Years Program(s)] batch 2015-16: no placements reported (4 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2016-17: no placements reported (9 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2017-18: no placements reported (9 graduated)
+IR-A-U-0202  Birla Institute of Technology  | 120 fields in 8 sections
+    NOTE: PG [2 Years Program(s)] batch 2017-18: no placements reported (6 graduated)
+IR-A-U-0263  National Institute of Technology Calicut  | 120 fields in 8 sections
+IR-A-U-0284  Maulana Azad National Institute of Technology  | 120 fields in 8 sections
+    NOTE: PG [2 Years Program(s)] batch 2015-16: no placements reported (20 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2016-17: no placements reported (15 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2017-18: no placements reported (26 graduated)
+IR-A-U-0439  Anna University  | 120 fields in 8 sections
+IR-A-U-0454  Hindustan Institute of Technology and Science (HITS)  | 81 fields in 7 sections
+IR-A-U-0467  National Institute of Technology Tiruchirappalli  | 120 fields in 8 sections
+IR-A-U-0496  Aligarh Muslim University  | 120 fields in 8 sections
+IR-A-U-0560  Indian Institute of Technology Roorkee  | 120 fields in 8 sections
+IR-A-U-0573  Indian Institute of Technology Kharagpur  | 120 fields in 8 sections
+IR-A-U-0584  Indian Institute of Engineering Science and Technology  | 120 fields in 8 sections
+IR-A-U-0626  School of Planning and Architecture  | 120 fields in 8 sections
+IR-A-U-0627  School of Planning and Architecture  | 120 fields in 8 sections

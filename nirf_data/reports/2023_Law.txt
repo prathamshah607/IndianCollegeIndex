@@ -1,0 +1,57 @@
+NIRF 2023 Law - parser v0.10 - 2026-12-14 15:38
+PDFs: 30   parsed with no PARSE problems: 30   crashes: 0
+PARSE issues: 0   DATA flags: 0   NOTES: 8
+
+Every section heading found, and in how many PDFs:
+    30/30  sanctioned (approved) intake
+    30/30  total actual student strength (program(s) offered by your institution)
+    30/30  ph.d student details
+    30/30  financial resources: utilised amount for the capital expenditure for previous 3 years
+    30/30  financial resources: utilised amount for the operational expenditure for previous 3 years
+    30/30  sponsored research details
+    30/30  consultancy project details
+    30/30  pcs facilities: facilities of physically challenged students
+    30/30  faculty details
+    27/30  ug [5 years program(s)]: placement & higher studies for previous 3 years
+    25/30  pg [1 years program(s)]: placement & higher studies for previous 3 years
+     6/30  ug [3 years program(s)]: placement & higher studies for previous 3 years
+     6/30  pg [2 years program(s)]: placement & higher studies for previous 3 years
+
+IR-L-C-19328  Symbiosis Law School  | 181 fields in 12 sections
+IR-L-C-22215  Army Institute of Law, Sector-68, Mohali.  | 136 fields in 11 sections
+    NOTE: PG [1 Years Program(s)] batch 2019-20: no placements reported (11 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2020-21: no placements reported (15 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2021-22: no placements reported (14 graduated)
+IR-L-I-1441  Saveetha Institute of Medical and Technical Sciences  | 136 fields in 11 sections
+IR-L-N-18  Nalsar University of Law  | 136 fields in 11 sections
+IR-L-U-0099  Guru Gobind Singh Indraprastha University  | 136 fields in 11 sections
+IR-L-U-0103  Indian Law Institute  | 91 fields in 10 sections
+IR-L-U-0108  Jamia Millia Islamia,New Delhi  | 136 fields in 11 sections
+IR-L-U-0111  National Law University  | 136 fields in 11 sections
+IR-L-U-0134  Gujarat National Law University  | 136 fields in 11 sections
+IR-L-U-0146  Nirma University  | 136 fields in 11 sections
+IR-L-U-0155  Amity University Haryana, Gurgaon  | 136 fields in 11 sections
+IR-L-U-0213  Alliance University  | 136 fields in 11 sections
+IR-L-U-0217  Christ University  | 136 fields in 11 sections
+IR-L-U-0238  National Law School of India University  | 136 fields in 11 sections
+IR-L-U-0285  National Law Institute University, Bhopal  | 175 fields in 12 sections
+IR-L-U-0356  Kalinga Institute of Industrial Technology  | 136 fields in 11 sections
+IR-L-U-0358  National Law University  | 136 fields in 11 sections
+IR-L-U-0363  Siksha `O` Anusandhan  | 181 fields in 12 sections
+IR-L-U-0379  Lovely Professional University  | 181 fields in 12 sections
+IR-L-U-0386  The Rajiv Gandhi National University of Law, Patiala  | 136 fields in 11 sections
+IR-L-U-0476  Shanmugha Arts Science Technology & Research Academy  | 97 fields in 10 sections
+IR-L-U-0496  Aligarh Muslim University  | 136 fields in 11 sections
+IR-L-U-0498  Babasheb Bhimrao Ambedkar University  | 91 fields in 10 sections
+IR-L-U-0500  Banaras Hindu University  | 220 fields in 13 sections
+IR-L-U-0511  Dr. Ram Manohar Lohiya National Law University, Lucknow  | 136 fields in 11 sections
+IR-L-U-0573  Indian Institute of Technology Kharagpur  | 136 fields in 11 sections
+IR-L-U-0585  The West Bengal National University of Juridicial Sciences  | 136 fields in 11 sections
+IR-L-U-0600  National University of Study & Research in Law, Ranchi  | 136 fields in 11 sections
+IR-L-U-0677  National Law University and Judicial Academy  | 136 fields in 11 sections
+    NOTE: UG [5 Years Program(s)] batch 2015-16: no placements reported (63 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2017-18: no placements reported (53 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2019-20: no placements reported (31 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2020-21: no placements reported (30 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2021-22: no placements reported (29 graduated)
+IR-L-U-0749  Manipal University Jaipur  | 181 fields in 12 sections

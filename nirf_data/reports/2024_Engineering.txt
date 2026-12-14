@@ -1,0 +1,236 @@
+NIRF 2024 Engineering - parser v0.10 - 2026-12-14 15:38
+PDFs: 200   parsed with no PARSE problems: 200   crashes: 0
+PARSE issues: 0   DATA flags: 0   NOTES: 16
+
+Every section heading found, and in how many PDFs:
+   200/200  sanctioned (approved) intake
+   200/200  total actual student strength (program(s) offered by your institution)
+   200/200  ph.d student details
+   200/200  financial resources: utilised amount for the capital expenditure for previous 3 years
+   200/200  financial resources: utilised amount for the operational expenditure for previous 3 years
+   200/200  sponsored research details
+   200/200  consultancy project details
+   200/200  pcs facilities: facilities of physically challenged students
+   200/200  faculty details
+   197/200  ug [4 years program(s)]: placement & higher studies for previous 3 years
+   196/200  pg [2 years program(s)]: placement & higher studies for previous 3 years
+    21/200  ug [5 years program(s)]: placement & higher studies for previous 3 years
+    18/200  pg-integrated [5 years program(s)]: placement & higher studies for previous 3 years
+     7/200  pg [3 years program(s)]: placement & higher studies for previous 3 years
+
+IR-E-C-10342  Chandigarh Engineering College-CGC, Landran, Mohali  | 139 fields in 11 sections
+IR-E-C-1262  B.M.S. College of Engineering  | 139 fields in 11 sections
+IR-E-C-1269  R.V. College of Engineering  | 139 fields in 11 sections
+IR-E-C-1297  Siddaganga Institute of Technology  | 139 fields in 11 sections
+IR-E-C-1331  M. S. Ramaiah Institute of Technology  | 139 fields in 11 sections
+IR-E-C-1352  Nitte Meenakshi Institute of Technology  | 139 fields in 11 sections
+IR-E-C-1371  New Horizon College of Engineering  | 139 fields in 11 sections
+IR-E-C-1400  NMAM Institute of Technology  | 139 fields in 11 sections
+IR-E-C-1406  C M R Institute of Technology  | 139 fields in 11 sections
+IR-E-C-1438  The National Institute of Engineering  | 139 fields in 11 sections
+IR-E-C-16532  Rajalakshmi Institute of Technology  | 100 fields in 10 sections
+IR-E-C-16547  Sri Sairam Engineering College  | 184 fields in 12 sections
+IR-E-C-16560  Easwari Engineering College  | 139 fields in 11 sections
+IR-E-C-16572  Sri Venkateswara College of Engineering  | 139 fields in 11 sections
+IR-E-C-16576  Chennai Institute of Technology  | 139 fields in 11 sections
+IR-E-C-16604  Sri Sivasubramaniya Nadar College of Engineering  | 139 fields in 11 sections
+IR-E-C-16614  R.M.K. Engineering College  | 139 fields in 11 sections
+IR-E-C-16626  Rajalakshmi Engineering College  | 139 fields in 11 sections
+IR-E-C-18010  Velagapudi Ramakrishna Siddhartha Engineering College  | 139 fields in 11 sections
+IR-E-C-18254  Yeshwantrao Chavan College of Engineering  | 139 fields in 11 sections
+IR-E-C-18817  G. H. Raisoni College of Engineering, Nagpur  | 139 fields in 11 sections
+IR-E-C-19534  Goka Raju Ranga Raju Institute of Engineering & Technology  | 139 fields in 11 sections
+IR-E-C-19607  CVR College of Engineering  | 139 fields in 11 sections
+IR-E-C-19650  Vardhaman College of Engineering  | 139 fields in 11 sections
+IR-E-C-19667  Vallurupalli Nageswara Rao Vignana Jyothi Institute of Engineering and Technology  | 139 fields in 11 sections
+IR-E-C-19678  Vignan Institute of Technology and Science  | 139 fields in 11 sections
+IR-E-C-19706  Institute of Aeronautical Engineering  | 139 fields in 11 sections
+IR-E-C-19747  Anurag University  | 139 fields in 11 sections
+IR-E-C-19754  SR University  | 139 fields in 11 sections
+IR-E-C-24004  AU College of Engineering (A)  | 139 fields in 11 sections
+IR-E-C-25622  Chaitanya Bharathi Institute of Technology  | 139 fields in 11 sections
+IR-E-C-26794  Thiagarajar College of Engineering  | 139 fields in 11 sections
+IR-E-C-27058  Mepco Schlenk Engineering College  | 139 fields in 11 sections
+IR-E-C-27089  National Engineering College  | 139 fields in 11 sections
+IR-E-C-27616  University College of Engineering  | 139 fields in 11 sections
+IR-E-C-30045  C.V. Raman Global University, Odisha  | 139 fields in 11 sections
+IR-E-C-33641  Veermata Jijabai Technological Institute, (VJTI, Mumbai)  | 139 fields in 11 sections
+    NOTE: UG [4 Years Program(s)] batch 2019-20: admitted 668 vs sanctioned intake 540
+IR-E-C-35417  Bharati Vidyapeeth Deemed University College of Engineering  | 139 fields in 11 sections
+IR-E-C-36926  Kumaraguru College of Technology  | 139 fields in 11 sections
+IR-E-C-36969  Coimbatore Institute of Technology  | 139 fields in 11 sections
+IR-E-C-36995  Sri Krishna College of Engineering and Technology  | 184 fields in 12 sections
+IR-E-C-36999  KPR Institute of Engineering and Technology  | 139 fields in 11 sections
+IR-E-C-37013  PSG College of Technology  | 184 fields in 12 sections
+IR-E-C-37028  Sona College of Technology  | 139 fields in 11 sections
+IR-E-C-37064  Sri Krishna College of Technology  | 139 fields in 11 sections
+IR-E-C-37065  Kongu Engineering College  | 139 fields in 11 sections
+IR-E-C-37089  Sri Ramakrishna Engineering College  | 178 fields in 12 sections
+IR-E-C-41351  Bansilal Ramnath Agarwal Charitable Trust`s Vishwakarama Institute of Technology  | 139 fields in 11 sections
+IR-E-C-41593  COEP Technological University  | 139 fields in 11 sections
+    NOTE: UG [4 Years Program(s)] batch 2019-20: admitted 758 vs sanctioned intake 570
+IR-E-C-41614  JSPM's Rajarshi Shahu College of Engineering  | 139 fields in 11 sections
+IR-E-C-42227  Dr. D. Y. Patil Institute of Technology  | 139 fields in 11 sections
+IR-E-C-43264  National Institute of Advanced Manufacturing Technology, Ranchi  | 139 fields in 11 sections
+IR-E-C-43708  College of Engineering, Trivandrum  | 139 fields in 11 sections
+IR-E-C-45375  National Institute of Food Technology, Entrepreneurship and Management  | 139 fields in 11 sections
+IR-E-C-46111  KIET Group of Institutions: KIET Group of Pharmacy  | 139 fields in 11 sections
+IR-E-C-46239  G.L.Bajaj Institute of Technology and Management  | 100 fields in 10 sections
+IR-E-C-50605  PSG Institute of Technology and Applied Research  | 139 fields in 11 sections
+IR-E-C-6192  Institute of Engineering & Management  | 139 fields in 11 sections
+IR-E-C-6379  Netaji Subhas University of Technology (NSUT)  | 139 fields in 11 sections
+IR-E-C-7252  Manipal Institute of Technology  | 139 fields in 11 sections
+    NOTE: UG [4 Years Program(s)] batch 2017-18: admitted 2297 vs sanctioned intake 1860
+IR-E-I-1074  Indian Institute of Technology Delhi  | 184 fields in 12 sections
+IR-E-I-1075  Indian Institute of Technology Kanpur  | 136 fields in 11 sections
+IR-E-I-1093  Noida Institute of Engineering & Technology  | 139 fields in 11 sections
+IR-E-I-1441  Saveetha Institute of Medical and Technical Sciences  | 139 fields in 11 sections
+IR-E-I-1480  Thapar Institute of Engineering and Technology (Deemed-to-be-university)  | 139 fields in 11 sections
+IR-E-N-10  SVKM`s Narsee Monjee Institute of Management Studies  | 178 fields in 12 sections
+IR-E-S-8898  National Institute of Food Technology, Enterprenurship and Management  | 139 fields in 11 sections
+IR-E-U-0011  Gandhi Institute of Technology and Management  | 139 fields in 11 sections
+IR-E-U-0013  Indian Institute of Technology Hyderabad  | 184 fields in 12 sections
+IR-E-U-0014  International Institute of Information Technology Hyderabad  | 184 fields in 12 sections
+IR-E-U-0015  Jawaharlal Nehru Technological University  | 184 fields in 12 sections
+    NOTE: UG [5 Years Program(s)] batch 2016-17: admitted 34 vs sanctioned intake 25
+IR-E-U-0016  Jawaharlal Nehru Technological University  | 139 fields in 11 sections
+IR-E-U-0017  Jawaharlal Nehru Technological University  | 139 fields in 11 sections
+IR-E-U-0020  Koneru Lakshmaiah Education Foundation University (K L College of Engineering)  | 139 fields in 11 sections
+IR-E-U-0023  Maulana Azad National Urdu University  | 139 fields in 11 sections
+IR-E-U-0025  National Institute of Technology Warangal  | 139 fields in 11 sections
+IR-E-U-0042  University of Hyderabad  | 133 fields in 11 sections
+IR-E-U-0043  Vignan's Foundation for Science, Technology and Research  | 139 fields in 11 sections
+IR-E-U-0046  North Eastern Regional Institute of Science & Technology  | 139 fields in 11 sections
+IR-E-U-0053  Indian Institute of Technology Guwahati  | 139 fields in 11 sections
+IR-E-U-0055  National Institute of Technology Silchar  | 139 fields in 11 sections
+IR-E-U-0056  Tezpur University  | 139 fields in 11 sections
+IR-E-U-0064  Indian Institute of Technology Patna  | 139 fields in 11 sections
+IR-E-U-0072  National Institute of Technology Patna  | 139 fields in 11 sections
+IR-E-U-0078  Panjab University  | 184 fields in 12 sections
+IR-E-U-0080  Punjab Engineering College (Deemed to be University), Chandigarh  | 139 fields in 11 sections
+IR-E-U-0092  National Institute of Technology Raipur  | 184 fields in 12 sections
+    NOTE: PG [3 Years Program(s)] batch 2019-20: no placements reported (17 graduated)
+    NOTE: PG [3 Years Program(s)] batch 2020-21: no placements reported (15 graduated)
+IR-E-U-0098  Delhi Technological University  | 139 fields in 11 sections
+IR-E-U-0099  Guru Gobind Singh Indraprastha University  | 139 fields in 11 sections
+    NOTE: UG [4 Years Program(s)] batch 2017-18: admitted 321 vs sanctioned intake 180
+    NOTE: UG [4 Years Program(s)] batch 2018-19: admitted 316 vs sanctioned intake 180
+    NOTE: UG [4 Years Program(s)] batch 2019-20: admitted 226 vs sanctioned intake 180
+IR-E-U-0105  Indraprastha Institute of Information Technology  | 139 fields in 11 sections
+IR-E-U-0108  Jamia Millia Islamia  | 139 fields in 11 sections
+IR-E-U-0139  Indian Institute of Technology Gandhinagar  | 184 fields in 12 sections
+IR-E-U-0146  Nirma University  | 139 fields in 11 sections
+IR-E-U-0147  Pandit Deendayal Energy University  | 139 fields in 11 sections
+IR-E-U-0149  Sardar Vallabhbhai National Institute of Technology  | 139 fields in 11 sections
+IR-E-U-0155  Amity University Haryana, Gurgaon  | 178 fields in 12 sections
+IR-E-U-0163  The Northcap University  | 139 fields in 11 sections
+IR-E-U-0168  Maharishi Markandeshwar (Deemed to be University)  | 139 fields in 11 sections
+IR-E-U-0169  Manav Rachna International Institute of Research and Studies  | 139 fields in 11 sections
+IR-E-U-0172  National Institute of Technology Kurukshetra  | 136 fields in 11 sections
+IR-E-U-0175  J. C. Bose University of Science and Technology, YMCA  | 139 fields in 11 sections
+IR-E-U-0184  Indian Institute of Technology Mandi  | 184 fields in 12 sections
+IR-E-U-0189  National Institute of Technology Hamirpur  | 178 fields in 12 sections
+IR-E-U-0190  Shoolini University of Biotechnology and Management Sciences  | 139 fields in 11 sections
+IR-E-U-0197  National Institute of Technology Srinagar  | 139 fields in 11 sections
+IR-E-U-0201  Shri Mata Vaishno Devi University  | 139 fields in 11 sections
+IR-E-U-0202  Birla Institute of Technology  | 139 fields in 11 sections
+IR-E-U-0205  Indian Institute of Technology (Indian School of Mines) Dhanbad  | 184 fields in 12 sections
+IR-E-U-0207  National Institute of Technology, Jamshedpur  | 139 fields in 11 sections
+IR-E-U-0217  Christ University  | 139 fields in 11 sections
+IR-E-U-0221  International Institute of Information Technology Bangalore  | 133 fields in 11 sections
+IR-E-U-0223  Jain University, Bangalore  | 139 fields in 11 sections
+IR-E-U-0237  National Institute of Technology Karnataka, Surathkal  | 139 fields in 11 sections
+    NOTE: UG [4 Years Program(s)] batch 2019-20: admitted 957 vs sanctioned intake 740
+IR-E-U-0249  Visvesvaraya Technological University  | 139 fields in 11 sections
+IR-E-U-0255  Indian Institute of Space Science and Technology  | 184 fields in 12 sections
+IR-E-U-0263  National Institute of Technology Calicut  | 139 fields in 11 sections
+IR-E-U-0267  Atal Bihari Vajpayee Indian Institute of Information Technology and Management  | 178 fields in 12 sections
+IR-E-U-0273  Indian Institute of Technology Indore  | 139 fields in 11 sections
+IR-E-U-0284  Maulana Azad National Institute of Technology  | 178 fields in 12 sections
+IR-E-U-0286  Pandit Dwarka Prasad Mishra Indian Institute of Information Technology, Design and Manufacturing (IIITDM) Jabalpur  | 139 fields in 11 sections
+IR-E-U-0297  Defence Institute of Advanced Technology  | 94 fields in 10 sections
+IR-E-U-0306  Indian Institute of Technology Bombay  | 184 fields in 12 sections
+IR-E-U-0308  Institute of Chemical Technology  | 178 fields in 12 sections
+IR-E-U-0334  Visvesvaraya National Institute of Technology Nagpur  | 139 fields in 11 sections
+IR-E-U-0355  Indian Institute of Technology Bhubaneswar  | 184 fields in 12 sections
+IR-E-U-0356  Kalinga Institute of Industrial Technology  | 139 fields in 11 sections
+IR-E-U-0357  National Institute of Technology Rourkela  | 178 fields in 12 sections
+    NOTE: UG [4 Years Program(s)] batch 2019-20: admitted 1007 vs sanctioned intake 781
+IR-E-U-0363  Siksha `O` Anusandhan  | 139 fields in 11 sections
+IR-E-U-0367  Veer Surendra Sai University of Technology  | 139 fields in 11 sections
+IR-E-U-0373  Chitkara University  | 184 fields in 12 sections
+IR-E-U-0374  Dr. B R Ambedkar National Institute of Technology Jalandhar  | 139 fields in 11 sections
+IR-E-U-0378  Indian Institute of Technology Ropar  | 178 fields in 12 sections
+IR-E-U-0379  Lovely Professional University  | 178 fields in 12 sections
+IR-E-U-0384  Sant Longowal Institute of Engineering and Technology  | 139 fields in 11 sections
+IR-E-U-0388  Amity University Rajasthan,Jaipur  | 100 fields in 10 sections
+IR-E-U-0389  Banasthali Vidyapith  | 139 fields in 11 sections
+IR-E-U-0391  Birla Institute of Technology and Science, Pilani  | 139 fields in 11 sections
+IR-E-U-0395  Indian Institute of Technology Jodhpur  | 139 fields in 11 sections
+IR-E-U-0410  Malaviya National Institute of Technology  | 139 fields in 11 sections
+IR-E-U-0436  Amrita Vishwa Vidyapeetham  | 139 fields in 11 sections
+IR-E-U-0439  Anna University  | 139 fields in 11 sections
+IR-E-U-0443  Annamalai University  | 139 fields in 11 sections
+IR-E-U-0445  B. S. Abdur Rahman Crescent Institute of Science and Technology  | 139 fields in 11 sections
+IR-E-U-0454  Hindustan Institute of Technology and Science (HITS)  | 139 fields in 11 sections
+IR-E-U-0455  Indian Institute of Information Technology, Design & Manufacturing, Kancheepuram  | 184 fields in 12 sections
+IR-E-U-0456  Indian Institute of Technology Madras  | 229 fields in 13 sections
+IR-E-U-0458  Kalasalingam Academy of Research and Education  | 139 fields in 11 sections
+IR-E-U-0460  Karunya Institute of Technology and Sciences  | 139 fields in 11 sections
+IR-E-U-0467  National Institute of Technology Tiruchirappalli  | 139 fields in 11 sections
+IR-E-U-0473  S.R.M. Institute of Science and Technology  | 178 fields in 12 sections
+IR-E-U-0474  Sathyabama Institute of Science and Technology  | 139 fields in 11 sections
+IR-E-U-0476  Shanmugha Arts Science Technology and Research Academy  | 178 fields in 12 sections
+IR-E-U-0489  Vel Tech Rangarajan Dr. Sagunthala R & D Institute of Science and Technology  | 139 fields in 11 sections
+IR-E-U-0490  Vellore Institute of Technology  | 178 fields in 12 sections
+IR-E-U-0491  Vels Institute of Science Technology and Advanced Studies (VISTAS)  | 139 fields in 11 sections
+IR-E-U-0493  National Institute of Technology Agartala  | 139 fields in 11 sections
+IR-E-U-0496  Aligarh Muslim University  | 139 fields in 11 sections
+IR-E-U-0497  Amity University  | 178 fields in 12 sections
+IR-E-U-0507  Dayalbagh Educational Institute  | 139 fields in 11 sections
+IR-E-U-0513  G. L. A. University  | 139 fields in 11 sections
+IR-E-U-0516  Indian Institute of Information Technology Allahabad  | 139 fields in 11 sections
+IR-E-U-0522  Jaypee Institute of Information Technology  | 184 fields in 12 sections
+IR-E-U-0530  Motilal Nehru National Institute of Technology  | 139 fields in 11 sections
+IR-E-U-0535  Rajiv Gandhi Institute of Petroleum Technology  | 139 fields in 11 sections
+IR-E-U-0541  Sharda University  | 139 fields in 11 sections
+IR-E-U-0555  Graphic Era University  | 139 fields in 11 sections
+IR-E-U-0560  Indian Institute of Technology Roorkee  | 178 fields in 12 sections
+IR-E-U-0564  UPES  | 139 fields in 11 sections
+IR-E-U-0573  Indian Institute of Technology Kharagpur  | 229 fields in 13 sections
+    NOTE: UG [5 Years Program(s)] batch 2017-18: admitted 837 vs sanctioned intake 645
+    NOTE: UG [5 Years Program(s)] batch 2018-19: admitted 856 vs sanctioned intake 668
+    NOTE: PG [3 Years Program(s)] batch 2018-19: no placements reported (8 graduated)
+IR-E-U-0575  Jadavpur University  | 139 fields in 11 sections
+IR-E-U-0577  National Institute of Technology Durgapur  | 184 fields in 12 sections
+IR-E-U-0584  Indian Institute of Engineering Science and Technology, Shibpur  | 139 fields in 11 sections
+IR-E-U-0592  Maulana Abul Kalam Azad University of Technology  | 139 fields in 11 sections
+IR-E-U-0613  National Institute of Technology Manipur  | 139 fields in 11 sections
+IR-E-U-0614  National Institute of Technology Sikkim  | 139 fields in 11 sections
+IR-E-U-0615  National Institute of Technology Arunachal Pradesh  | 139 fields in 11 sections
+IR-E-U-0616  National Institute of Technology Uttarakhand  | 139 fields in 11 sections
+IR-E-U-0617  National Institute of Technology Mizoram  | 139 fields in 11 sections
+    NOTE: PG [2 Years Program(s)] batch 2019-20: no placements reported (9 graduated)
+IR-E-U-0618  National Institute of Technology Nagaland  | 139 fields in 11 sections
+IR-E-U-0619  National Institute of Technology Meghalaya  | 139 fields in 11 sections
+IR-E-U-0620  National Institute of Technology Goa  | 139 fields in 11 sections
+IR-E-U-0621  National Institute of Technology Puducherry  | 139 fields in 11 sections
+IR-E-U-0622  National Institute of Technology Delhi  | 139 fields in 11 sections
+IR-E-U-0643  Galgotias University  | 139 fields in 11 sections
+IR-E-U-0685  Indira Gandhi Delhi Technical University for Women  | 139 fields in 11 sections
+IR-E-U-0701  Indian Institute of Technology (Banaras Hindu University) Varanasi  | 184 fields in 12 sections
+IR-E-U-0733  PES University  | 139 fields in 11 sections
+IR-E-U-0739  Madan Mohan Malaviya University of Technology  | 139 fields in 11 sections
+IR-E-U-0747  Chandigarh University  | 184 fields in 12 sections
+IR-E-U-0749  Manipal University, Jaipur  | 139 fields in 11 sections
+IR-E-U-0779  Amity University  | 100 fields in 10 sections
+IR-E-U-0795  Indian Institute of Information Technology Guwahati  | 139 fields in 11 sections
+IR-E-U-0844  Indian Institute of Technology Tirupati  | 178 fields in 12 sections
+IR-E-U-0854  KLE Technological University  | 139 fields in 11 sections
+IR-E-U-0878  Indian Institute of Technology Palakkad  | 139 fields in 11 sections
+IR-E-U-0899  Indian Institute of Technology Dharwad  | 229 fields in 13 sections
+    NOTE: PG [3 Years Program(s)] batch 2020-21: no placements reported (7 graduated)
+IR-E-U-0906  Indian Institute of Technology Jammu  | 184 fields in 12 sections
+IR-E-U-0938  Dr. Vishwanath Karad MIT World Peace University  | 139 fields in 11 sections
+IR-E-U-0946  Indian Institute of Technology Bhilai  | 139 fields in 11 sections
+IR-E-U-1119  Mahindra University  | 139 fields in 11 sections

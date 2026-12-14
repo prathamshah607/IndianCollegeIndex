@@ -1,0 +1,62 @@
+NIRF 2025 Dental - parser v0.10 - 2026-12-14 15:38
+PDFs: 39   parsed with no PARSE problems: 39   crashes: 0
+PARSE issues: 0   DATA flags: 0   NOTES: 6
+
+Every section heading found, and in how many PDFs:
+    39/39  sanctioned (approved) intake
+    39/39  total actual student strength (program(s) offered by your institution)
+    39/39  ph.d student details
+    39/39  financial resources: utilised amount for the capital expenditure for previous 3 years
+    39/39  financial resources: utilised amount for the operational expenditure for previous 3 years
+    39/39  sponsored research details
+    39/39  opd attendance
+    39/39  pcs facilities: facilities of physically challenged students
+    39/39  faculty details
+    38/39  ug [5 years program(s)]: placement & higher studies for previous 3 years
+    38/39  pg [3 years program(s)]: placement & higher studies for previous 3 years
+
+IR-N-C-13829  Govt. Dental College, Mumbai  | 122 fields in 11 sections
+    NOTE: UG [5 Years Program(s)] batch 2017-18: no placements reported (89 graduated)
+IR-N-C-14033  Govt. Dental College, Nagpur  | 122 fields in 11 sections
+IR-N-C-19320  A.B.Shetty Memorial Institute of Dental Sciences  | 122 fields in 11 sections
+IR-N-C-24504  KLE Vishwanath Katti Institute of Dental Sciences  | 122 fields in 11 sections
+    NOTE: UG [5 Years Program(s)] batch 2017-18: no placements reported (81 graduated)
+IR-N-C-28507  Maulana Azad Institute of Dental Sciences  | 122 fields in 11 sections
+IR-N-C-29150  Christian Dental College  | 122 fields in 11 sections
+IR-N-C-30756  Postgraduate Institute of Dental Sciences  | 122 fields in 11 sections
+IR-N-C-35008  JSS Dental College and Hospital  | 122 fields in 11 sections
+IR-N-C-40178  Government Dental College, Bangalore  | 122 fields in 11 sections
+IR-N-C-40342  K L E Society's Institute of Dental Sciences  | 122 fields in 11 sections
+    NOTE: UG [5 Years Program(s)] batch 2017-18: no placements reported (42 graduated)
+IR-N-C-45605  Chettinad Dental College and Research Institute  | 122 fields in 11 sections
+IR-N-C-48122  Government Dental College  | 122 fields in 11 sections
+IR-N-C-5910  Government Dental College  | 122 fields in 11 sections
+IR-N-C-6548  Mahatma Gandhi P.G. Institute of Dental Sciences  | 122 fields in 11 sections
+IR-N-C-7240  Manipal College of Dental Sciences, Mangalore  | 122 fields in 11 sections
+IR-N-C-7254  Manipal College of Dental Sciences, Manipal  | 122 fields in 11 sections
+IR-N-C-8121  Government Dental College  | 122 fields in 11 sections
+IR-N-C-8528  Yenepoya Dental College  | 122 fields in 11 sections
+    NOTE: UG [5 Years Program(s)] batch 2017-18: no placements reported (80 graduated)
+IR-N-I-1110  Dr. D. Y. Patil Vidyapeeth  | 122 fields in 11 sections
+IR-N-I-1441  Saveetha Institute of Medical and Technical Sciences  | 122 fields in 11 sections
+IR-N-I-1486  Sri Ramachandra Institute of Higher Education and Research  | 122 fields in 11 sections
+    NOTE: UG [5 Years Program(s)] batch 2019-20: no placements reported (92 graduated)
+IR-N-N-15  All India Institute of Medical Sciences, Delhi  | 83 fields in 10 sections
+IR-N-N-153  Nair Hospital Dental College  | 122 fields in 11 sections
+IR-N-N-238  SDM College of Dental Sciences & Hospital  | 122 fields in 11 sections
+IR-N-N-352  SRM Dental College  | 122 fields in 11 sections
+IR-N-N-353  SRM Kattankulathur Dental College  | 122 fields in 11 sections
+IR-N-N-91  Sree Balaji Dental College & Hospital  | 122 fields in 11 sections
+IR-N-U-0108  Jamia Millia Islamia  | 83 fields in 10 sections
+IR-N-U-0169  Manav Rachna International Institute of Research & Studies  | 122 fields in 11 sections
+IR-N-U-0295  Datta Meghe Institute of Higher Education and Research  | 122 fields in 11 sections
+IR-N-U-0356  Kalinga Institute of Industrial Technology  | 122 fields in 11 sections
+IR-N-U-0363  Siksha `O` Anusandhan  | 122 fields in 11 sections
+IR-N-U-0436  Amrita Vishwa Vidyapeetham  | 122 fields in 11 sections
+IR-N-U-0461  Dr. M. G. R. Educational and Research Institute  | 122 fields in 11 sections
+IR-N-U-0465  Meenakshi Academy of Higher Education and Research  | 122 fields in 11 sections
+IR-N-U-0496  Aligarh Muslim University  | 122 fields in 11 sections
+IR-N-U-0500  Banaras Hindu University  | 122 fields in 11 sections
+    NOTE: UG [5 Years Program(s)] batch 2017-18: no placements reported (39 graduated)
+IR-N-U-0523  King George`s Medical University  | 122 fields in 11 sections
+IR-N-U-0724  M.S. Ramaiah University of Applied Sciences  | 122 fields in 11 sections

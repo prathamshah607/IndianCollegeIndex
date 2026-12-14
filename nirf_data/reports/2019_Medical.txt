@@ -1,0 +1,91 @@
+NIRF 2019 Medical - parser v0.10 - 2026-12-14 15:38
+PDFs: 30   parsed with no PARSE problems: 30   crashes: 0
+PARSE issues: 0   DATA flags: 0   NOTES: 45
+
+Every section heading found, and in how many PDFs:
+    30/30  sanctioned (approved) intake
+    30/30  total actual student strength (program(s) offered by your institution)
+    30/30  pg [3 years program(s)]: placement & higher studies for previous 3 years
+    30/30  ph.d student details
+    30/30  financial resources: utilised amount for the capital expenditure for previous 3 years
+    30/30  financial resources: utilised amount for the operational expenditure for previous 3 years
+    30/30  pcs facilities: facilities of physically challenged students
+    27/30  ug [5 years program(s)]: placement & higher studies for previous 3 years
+    20/30  pg [2 years program(s)]: placement & higher studies for previous 3 years
+    11/30  ug [4 years program(s)]: placement & higher studies for previous 3 years
+
+IR-D-C-29209  Christian Medical College  | 165 fields in 9 sections
+IR-D-C-29255  Dayanand Medical College  | 126 fields in 8 sections
+    NOTE: UG [5 Years Program(s)] batch 2010-11: no placements reported (60 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2011-12: no placements reported (60 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2012-13: no placements reported (67 graduated)
+IR-D-C-32922  Vardhman Mahavir Medical College & Safdarjung Hospital  | 126 fields in 8 sections
+IR-D-C-35009  JSS Medical College  | 210 fields in 10 sections
+IR-D-C-40345  M. S. Ramaiah Medical College  | 165 fields in 9 sections
+IR-D-C-40453  St. John's Medical College  | 210 fields in 10 sections
+IR-D-C-45654  Christian Medical College  | 165 fields in 9 sections
+IR-D-C-6414  Maulana Azad Medical College  | 165 fields in 9 sections
+    NOTE: UG [5 Years Program(s)] batch 2010-11: no placements reported (134 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2011-12: no placements reported (177 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2012-13: no placements reported (203 graduated)
+IR-D-C-7242  Kasturba Medical College  | 165 fields in 9 sections
+IR-D-C-7251  Kasturba Medical College  | 165 fields in 9 sections
+IR-D-C-9435  Regional Institute of Medical Sciences  | 126 fields in 8 sections
+IR-D-I-1110  Dr. D. Y. Patil Vidyapeeth  | 165 fields in 9 sections
+IR-D-I-1409  University College of Medical Sciences  | 165 fields in 9 sections
+    NOTE: UG [5 Years Program(s)] batch 2010-11: no placements reported (77 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2011-12: no placements reported (99 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2012-13: no placements reported (99 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2014-15: no placements reported (2 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2015-16: no placements reported (1 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2016-17: no placements reported (4 graduated)
+    NOTE: PG [3 Years Program(s)] batch 2013-14: no placements reported (122 graduated)
+    NOTE: PG [3 Years Program(s)] batch 2014-15: no placements reported (112 graduated)
+    NOTE: PG [3 Years Program(s)] batch 2015-16: no placements reported (107 graduated)
+IR-D-I-1441  Saveetha Institute of Medical and Technical Sciences  | 210 fields in 10 sections
+IR-D-I-1486  Sri Ramachandra Institute of Higher Education and Research  | 126 fields in 8 sections
+IR-D-N-15  All India Institute of Medical Sciences  | 210 fields in 10 sections
+    NOTE: UG [4 Years Program(s)] batch 2012-13: no placements reported (56 graduated)
+    NOTE: UG [4 Years Program(s)] batch 2013-14: no placements reported (67 graduated)
+    NOTE: UG [4 Years Program(s)] batch 2014-15: no placements reported (72 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2010-11: no placements reported (76 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2011-12: no placements reported (76 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2012-13: no placements reported (65 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2014-15: no placements reported (53 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2015-16: no placements reported (67 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2016-17: no placements reported (66 graduated)
+    NOTE: PG [3 Years Program(s)] batch 2013-14: no placements reported (279 graduated)
+    NOTE: PG [3 Years Program(s)] batch 2014-15: no placements reported (279 graduated)
+    NOTE: PG [3 Years Program(s)] batch 2015-16: no placements reported (279 graduated)
+IR-D-N-33  Sanjay Gandhi Postgraduate Institute of Medical Sciences  | 165 fields in 9 sections
+IR-D-U-0036  Sri Venkateswara Institute of Medical Sciences  | 126 fields in 8 sections
+IR-D-U-0079  Post Graduate Institute of Medical Education and Research  | 165 fields in 9 sections
+IR-D-U-0106  Institute of Liver and Biliary Sciences  | 81 fields in 7 sections
+IR-D-U-0107  Jamia Hamdard  | 126 fields in 8 sections
+IR-D-U-0356  Kalinga Institute of Industrial Technology  | 126 fields in 8 sections
+IR-D-U-0363  Siksha `O` Anusandhan  | 126 fields in 8 sections
+IR-D-U-0368  Jawaharlal Institute of Post Graduate Medical Education & Research  | 165 fields in 9 sections
+    NOTE: UG [5 Years Program(s)] batch 2010-11: no placements reported (65 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2011-12: no placements reported (75 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2012-13: no placements reported (80 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2014-15: no placements reported (28 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2015-16: no placements reported (38 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2016-17: no placements reported (38 graduated)
+    NOTE: PG [3 Years Program(s)] batch 2013-14: no placements reported (253 graduated)
+    NOTE: PG [3 Years Program(s)] batch 2014-15: no placements reported (253 graduated)
+    NOTE: PG [3 Years Program(s)] batch 2015-16: no placements reported (253 graduated)
+IR-D-U-0436  Amrita Vishwa Vidyapeetham  | 210 fields in 10 sections
+IR-D-U-0443  Annamalai University  | 210 fields in 10 sections
+IR-D-U-0473  SRM Institute of Science and Technology  | 171 fields in 9 sections
+IR-D-U-0496  Aligarh Muslim University  | 165 fields in 9 sections
+    NOTE: UG [5 Years Program(s)] batch 2010-11: no placements reported (150 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2011-12: no placements reported (150 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2012-13: no placements reported (150 graduated)
+IR-D-U-0500  Banaras Hindu University  | 210 fields in 10 sections
+    NOTE: UG [4 Years Program(s)] batch 2012-13: no placements reported (146 graduated)
+    NOTE: UG [4 Years Program(s)] batch 2013-14: no placements reported (197 graduated)
+    NOTE: UG [4 Years Program(s)] batch 2014-15: no placements reported (171 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2014-15: no placements reported (9 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2015-16: no placements reported (9 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2016-17: no placements reported (10 graduated)
+IR-D-U-0523  King George`s Medical University  | 210 fields in 10 sections

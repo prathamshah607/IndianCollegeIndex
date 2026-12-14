@@ -1,0 +1,175 @@
+NIRF 2025 Overall - parser v0.10 - 2026-12-14 15:38
+PDFs: 100   parsed with no PARSE problems: 100   crashes: 0
+PARSE issues: 0   DATA flags: 2   NOTES: 45
+
+Every section heading found, and in how many PDFs:
+   100/100  sanctioned (approved) intake
+   100/100  total actual student strength (program(s) offered by your institution)
+   100/100  financial resources: utilised amount for the capital expenditure for previous 3 years
+   100/100  financial resources: utilised amount for the operational expenditure for previous 3 years
+   100/100  sponsored research details
+   100/100  consultancy project details
+   100/100  executive development program/management development programs
+   100/100  pcs facilities: facilities of physically challenged students
+   100/100  multiple entry/exit and indian knowledge system
+   100/100  sustainable living practices
+   100/100  faculty details
+    98/100  pg [2 years program(s)]: placement & higher studies for previous 3 years
+    98/100  ph.d student details
+    90/100  ug [4 years program(s)]: placement & higher studies for previous 3 years
+    63/100  ug [5 years program(s)]: placement & higher studies for previous 3 years
+    51/100  ug [3 years program(s)]: placement & higher studies for previous 3 years
+    44/100  pg [3 years program(s)]: placement & higher studies for previous 3 years
+    35/100  pg-integrated [5 years program(s)]: placement & higher studies for previous 3 years
+    26/100  pg [1 years program(s)]: placement & higher studies for previous 3 years
+    14/100  pg [6 years program(s)]: placement & higher studies for previous 3 years
+     5/100  ug [6 years program(s)]: placement & higher studies for previous 3 years
+     2/100  ph.d (student pursuing doctoral program till 2023-24)
+
+IR-O-C-16604  Sri Sivasubramaniya Nadar College of Engineering  | 195 fields in 15 sections
+IR-O-I-1074  Indian Institute of Technology Delhi  | 201 fields in 15 sections
+IR-O-I-1075  Indian Institute of Technology Kanpur  | 156 fields in 14 sections
+    NOTE: UG [4 Years Program(s)] batch 2020-21: admitted 1157 vs sanctioned intake 927
+IR-O-I-1110  Dr. D. Y. Patil Vidyapeeth  | 330 fields in 18 sections
+IR-O-I-1357  University of Madras  | 156 fields in 14 sections
+IR-O-I-1441  Saveetha Institute of Medical and Technical Sciences  | 285 fields in 17 sections
+IR-O-I-1480  Thapar Institute of Engineering and Technology (Deemed-to-be-university)  | 195 fields in 15 sections
+IR-O-N-10  SVKM`s Narsee Monjee Institute of Management Studies  | 285 fields in 17 sections
+IR-O-N-15  All India Institute of Medical Sciences, Delhi  | 369 fields in 19 sections
+    NOTE: UG [5 Years Program(s)] batch 2017-18: no placements reported (96 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2018-19: no placements reported (100 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2019-20: no placements reported (101 graduated)
+IR-O-U-0006  Andhra University, Visakhapatnam  | 330 fields in 18 sections
+IR-O-U-0013  Indian Institute of Technology Hyderabad  | 201 fields in 15 sections
+IR-O-U-0014  International Institute of Information Technology Hyderabad  | 201 fields in 15 sections
+IR-O-U-0020  Koneru Lakshmaiah Education Foundation University (K L College of Engineering)  | 156 fields in 14 sections
+IR-O-U-0025  National Institute of Technology Warangal  | 240 fields in 16 sections
+IR-O-U-0027  Osmania University  | 246 fields in 16 sections
+IR-O-U-0042  University of Hyderabad  | 234 fields in 16 sections
+    DATA: PG [2 Year Program(s)]: male 1521 + female 1113 != total 2635
+    NOTE: PG [3 Years Program(s)] batch 2020-21: no placements reported (13 graduated)
+    NOTE: PG [3 Years Program(s)] batch 2021-22: no placements reported (12 graduated)
+IR-O-U-0052  Gauhati University  | 330 fields in 18 sections
+IR-O-U-0053  Indian Institute of Technology Guwahati  | 156 fields in 14 sections
+IR-O-U-0055  National Institute of Technology Silchar  | 156 fields in 14 sections
+IR-O-U-0064  Indian Institute of Technology Patna  | 156 fields in 14 sections
+IR-O-U-0078  Panjab University  | 369 fields in 19 sections
+    NOTE: UG [5 Years Program(s)] batch 2019-20: admitted 478 vs sanctioned intake 325
+IR-O-U-0079  Post Graduate Institute of Medical Education and Research  | 246 fields in 16 sections
+IR-O-U-0098  Delhi Technological University  | 201 fields in 15 sections
+IR-O-U-0101  Indian Agricultural Research Institute  | 156 fields in 14 sections
+IR-O-U-0107  Jamia Hamdard  | 291 fields in 17 sections
+    NOTE: UG [3 Years Program(s)] batch 2021-22: admitted 260 vs sanctioned intake 175
+    NOTE: UG [4 Years Program(s)] batch 2018-19: admitted 825 vs sanctioned intake 555
+IR-O-U-0108  Jamia Millia Islamia  | 246 fields in 16 sections
+IR-O-U-0109  Jawaharlal Nehru University  | 240 fields in 16 sections
+IR-O-U-0120  University of Delhi  | 285 fields in 17 sections
+IR-O-U-0139  Indian Institute of Technology Gandhinagar  | 201 fields in 15 sections
+IR-O-U-0184  Indian Institute of Technology Mandi  | 201 fields in 15 sections
+IR-O-U-0195  University of Jammu  | 330 fields in 18 sections
+IR-O-U-0196  University of Kashmir  | 285 fields in 17 sections
+IR-O-U-0200  Sher-e-Kashmir University of Agricultural Science and Technology of Kashmir  | 156 fields in 14 sections
+IR-O-U-0205  Indian Institute of Technology (Indian School of Mines)  | 246 fields in 16 sections
+IR-O-U-0217  Christ University  | 285 fields in 17 sections
+IR-O-U-0220  Indian Institute of Science  | 201 fields in 15 sections
+IR-O-U-0222  JSS Academy of Higher Education and Research  | 330 fields in 18 sections
+IR-O-U-0234  Manipal Academy of Higher Education-Manipal  | 369 fields in 19 sections
+IR-O-U-0236  National Institute of Mental Health & Neuro Sciences, Bangalore  | 324 fields in 18 sections
+IR-O-U-0237  National Institute of Technology Karnataka, Surathkal  | 201 fields in 15 sections
+    NOTE: UG [4 Years Program(s)] batch 2019-20: admitted 957 vs sanctioned intake 740
+    NOTE: UG [4 Years Program(s)] batch 2020-21: admitted 1063 vs sanctioned intake 740
+    NOTE: PG [3 Years Program(s)] batch 2020-21: admitted 58 vs sanctioned intake 47
+    NOTE: PG [3 Years Program(s)] batch 2021-22: admitted 68 vs sanctioned intake 47
+IR-O-U-0253  Cochin University of Science and Technology  | 285 fields in 17 sections
+    NOTE: PG-Integrated [5 Years Program(s)] batch 2017-18: no placements reported (18 graduated)
+IR-O-U-0260  Kerala University  | 195 fields in 15 sections
+IR-O-U-0262  Mahatma Gandhi University, Kottayam  | 195 fields in 15 sections
+    NOTE: PG-Integrated [5 Years Program(s)] batch 2017-18: no placements reported (13 graduated)
+    NOTE: PG-Integrated [5 Years Program(s)] batch 2018-19: no placements reported (13 graduated)
+IR-O-U-0263  National Institute of Technology Calicut  | 201 fields in 15 sections
+IR-O-U-0272  Indian Institute of Science Education & Research Bhopal  | 201 fields in 15 sections
+IR-O-U-0273  Indian Institute of Technology Indore  | 156 fields in 14 sections
+IR-O-U-0295  Datta Meghe Institute of Higher Education and Research  | 330 fields in 18 sections
+IR-O-U-0304  Homi Bhabha National Institute  | 234 fields in 16 sections
+    NOTE: PG-Integrated [5 Years Program(s)] batch 2017-18: no placements reported (110 graduated)
+    NOTE: PG-Integrated [5 Years Program(s)] batch 2018-19: no placements reported (154 graduated)
+IR-O-U-0305  Indian Institute of Science Education & Research Pune  | 156 fields in 14 sections
+IR-O-U-0306  Indian Institute of Technology Bombay  | 201 fields in 15 sections
+IR-O-U-0308  Institute of Chemical Technology  | 195 fields in 15 sections
+IR-O-U-0318  Mumbai University  | 324 fields in 18 sections
+IR-O-U-0323  Savitribai Phule Pune University  | 324 fields in 18 sections
+    NOTE: PG [1 Years Program(s)] batch 2022-23: no placements reported (20 graduated)
+IR-O-U-0329  Symbiosis International  | 285 fields in 17 sections
+IR-O-U-0334  Visvesvaraya National Institute of Technology, Nagpur  | 201 fields in 15 sections
+IR-O-U-0355  Indian Institute of Technology Bhubaneswar  | 201 fields in 15 sections
+IR-O-U-0356  Kalinga Institute of Industrial Technology  | 329 fields in 18 sections
+IR-O-U-0357  National Institute of Technology Rourkela  | 240 fields in 16 sections
+    NOTE: UG [4 Years Program(s)] batch 2019-20: admitted 1007 vs sanctioned intake 781
+    NOTE: UG [4 Years Program(s)] batch 2020-21: admitted 1131 vs sanctioned intake 888
+IR-O-U-0363  Siksha `O` Anusandhan  | 369 fields in 19 sections
+IR-O-U-0368  Jawaharlal Institute of Post Graduate Medical Education & Research  | 324 fields in 18 sections
+IR-O-U-0377  Indian Institute of Science Education & Research, Mohali  | 117 fields in 13 sections
+IR-O-U-0378  Indian Institute of Technology Ropar  | 195 fields in 15 sections
+IR-O-U-0379  Lovely Professional University  | 368 fields in 19 sections
+IR-O-U-0381  Punjab Agricultural University  | 234 fields in 16 sections
+    NOTE: UG [6 Years Program(s)] batch 2016-17: no placements reported (110 graduated)
+IR-O-U-0391  Birla Institute of Technology & Science -Pilani  | 201 fields in 15 sections
+IR-O-U-0395  Indian Institute of Technology Jodhpur  | 201 fields in 15 sections
+IR-O-U-0410  Malaviya National Institute of Technology  | 201 fields in 15 sections
+IR-O-U-0435  Alagappa University  | 285 fields in 17 sections
+    NOTE: UG [4 Years Program(s)] batch 2018-19: no placements reported (19 graduated)
+    NOTE: UG [4 Years Program(s)] batch 2019-20: no placements reported (18 graduated)
+    NOTE: UG [4 Years Program(s)] batch 2020-21: no placements reported (23 graduated)
+    NOTE: PG [3 Years Program(s)] batch 2021-22: no placements reported (66 graduated)
+    NOTE: PG-Integrated [5 Years Program(s)] batch 2018-19: no placements reported (39 graduated)
+IR-O-U-0436  Amrita Vishwa Vidyapeetham  | 404 fields in 20 sections
+    NOTE: UG [3 Years Program(s)] batch 2020-21: admitted 1058 vs sanctioned intake 700
+    NOTE: UG [5 Years Program(s)] batch 2018-19: admitted 220 vs sanctioned intake 160
+IR-O-U-0439  Anna University  | 240 fields in 16 sections
+IR-O-U-0446  Bharath Institute of Higher Education & Research  | 291 fields in 17 sections
+IR-O-U-0447  Bharathiar University  | 156 fields in 14 sections
+IR-O-U-0448  Bharathidasan University  | 234 fields in 16 sections
+    NOTE: UG [3 Years Program(s)] batch 2021-22: admitted 119 vs sanctioned intake 95
+IR-O-U-0456  Indian Institute of Technology Madras  | 324 fields in 18 sections
+    NOTE: PG [3 Years Program(s)] batch 2021-22: admitted 314 vs sanctioned intake 245
+IR-O-U-0458  Kalasalingam Academy of Research and Education  | 246 fields in 16 sections
+IR-O-U-0467  National Institute of Technology Tiruchirappalli  | 242 fields in 16 sections
+IR-O-U-0473  S.R.M. Institute of Science and Technology  | 369 fields in 19 sections
+IR-O-U-0474  Sathyabama Institute of Science and Technology  | 330 fields in 18 sections
+IR-O-U-0476  Shanmugha Arts Science Technology & Research Academy  | 285 fields in 17 sections
+IR-O-U-0485  Tamil Nadu Agricultural University  | 156 fields in 14 sections
+IR-O-U-0490  Vellore Institute of Technology  | 324 fields in 18 sections
+    NOTE: UG [3 Years Program(s)] batch 2020-21: admitted 1113 vs sanctioned intake 860
+    NOTE: PG [1 Years Program(s)] batch 2021-22: no placements reported (17 graduated)
+IR-O-U-0496  Aligarh Muslim University  | 330 fields in 18 sections
+IR-O-U-0497  Amity University  | 366 fields in 19 sections
+    DATA: UG [3 Years Program(s)]: male 5457 + female 5995 != total 11453
+    NOTE: PG [3 Years Program(s)] batch 2020-21: no placements reported (7 graduated)
+    NOTE: PG [3 Years Program(s)] batch 2021-22: no placements reported (5 graduated)
+IR-O-U-0498  Babasheb Bhimrao Ambedkar University  | 195 fields in 15 sections
+IR-O-U-0500  Banaras Hindu University  | 286 fields in 17 sections
+IR-O-U-0523  King George`s Medical University  | 207 fields in 15 sections
+IR-O-U-0555  Graphic Era University  | 201 fields in 15 sections
+IR-O-U-0560  Indian Institute of Technology Roorkee  | 240 fields in 16 sections
+IR-O-U-0564  UPES  | 324 fields in 18 sections
+    NOTE: PG [1 Years Program(s)] batch 2021-22: no placements reported (74 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2022-23: no placements reported (41 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2023-24: no placements reported (33 graduated)
+IR-O-U-0570  Calcutta University  | 330 fields in 18 sections
+IR-O-U-0572  Indian Institute of Science Education & Research Kolkata  | 195 fields in 15 sections
+    NOTE: PG [2 Years Program(s)] batch 2021-22: no placements reported (21 graduated)
+    NOTE: PG [6 Years Program(s)] batch 2016-17: no placements reported (6 graduated)
+    NOTE: PG [6 Years Program(s)] batch 2017-18: no placements reported (10 graduated)
+IR-O-U-0573  Indian Institute of Technology Kharagpur  | 291 fields in 17 sections
+    NOTE: UG [5 Years Program(s)] batch 2017-18: admitted 876 vs sanctioned intake 685
+    NOTE: UG [5 Years Program(s)] batch 2018-19: admitted 892 vs sanctioned intake 706
+IR-O-U-0575  Jadavpur University  | 246 fields in 16 sections
+IR-O-U-0642  Shiv Nadar University  | 195 fields in 15 sections
+    NOTE: UG [4 Years Program(s)] batch 2020-21: admitted 805 vs sanctioned intake 605
+IR-O-U-0688  All India Institute of Medical Sciences Bhubaneswar  | 330 fields in 18 sections
+IR-O-U-0691  All India Institute of Medical Sciences Rishikesh  | 447 fields in 21 sections
+    NOTE: PG [3 Years Program(s)] batch 2021-22: admitted 217 vs sanctioned intake 172
+IR-O-U-0701  Indian Institute of Technology (Banaras Hindu University) Varanasi  | 201 fields in 15 sections
+IR-O-U-0739  Madan Mohan Malaviya University of Technology  | 201 fields in 15 sections
+IR-O-U-0747  Chandigarh University  | 324 fields in 18 sections
+IR-O-U-0749  Manipal University Jaipur  | 285 fields in 17 sections

@@ -1,0 +1,76 @@
+NIRF 2025 Agriculture - parser v0.10 - 2026-12-14 15:38
+PDFs: 40   parsed with no PARSE problems: 40   crashes: 0
+PARSE issues: 0   DATA flags: 1   NOTES: 16
+
+Every section heading found, and in how many PDFs:
+    40/40  sanctioned (approved) intake
+    40/40  total actual student strength (program(s) offered by your institution)
+    40/40  ph.d student details
+    40/40  financial resources: utilised amount for the capital expenditure for previous 3 years
+    40/40  financial resources: utilised amount for the operational expenditure for previous 3 years
+    40/40  sponsored research details
+    40/40  consultancy project details
+    40/40  pcs facilities: facilities of physically challenged students
+    40/40  faculty details
+    39/40  pg [2 years program(s)]: placement & higher studies for previous 3 years
+    37/40  ug [4 years program(s)]: placement & higher studies for previous 3 years
+    10/40  ug [5 years program(s)]: placement & higher studies for previous 3 years
+     3/40  ug [6 years program(s)]: placement & higher studies for previous 3 years
+
+IR-G-C-45375  National Institute of Food Technology, Entrepreneurship and Management - Thanjavur (NIFTEM - Thanjavur)  | 139 fields in 11 sections
+IR-G-S-8898  National Institute of Food Technology, Enterprenurship & Management  | 139 fields in 11 sections
+IR-G-U-0001  Dr Y S R Horticulture University  | 139 fields in 11 sections
+    NOTE: UG [4 Years Program(s)] batch 2019-20: admitted 362 vs sanctioned intake 300
+    NOTE: UG [4 Years Program(s)] batch 2020-21: admitted 371 vs sanctioned intake 300
+    NOTE: PG [2 Years Program(s)] batch 2020-21: admitted 64 vs sanctioned intake 48
+    NOTE: PG [2 Years Program(s)] batch 2021-22: admitted 63 vs sanctioned intake 48
+    NOTE: PG [2 Years Program(s)] batch 2022-23: admitted 61 vs sanctioned intake 48
+IR-G-U-0004  Acharya NG Ranga Agricultural University, Guntur  | 139 fields in 11 sections
+IR-G-U-0048  Assam Agricultural University, Jorhat  | 139 fields in 11 sections
+    DATA: UG [4 Years Program(s)]: male 1139 + female 1117 != total 2899
+IR-G-U-0060  Bihar Agriculture University  | 139 fields in 11 sections
+IR-G-U-0075  Dr Rajendra Prasad Central Agricultural University, Samastipur  | 139 fields in 11 sections
+IR-G-U-0087  Indira Gandhi Krishi Vishwavidyalaya, Raipur  | 139 fields in 11 sections
+IR-G-U-0101  Indian Agricultural Research Institute  | 139 fields in 11 sections
+IR-G-U-0123  Anand Agricultural University  | 139 fields in 11 sections
+IR-G-U-0145  Navsari Agricultural University  | 139 fields in 11 sections
+IR-G-U-0159  Chaudhary Charan Singh Haryana Agricultural University  | 178 fields in 12 sections
+IR-G-U-0165  Lala lajpat Rai University of Veterinary and Animal Sciences  | 184 fields in 12 sections
+IR-G-U-0171  ICAR - National Dairy Research Institute  | 139 fields in 11 sections
+    NOTE: UG [4 Years Program(s)] batch 2020-21: admitted 49 vs sanctioned intake 40
+IR-G-U-0179  Chaudhary Sarwan Kumar Himachal Pardesh Krishi Vishvavidyalaya  | 139 fields in 11 sections
+IR-G-U-0181  Dr. Y.S. Parmar University of Horticulture and Forestry  | 139 fields in 11 sections
+IR-G-U-0199  Sher-e-Kashmir University of Agricultural Science and Technology of Jammu  | 184 fields in 12 sections
+IR-G-U-0200  Sher-e-Kashmir University of Agricultural Science and Technology of Kashmir  | 139 fields in 11 sections
+IR-G-U-0246  University of Agricultural Sciences  | 139 fields in 11 sections
+IR-G-U-0248  University of Agricultural Sciences, Bangalore  | 139 fields in 11 sections
+IR-G-U-0257  Kerala Agricultural University, Thrissur  | 184 fields in 12 sections
+IR-G-U-0259  Kerala University of Fisheries & Ocean Studies  | 139 fields in 11 sections
+IR-G-U-0293  Central Institute of Fisheries Education, Fisheries University  | 94 fields in 10 sections
+IR-G-U-0336  Central Agricultural University  | 184 fields in 12 sections
+IR-G-U-0360  Odisha University of Agriculture and Technology  | 184 fields in 12 sections
+    NOTE: UG [4 Years Program(s)] batch 2018-19: admitted 726 vs sanctioned intake 585
+    NOTE: UG [5 Years Program(s)] batch 2017-18: no placements reported (58 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2018-19: admitted 104 vs sanctioned intake 80
+IR-G-U-0375  Guru Angad Dev Veterinary & Animal Sciences University  | 184 fields in 12 sections
+    NOTE: UG [5 Years Program(s)] batch 2019-20: admitted 125 vs sanctioned intake 100
+IR-G-U-0379  Lovely Professional University  | 139 fields in 11 sections
+IR-G-U-0381  Punjab Agricultural University  | 178 fields in 12 sections
+IR-G-U-0443  Annamalai University  | 139 fields in 11 sections
+IR-G-U-0473  S.R.M. Institute of Science and Technology  | 139 fields in 11 sections
+IR-G-U-0485  Tamil Nadu Agricultural University  | 139 fields in 11 sections
+IR-G-U-0487  Tamil Nadu Veterinary & Animal Sciences University  | 184 fields in 12 sections
+    NOTE: UG [5 Years Program(s)] batch 2017-18: no placements reported (352 graduated)
+IR-G-U-0497  Amity University  | 139 fields in 11 sections
+IR-G-U-0498  Babasheb Bhimrao Ambedkar University  | 94 fields in 10 sections
+IR-G-U-0500  Banaras Hindu University  | 145 fields in 11 sections
+    NOTE: UG [5 Years Program(s)] batch 2018-19: no placements reported (18 graduated)
+    NOTE: UG [5 Years Program(s)] batch 2019-20: no placements reported (43 graduated)
+IR-G-U-0518  Indian Veterinary Research Institute, Izatnagar  | 178 fields in 12 sections
+IR-G-U-0554  G.B. Pant Universtiy of Agriculture and Technology, Pantnagar  | 184 fields in 12 sections
+IR-G-U-0568  Bidhan Chandra Krishi Vishwavidyalaya  | 139 fields in 11 sections
+IR-G-U-0591  West Bengal University of Animal and Fishery Sciences, Kolkata  | 139 fields in 11 sections
+IR-G-U-0784  Professor Jayashankar Telangana Agricultural University (PJTAU)  | 139 fields in 11 sections
+    NOTE: UG [4 Years Program(s)] batch 2020-21: admitted 765 vs sanctioned intake 607
+    NOTE: PG [2 Years Program(s)] batch 2020-21: admitted 170 vs sanctioned intake 137
+    NOTE: PG [2 Years Program(s)] batch 2021-22: admitted 171 vs sanctioned intake 138

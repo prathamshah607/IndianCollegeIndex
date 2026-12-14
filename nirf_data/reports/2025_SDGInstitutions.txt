@@ -1,0 +1,28 @@
+NIRF 2025 SDGInstitutions - parser v0.10 - 2026-12-14 15:38
+PDFs: 10   parsed with no PARSE problems: 10   crashes: 0
+PARSE issues: 0   DATA flags: 0   NOTES: 0
+
+Every section heading found, and in how many PDFs:
+    10/10  sanctioned (approved) intake
+    10/10  total actual student strength (program(s) offered by your institution)
+    10/10  ph.d student details
+    10/10  sponsored research details
+    10/10  consultancy project details
+    10/10  pcs facilities: facilities of physically challenged students
+    10/10  sustainability details
+    10/10  details of energy and water consumption
+    10/10  details related to environment
+    10/10  details of waste generated, recycled and reused
+    10/10  sustainable living practices
+    10/10  faculty details
+
+IR-B-I-1074  Indian Institute of Technology Delhi  | 148 fields in 12 sections
+IR-B-U-0101  Indian Agricultural Research Institute  | 130 fields in 12 sections
+IR-B-U-0108  JAMIA MILLIA ISLAMIA-NEW DELHI  | 166 fields in 12 sections
+IR-B-U-0109  Jawaharlal Nehru University  | 166 fields in 12 sections
+IR-B-U-0234  Manipal Academy of Higher Education-Manipal  | 216 fields in 12 sections
+IR-B-U-0357  National Institute of Technology Rourkela  | 166 fields in 12 sections
+IR-B-U-0456  Indian Institute of Technology Madras  | 202 fields in 12 sections
+IR-B-U-0473  S.R.M. Institute of Science and Technology  | 216 fields in 12 sections
+IR-B-U-0500  Banaras Hindu University  | 183 fields in 12 sections
+IR-B-U-0560  Indian Institute of Technology Roorkee  | 166 fields in 12 sections

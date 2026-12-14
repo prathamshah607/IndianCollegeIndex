@@ -1,0 +1,24 @@
+check_accuracy.py  years=all  filings=6214  time (a) 22s, total 29s
+
+(a) value appears in the PDF's text
+  values checked        1032857
+  number_in_section     859045
+  number_elsewhere_only 4886
+  number_not_in_pdf     0
+  text_in_section       168458
+  text_elsewhere_only   468
+  text_not_in_pdf       0
+  found_weak_single_digit182551
+  section_heading_not_found0
+  skipped_roster        0
+  no_text               0
+  not-in-PDF rate       0.0000%
+  filings with a value not in PDF      0
+  filings with a value outside section 759
+
+(b) consistency flags
+      401  admitted<=1.2x intake        all values found in their section (as reported)
+       42  male+female=total            all values found in their section (as reported)
+    20062  same figure across filings   all values found in their section (college changed figure)
+      514  same figure across filings   check
+  cross-filing groups compared 217582, differing 20576

@@ -1,0 +1,31 @@
+NIRF 2024 OPENUNIVERSITY - parser v0.10 - 2026-12-14 15:38
+PDFs: 3   parsed with no PARSE problems: 3   crashes: 0
+PARSE issues: 0   DATA flags: 5   NOTES: 0
+
+Every section heading found, and in how many PDFs:
+     3/3  sanctioned (approved) intake
+     3/3  total actual student strength (program(s) offered by your institution)
+     3/3  ug [3 years program(s)]: placement & higher studies for previous 3 years
+     3/3  pg [2 years program(s)]: placement & higher studies for previous 3 years
+     3/3  new programs developed
+     3/3  programs revised
+     3/3  ph.d student details
+     3/3  financial resources: utilised amount for the capital expenditure for previous 3 years
+     3/3  financial resources: utilised amount for the operational expenditure for previous 3 years
+     3/3  sponsored research details
+     3/3  consultancy project details
+     3/3  pcs facilities: facilities of physically challenged students
+     3/3  sustainability details
+     3/3  faculty details
+     2/3  ug [1 years program(s)]: placement & higher studies for previous 3 years
+     2/3  pg [1 years program(s)]: placement & higher studies for previous 3 years
+     1/3  ug [2 years program(s)]: placement & higher studies for previous 3 years
+
+IR-V-U-0104  Indira Gandhi National Open University (IGNOU)  | 478 fields in 17 sections
+IR-V-U-0131  Dr. Babasaheb Ambedkar Open University  | 301 fields in 16 sections
+    DATA: UG [1 Years Program(s)]: male 4198 + female 4828 != total 9028
+    DATA: UG [3 Years Program(s)]: male 43982 + female 33593 != total 77576
+    DATA: PG [2 Year Program(s)]: male 5821 + female 9874 != total 15696
+IR-V-U-0578  Netaji Subhash Open University  | 351 fields in 14 sections
+    DATA: UG [3 Years Program(s)]: male 84499 + female 65839 != total 150343
+    DATA: PG [2 Year Program(s)]: male 28072 + female 42086 != total 70161

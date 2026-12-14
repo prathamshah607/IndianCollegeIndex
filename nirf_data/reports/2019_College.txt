@@ -1,0 +1,203 @@
+NIRF 2019 College - parser v0.10 - 2026-12-14 15:38
+PDFs: 100   parsed with no PARSE problems: 100   crashes: 0
+PARSE issues: 0   DATA flags: 0   NOTES: 86
+
+Every section heading found, and in how many PDFs:
+   100/100  sanctioned (approved) intake
+   100/100  total actual student strength (program(s) offered by your institution)
+   100/100  financial resources: utilised amount for the capital expenditure for previous 3 years
+   100/100  financial resources: utilised amount for the operational expenditure for previous 3 years
+   100/100  pcs facilities: facilities of physically challenged students
+    99/100  ug [3 years program(s)]: placement & higher studies for previous 3 years
+    93/100  pg [2 years program(s)]: placement & higher studies for previous 3 years
+    21/100  pg [1 years program(s)]: placement & higher studies for previous 3 years
+    19/100  pg [3 years program(s)]: placement & higher studies for previous 3 years
+     8/100  ug [4 years program(s)]: placement & higher studies for previous 3 years
+     5/100  pg-integrated [5 years program(s)]: placement & higher studies for previous 3 years
+
+IR-C-C-11582  St. Teresa's College  | 99 fields in 7 sections
+IR-C-C-11615  Mar Thoma College  | 99 fields in 7 sections
+IR-C-C-11691  Rajagiri College of Social Sciences  | 183 fields in 9 sections
+    NOTE: UG [3 Years Program(s)] batch 2013-14: no placements reported (30 graduated)
+    NOTE: UG [3 Years Program(s)] batch 2014-15: no placements reported (30 graduated)
+    NOTE: UG [3 Years Program(s)] batch 2015-16: admitted 135 vs sanctioned intake 110
+IR-C-C-11708  Sacred Heart College  | 99 fields in 7 sections
+IR-C-C-11733  Newman College  | 99 fields in 7 sections
+IR-C-C-11831  S. B. College  | 99 fields in 7 sections
+IR-C-C-11881  St. Xavier`s College  | 183 fields in 9 sections
+IR-C-C-11926  Ramakrishna Mission Vidyamandira  | 99 fields in 7 sections
+    NOTE: PG [2 Years Program(s)] batch 2014-15: no placements reported (67 graduated)
+IR-C-C-11986  Loreto College  | 99 fields in 7 sections
+    NOTE: PG [2 Years Program(s)] batch 2016-17: no placements reported (10 graduated)
+IR-C-C-11991  Bethune College  | 99 fields in 7 sections
+IR-C-C-16178  P. D. Patel Institute of Applied Sciences  | 99 fields in 7 sections
+IR-C-C-20830  St. Joseph`s College of Commerce  | 99 fields in 7 sections
+IR-C-C-22462  Atma Ram Sanatan Dharm College  | 99 fields in 7 sections
+IR-C-C-22470  St. Stephen`s College  | 99 fields in 7 sections
+    NOTE: PG [2 Years Program(s)] batch 2014-15: no placements reported (57 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2015-16: no placements reported (46 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2016-17: no placements reported (47 graduated)
+IR-C-C-25376  Andhra Loyola College  | 144 fields in 8 sections
+IR-C-C-25990  St. Francis College for Women  | 99 fields in 7 sections
+IR-C-C-26356  Silver Jubilee Degree College  | 60 fields in 6 sections
+IR-C-C-27608  Lady Irwin College  | 138 fields in 8 sections
+    NOTE: UG [3 Years Program(s)] batch 2013-14: no placements reported (240 graduated)
+IR-C-C-28526  Alagappa Government Arts College  | 99 fields in 7 sections
+IR-C-C-29284  Govt Home Science College, Sector-10  | 138 fields in 8 sections
+IR-C-C-33555  St. Xavier`s College  | 99 fields in 7 sections
+    NOTE: PG [2 Years Program(s)] batch 2014-15: no placements reported (192 graduated)
+IR-C-C-35416  Rajiv Gandhi Institute of Information Technology and Biotechnology  | 99 fields in 7 sections
+    NOTE: UG [3 Years Program(s)] batch 2013-14: no placements reported (35 graduated)
+    NOTE: UG [3 Years Program(s)] batch 2014-15: no placements reported (43 graduated)
+IR-C-C-35787  Holy Cross College  | 228 fields in 10 sections
+    NOTE: UG [3 Years Program(s)] batch 2013-14: no placements reported (1265 graduated)
+IR-C-C-35825  Bishop Heber College  | 183 fields in 9 sections
+    NOTE: PG-Integrated [5 Years Program(s)] batch 2013-14: no placements reported (3 graduated)
+IR-C-C-35832  Jamal Mohamed College  | 183 fields in 9 sections
+    NOTE: PG [1 Years Program(s)] batch 2015-16: no placements reported (21 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2016-17: no placements reported (18 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2017-18: no placements reported (9 graduated)
+IR-C-C-35860  St. Joseph's College  | 183 fields in 9 sections
+IR-C-C-36425  Muthurangam Govt. Arts College  | 99 fields in 7 sections
+IR-C-C-36502  Virudhunagar Hindu Nadars Senthikumara Nadar College  | 138 fields in 8 sections
+    NOTE: PG [1 Years Program(s)] batch 2015-16: no placements reported (133 graduated)
+IR-C-C-36513  Thiagarajar College  | 138 fields in 8 sections
+IR-C-C-36529  Fatima College  | 144 fields in 8 sections
+IR-C-C-36575  Sri Meenakshi Government College for Women  | 183 fields in 9 sections
+IR-C-C-36578  Lady Doak College  | 99 fields in 7 sections
+IR-C-C-36579  Ayya Nadar Janaki Ammal College  | 99 fields in 7 sections
+IR-C-C-41035  Government Arts College  | 144 fields in 8 sections
+IR-C-C-41046  PSGR Krishnammal College for Women  | 99 fields in 7 sections
+IR-C-C-41054  Dr. N. G. P. Arts and Science College  | 99 fields in 7 sections
+IR-C-C-41068  Vellalar College for Women  | 144 fields in 8 sections
+IR-C-C-41096  CMS College of Science and Commerce  | 99 fields in 7 sections
+IR-C-C-41106  Kongunadu Arts & Science College  | 99 fields in 7 sections
+IR-C-C-41124  PSG College of Arts and Science  | 222 fields in 10 sections
+IR-C-C-41126  Sri Krishna Arts and Science College  | 138 fields in 8 sections
+IR-C-C-41157  V. O. Chidambaram College  | 99 fields in 7 sections
+IR-C-C-41173  St. Xavier`s College  | 183 fields in 9 sections
+IR-C-C-41184  Women's Christian College  | 138 fields in 8 sections
+IR-C-C-41189  Scott Christian College  | 99 fields in 7 sections
+IR-C-C-42814  Ramakrishna Mission Residential College  | 99 fields in 7 sections
+IR-C-C-43600  Govt. Arts College  | 99 fields in 7 sections
+IR-C-C-43649  Fatima Mata National College  | 99 fields in 7 sections
+IR-C-C-43671  University College  | 138 fields in 8 sections
+IR-C-C-43705  Govt. College for Women  | 99 fields in 7 sections
+    NOTE: PG [2 Years Program(s)] batch 2016-17: no placements reported (226 graduated)
+IR-C-C-43738  T. K. M. College of Arts and Science  | 99 fields in 7 sections
+IR-C-C-43760  Mahatma Gandhi College  | 99 fields in 7 sections
+IR-C-C-43767  Mar Ivanios College  | 99 fields in 7 sections
+IR-C-C-43783  Nirmalagiri College  | 99 fields in 7 sections
+    NOTE: PG [2 Years Program(s)] batch 2016-17: no placements reported (34 graduated)
+IR-C-C-43902  Ethiraj College for Women  | 144 fields in 8 sections
+    NOTE: PG [3 Years Program(s)] batch 2013-14: no placements reported (33 graduated)
+IR-C-C-43911  Anna Adarsh College for Women  | 99 fields in 7 sections
+    NOTE: PG [2 Years Program(s)] batch 2015-16: no placements reported (229 graduated)
+IR-C-C-43921  Presidency College  | 144 fields in 8 sections
+    NOTE: UG [3 Years Program(s)] batch 2013-14: no placements reported (545 graduated)
+    NOTE: PG [3 Years Program(s)] batch 2014-15: no placements reported (13 graduated)
+IR-C-C-43931  Stella Maris College for Women  | 183 fields in 9 sections
+IR-C-C-43946  Women`s Christian College  | 138 fields in 8 sections
+IR-C-C-43964  Madras School of Social Work  | 99 fields in 7 sections
+    NOTE: UG [3 Years Program(s)] batch 2013-14: no placements reported (74 graduated)
+    NOTE: UG [3 Years Program(s)] batch 2014-15: no placements reported (76 graduated)
+    NOTE: UG [3 Years Program(s)] batch 2015-16: no placements reported (92 graduated)
+IR-C-C-43965  Madras Christian College  | 144 fields in 8 sections
+IR-C-C-43975  Justice Basher Ahmed Sayeed College for Women  | 144 fields in 8 sections
+IR-C-C-44006  Loyola College  | 183 fields in 9 sections
+IR-C-C-5855  St. Xavier's College  | 99 fields in 7 sections
+IR-C-C-6353  Sri Guru Tegh Bahadur Khalsa College  | 138 fields in 8 sections
+    NOTE: UG [3 Years Program(s)] batch 2014-15: admitted 1053 vs sanctioned intake 820
+    NOTE: UG [3 Years Program(s)] batch 2015-16: admitted 1098 vs sanctioned intake 820
+    NOTE: PG [1 Years Program(s)] batch 2015-16: no placements reported (30 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2016-17: no placements reported (30 graduated)
+    NOTE: PG [1 Years Program(s)] batch 2017-18: no placements reported (30 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2014-15: no placements reported (49 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2015-16: no placements reported (64 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2016-17: no placements reported (62 graduated)
+IR-C-C-6355  Miranda House  | 144 fields in 8 sections
+    NOTE: PG [2 Years Program(s)] batch 2014-15: no placements reported (254 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2015-16: no placements reported (323 graduated)
+IR-C-C-6357  Shyam Lal College  | 99 fields in 7 sections
+    NOTE: PG [2 Years Program(s)] batch 2016-17: no placements reported (12 graduated)
+IR-C-C-6361  Deen Dayal Upadhyaya College  | 60 fields in 6 sections
+    NOTE: UG [3 Years Program(s)] batch 2014-15: admitted 1101 vs sanctioned intake 708
+IR-C-C-6365  Indraprastha College for Women  | 99 fields in 7 sections
+    NOTE: PG [2 Years Program(s)] batch 2014-15: no placements reported (135 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2015-16: no placements reported (135 graduated)
+IR-C-C-6366  Shivaji College  | 99 fields in 7 sections
+    NOTE: UG [3 Years Program(s)] batch 2015-16: admitted 1467 vs sanctioned intake 1216
+    NOTE: PG [2 Years Program(s)] batch 2014-15: no placements reported (27 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2015-16: no placements reported (29 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2016-17: no placements reported (29 graduated)
+IR-C-C-6367  Daulat Ram College  | 99 fields in 7 sections
+IR-C-C-6369  Sri Venkateswara College  | 138 fields in 8 sections
+    NOTE: UG [3 Years Program(s)] batch 2014-15: admitted 1562 vs sanctioned intake 1089
+    NOTE: UG [3 Years Program(s)] batch 2015-16: admitted 1412 vs sanctioned intake 1089
+    NOTE: PG [2 Years Program(s)] batch 2014-15: no placements reported (104 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2015-16: no placements reported (111 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2016-17: no placements reported (112 graduated)
+IR-C-C-6377  Hindu College  | 99 fields in 7 sections
+    NOTE: UG [3 Years Program(s)] batch 2013-14: admitted 1136 vs sanctioned intake 752
+    NOTE: UG [3 Years Program(s)] batch 2015-16: admitted 981 vs sanctioned intake 752
+IR-C-C-6380  Acharya Narendra Dev College  | 99 fields in 7 sections
+    NOTE: PG [2 Years Program(s)] batch 2014-15: no placements reported (13 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2015-16: no placements reported (1 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2016-17: no placements reported (9 graduated)
+IR-C-C-6381  Keshav Mahavidyalya  | 60 fields in 6 sections
+IR-C-C-6385  Kirori Mal College  | 99 fields in 7 sections
+    NOTE: UG [3 Years Program(s)] batch 2014-15: admitted 1769 vs sanctioned intake 1348
+    NOTE: PG [2 Years Program(s)] batch 2014-15: no placements reported (208 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2015-16: no placements reported (261 graduated)
+IR-C-C-6391  Maitreyi College  | 99 fields in 7 sections
+    NOTE: UG [3 Years Program(s)] batch 2014-15: admitted 1402 vs sanctioned intake 1010
+    NOTE: UG [3 Years Program(s)] batch 2015-16: admitted 1311 vs sanctioned intake 1010
+    NOTE: PG [2 Years Program(s)] batch 2014-15: no placements reported (20 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2015-16: no placements reported (22 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2016-17: no placements reported (26 graduated)
+IR-C-C-6402  Kalindi College  | 99 fields in 7 sections
+    NOTE: PG [2 Years Program(s)] batch 2014-15: no placements reported (13 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2015-16: no placements reported (13 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2016-17: no placements reported (23 graduated)
+IR-C-C-6411  Shaheed Sukhdev College of Business Studies  | 60 fields in 6 sections
+IR-C-C-6412  Maharaja Agrasen College  | 60 fields in 6 sections
+IR-C-C-6413  Sri Guru Gobind Singh College of Commerce  | 138 fields in 8 sections
+IR-C-C-6415  Lady Shri Ram College for Women  | 144 fields in 8 sections
+    NOTE: UG [3 Years Program(s)] batch 2015-16: admitted 951 vs sanctioned intake 729
+IR-C-C-6417  Kamala Nehru College  | 99 fields in 7 sections
+    NOTE: PG [2 Years Program(s)] batch 2014-15: no placements reported (87 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2015-16: no placements reported (79 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2016-17: no placements reported (82 graduated)
+IR-C-C-6419  Shri Ram College of Commerce  | 99 fields in 7 sections
+    NOTE: UG [3 Years Program(s)] batch 2013-14: admitted 765 vs sanctioned intake 624
+    NOTE: UG [3 Years Program(s)] batch 2014-15: admitted 870 vs sanctioned intake 624
+    NOTE: UG [3 Years Program(s)] batch 2015-16: admitted 836 vs sanctioned intake 624
+IR-C-C-6420  Jesus & Mary College  | 144 fields in 8 sections
+    NOTE: UG [3 Years Program(s)] batch 2013-14: admitted 935 vs sanctioned intake 665
+    NOTE: UG [3 Years Program(s)] batch 2014-15: admitted 993 vs sanctioned intake 665
+    NOTE: UG [3 Years Program(s)] batch 2015-16: admitted 903 vs sanctioned intake 665
+IR-C-C-6425  Hans Raj College  | 99 fields in 7 sections
+IR-C-C-6426  Shaheed Rajguru College of Applied Sciences for Women  | 60 fields in 6 sections
+    NOTE: UG [3 Years Program(s)] batch 2013-14: no placements reported (43 graduated)
+    NOTE: UG [3 Years Program(s)] batch 2013-14: admitted 51 vs sanctioned intake 32
+    NOTE: UG [3 Years Program(s)] batch 2014-15: admitted 243 vs sanctioned intake 174
+    NOTE: UG [3 Years Program(s)] batch 2015-16: admitted 225 vs sanctioned intake 174
+IR-C-C-6429  Gargi College  | 144 fields in 8 sections
+    NOTE: UG [3 Years Program(s)] batch 2014-15: admitted 1511 vs sanctioned intake 1255
+IR-C-C-6431  Ramanujan College  | 60 fields in 6 sections
+IR-C-C-6432  Dyal Singh College  | 99 fields in 7 sections
+    NOTE: UG [3 Years Program(s)] batch 2014-15: admitted 2248 vs sanctioned intake 1406
+    NOTE: UG [3 Years Program(s)] batch 2015-16: admitted 2210 vs sanctioned intake 1406
+    NOTE: PG [2 Years Program(s)] batch 2014-15: no placements reported (8 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2015-16: no placements reported (8 graduated)
+    NOTE: PG [2 Years Program(s)] batch 2016-17: no placements reported (11 graduated)
+IR-C-C-6502  Kanchi Mamunivar Centre for Post Graduate Studies  | 60 fields in 6 sections
+IR-C-C-8023  Farook College  | 138 fields in 8 sections
+IR-C-C-8169  St. Thomas College  | 99 fields in 7 sections
+IR-C-C-8213  Christ College  | 183 fields in 9 sections
+IR-C-I-1293  Sri Ramakrishna Mission Vidyalaya College of Arts and Science  | 144 fields in 8 sections
+IR-C-I-1317  Rama Krishna Mission Vivekananda Centenary College  | 99 fields in 7 sections
+IR-C-I-1323  St. Joseph`s College  | 99 fields in 7 sections
+IR-C-I-1373  Goswami Ganesh Dutta Sanatan Dharma College  | 138 fields in 8 sections
+IR-C-I-1385  Fergusson College  | 144 fields in 8 sections
+IR-C-N-6  Queen Mary`s College  | 99 fields in 7 sections

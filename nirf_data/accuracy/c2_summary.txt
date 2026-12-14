@@ -1,0 +1,16 @@
+check_second_extraction.py c2_ years=all  filings=6214  time 18s
+
+stored non-empty values in checked tables    340187
+  agree         340187  (100.00%)
+  disagree           0  (0.00%)  -> c2_disagree.csv
+  unchecked          0  (0.00%)  -> c2_unchecked.csv
+  (empty cells agreeing: 0)
+
+by ranking year (agree / disagree / unchecked):
+  2019    31147 /     0 /      0
+  2020    33296 /     0 /      0
+  2021    49409 /     0 /      0
+  2022    52595 /     0 /      0
+  2023    53502 /     0 /      0
+  2024    59431 /     0 /      0
+  2025    60807 /     0 /      0
