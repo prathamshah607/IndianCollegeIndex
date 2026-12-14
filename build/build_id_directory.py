@@ -2,7 +2,7 @@
 Find NIRF IDs for rank-band institutions (101-300), whose band pages list only name, city and state.
 
 1. Saves every ranking page NIRF has for the given years (top lists and band pages), under
-   nirf_data/rankings/<year>/<category>/, like fetch_nirf.py does.
+   nirf_data/rankings/<year>/<category>/, like fetch/fetch_nirf.py does.
 2. Builds a directory of (name, city, state) -> ID number from every top-list row, all years and categories.
    The number part of an ID is the same across categories (IR-O-U-0490, IR-E-U-0490).
 3. Matches each band row of the target year by normalised name AND city (names alone collide,
@@ -10,8 +10,8 @@ Find NIRF IDs for rank-band institutions (101-300), whose band pages list only n
 4. Writes nirf_data/band_ids_<year>.csv: one row per band institution, with the ID found or blank.
    An ID is only used when every top-list row with that name and city agrees on the number.
 
-    python build_id_directory.py --target 2025 --years 2019-2025
-    python fetch_nirf.py --year 2025 --category Engineering --ids-file nirf_data/band_ids_2025.csv
+    python build/build_id_directory.py --target 2025 --years 2019-2025
+    python fetch/fetch_nirf.py --year 2025 --category Engineering --ids-file nirf_data/band_ids_2025.csv
 """
 import argparse
 import csv

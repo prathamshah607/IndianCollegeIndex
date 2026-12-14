@@ -1,11 +1,11 @@
 """
-diff_fields.py - which questions are new, and which stopped, in a ranking year (MAINTENANCE.md §3.5).
+maintain/diff_fields.py - which questions are new, and which stopped, in a ranking year (MAINTENANCE.md §3.5).
 
 A field that appears for the first time in year Y, or one asked in Y-1 but not in Y, is usually NIRF rewording
 a question (merge it: RENAMES), changing its meaning (keep separate: NOTES), or a genuinely new question.
 This lists both kinds side by side, grouped by table, with a PDF to open for each, so the decision is quick.
 
-Use:  python diff_fields.py 2026            writes nirf_data/field_changes_2026.csv and prints a summary
+Use:  python maintain/diff_fields.py 2026            writes nirf_data/field_changes_2026.csv and prints a summary
 """
 import csv
 import sys
@@ -59,7 +59,7 @@ def main():
     for sec, d in sorted(by_section.items(), key=lambda kv: -(min(len(kv[1]['new']), len(kv[1]['stopped'])))):
         flag = "  <- reworded?" if d["new"] and d["stopped"] else ""
         print(f"  {len(d['new']):>3} new  {len(d['stopped']):>3} stopped  {sec[:80]}{flag}")
-    print("Fill the `decision` column (rename / definition change / new / list), then edit build_dataset.py "
+    print("Fill the `decision` column (rename / definition change / new / list), then edit build/build_dataset.py "
           "(RENAMES, NOTES, MOVED, LIST_SECTIONS, basis()); the checks use the same rules.")
 
 

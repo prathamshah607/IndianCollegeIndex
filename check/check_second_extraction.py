@@ -1,5 +1,5 @@
 """
-check_second_extraction.py - check (c) of the accuracy plan: read the high-risk tables a second, independent way
+check/check_second_extraction.py - check (c) of the accuracy plan: read the high-risk tables a second, independent way
 and compare every value with what the parser stored.
 
 High-risk tables: Sanctioned (Approved) Intake; every "Placement & higher studies" table (intake, admitted,
@@ -17,7 +17,7 @@ Every stored value in these tables ends up as one of:
     disagree     second reader found a different value                      -> c_disagree.csv (review)
     unchecked    second reader could not lay out that row (wrapped label, merged cells...) -> c_unchecked.csv
 
-Use:  python check_second_extraction.py [--years 2019] [--jobs 8] [--rest]
+Use:  python check/check_second_extraction.py [--years 2019] [--jobs 8] [--rest]
 Writes nirf_data/accuracy/c_disagree.csv, c_unchecked.csv, c_summary.txt
 --rest checks the largest remaining tables instead (Ph.D, sponsored research, consultancy, PCS facilities,
 student strength) and writes c2_*.

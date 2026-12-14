@@ -1,9 +1,9 @@
 """
-build_missing.py - every filing we would expect but do not have, and why (MAINTENANCE.md §7).
+build/build_missing.py - every filing we would expect but do not have, and why (MAINTENANCE.md §7).
 
 Sources (no network):
   manifest.csv           every PDF we tried; status "failed" = NIRF answered 404 (or another error)
-  band_ids_<year>.csv    colleges ranked only in bands (101-300), from build_id_directory.py
+  band_ids_<year>.csv    colleges ranked only in bands (101-300), from build/build_id_directory.py
   parsed/                the filings we do have, to say when the same college's same-year filing exists in
                          another category ("covered_by"; e.g. the University PDF is the Overall PDF + NAAC)
 
@@ -11,10 +11,10 @@ Reasons written:
   not served by NIRF       the ranking page links the report, NIRF's server returns 404 (a top-list college)
   band: not hosted         a band college; NIRF hosts band reports only for Engineering 101-200
   band: no ID found        a band college whose NIRF ID could not be found (band pages show no IDs)
-  download failed          any other download error (network): re-run fetch_nirf.py
+  download failed          any other download error (network): re-run fetch/fetch_nirf.py
 
-Use:  python build_missing.py      writes nirf_data/missing.csv
-Note: band_ids files exist only for the years build_id_directory.py was run for (--target).
+Use:  python build/build_missing.py      writes nirf_data/missing.csv
+Note: band_ids files exist only for the years build/build_id_directory.py was run for (--target).
 """
 import csv
 import json

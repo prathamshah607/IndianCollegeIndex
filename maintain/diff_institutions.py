@@ -1,7 +1,7 @@
 """
-diff_institutions.py - what changed in the AISHE links after a refresh (MAINTENANCE.md §6).
+maintain/diff_institutions.py - what changed in the AISHE links after a refresh (MAINTENANCE.md §6).
 
-Compares nirf_data/institutions.csv (just rebuilt by build_institutions.py) with an earlier copy (the snapshot
+Compares nirf_data/institutions.csv (just rebuilt by build/build_institutions.py) with an earlier copy (the snapshot
 taken before the update) and writes every institution that needs a look:
 
   lost AISHE record   had an AISHE match before, has none now: closed, merged, or upgraded to a new code?
@@ -13,7 +13,7 @@ taken before the update) and writes every institution that needs a look:
 
 An institution AISHE drops KEEPS all its past data. For upgrades, add a row to institutions_overrides.csv.
 
-Use:  python diff_institutions.py nirf_data/releases/<date>/institutions.csv
+Use:  python maintain/diff_institutions.py nirf_data/releases/<date>/institutions.csv
       writes nirf_data/institutions_changes.csv
 """
 import csv

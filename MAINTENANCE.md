@@ -15,25 +15,25 @@ procedure.
 **Short version:**
 
 ```bash
-./update_year.sh 2026                 # snapshot -> ids -> download -> parse -> review, then STOPS for you
-#   ...fill nirf_data/field_changes_2026.csv, edit build_dataset.py if needed (§3.5-3.6)
-./update_year.sh 2026 --from checks   # checks -> missing; stops if anything is not fully verified
-# then by hand: AISHE refresh + diff_institutions.py (§6), check_source_changes.py (§5), release (§7)
+./maintain/update_year.sh 2026                 # snapshot -> ids -> download -> parse -> review, then STOPS for you
+#   ...fill nirf_data/field_changes_2026.csv, edit build/build_dataset.py if needed (§3.5-3.6)
+./maintain/update_year.sh 2026 --from checks   # checks -> missing; stops if anything is not fully verified
+# then by hand: AISHE refresh + maintain/diff_institutions.py (§6), check/check_source_changes.py (§5), release (§7)
 ```
 
-`update_year.sh` runs one job at a time, logs to `nirf_data/update_<year>.log`, refuses to start while another
+`maintain/update_year.sh` runs one job at a time, logs to `nirf_data/update_<year>.log`, refuses to start while another
 pipeline job is running, and stops at the first bad result with the section of this file to read.
 Options: `--from STEP`, `--only STEP`, `--dry-run`, `--all-years` (re-parse every year: needed after any parser
-change), `--proof` (also run `check_overwrites.py` + `test_checkers.py`). The steps by hand:
+change), `--proof` (also run `check/check_overwrites.py` + `check/test_checkers.py`). The steps by hand:
 
 | # | Step | Command (year 2026 as the example) | Good result | Time |
 |---|---|---|---|---|
 | 1 | Snapshot the current release | see §2 | a dated copy in `nirf_data/releases/` | 1 min |
-| 2 | Ranking pages + band IDs | `python3 build_id_directory.py --target 2026 --years 2019-2026` | `band_ids_2026.csv`, few blank IDs | ~5 min |
+| 2 | Ranking pages + band IDs | `python3 build/build_id_directory.py --target 2026 --years 2019-2026` | `band_ids_2026.csv`, few blank IDs | ~5 min |
 | 3 | Download every PDF | the loop in §3.3 | no `failed` rows except known 404s | ~1–2 h |
-| 4 | Parse the new year | `python3 parse_all.py --years 2026` | `PARSE issues 0, crashes 0` | ~2 min |
+| 4 | Parse the new year | `python3 build/parse_all.py --years 2026` | `PARSE issues 0, crashes 0` | ~2 min |
 | 5 | Review new/changed fields | §3.5 | every new field explained | 30–60 min |
-| 6 | Re-check year basis (academic vs financial) | `python3 check_year_basis.py 2026` (§3.6) | no table changed label | 2 min |
+| 6 | Re-check year basis (academic vs financial) | `python3 check/check_year_basis.py 2026` (§3.6) | no table changed label | 2 min |
 | 7 | Run all accuracy checks | §4 | 0 not-in-PDF, 0 disagree | ~3 min |
 | 8 | Resolve anything flagged | §4.3 | every value "read twice" or "hand-checked" | varies |
 | 9 | Detect retroactive changes | §5 | changes listed and handled | ~1 h |
@@ -45,7 +45,7 @@ change), `--proof` (also run `check_overwrites.py` + `test_checkers.py`). The st
   Check nothing is running first: `ps -eo pid,cmd | grep -E "python3 (check_|parse_all|build_)" | grep -v grep`.
 - **Never edit or delete a PDF.** They are the evidence. The manifest holds their SHA-256.
 - **If the parser changes in any way, re-parse every year, not just the new one**, then re-run every check (§4).
-  `build_dataset.py` marks every value "not checked" if the check results are older than the parsed files, so a
+  `build/build_dataset.py` marks every value "not checked" if the check results are older than the parsed files, so a
   forgotten re-check shows up instead of passing silently.
 - **Time a small test before saying how long anything will take.**
 - Data is shown "as reported by the college to NIRF". Never correct a college's figure; flag it.
@@ -58,15 +58,15 @@ change), `--proof` (also run `check_overwrites.py` + `test_checkers.py`). The st
 - `pdftotext` (poppler-utils, `sudo apt install poppler-utils`): the independent second reader uses it.
 - No `sqlite3` command-line tool is needed: use Python's `sqlite3` module.
 - Disk: ~80 MB of PDFs per year, plus ~200 MB of dataset files.
-- NIRF's server: bare `Mozilla/5.0` gets HTTP 403; the User-Agent in `fetch_nirf.py` works. `HEAD` requests always
+- NIRF's server: bare `Mozilla/5.0` gets HTTP 403; the User-Agent in `fetch/fetch_nirf.py` works. `HEAD` requests always
   return 404, so the scripts only use `GET`. Keep a delay (0.75 s) between requests.
 
 ---
 
 ## 2. Before you start: snapshot
 
-Everything later is compared against the last release, so keep a copy of it (`./update_year.sh <year> --only
-snapshot` does this). Include `rankings/`: `fetch_nirf.py` overwrites saved ranking pages when it runs.
+Everything later is compared against the last release, so keep a copy of it (`./maintain/update_year.sh <year> --only
+snapshot` does this). Include `rankings/`: `fetch/fetch_nirf.py` overwrites saved ranking pages when it runs.
 
 ```bash
 d=nirf_data/releases/$(date +%Y-%m-%d)
@@ -86,7 +86,7 @@ linking, but **only use the PDFs on NIRF's server** as the source.
 ### 3.2 Ranking pages and band IDs
 
 ```bash
-python3 build_id_directory.py --target 2026 --years 2019-2026
+python3 build/build_id_directory.py --target 2026 --years 2019-2026
 ```
 
 This saves every ranking page for those years under `nirf_data/rankings/<year>/<category>/` (pages already on disk
@@ -101,7 +101,7 @@ state, so IDs are matched by name + city against every year's top lists. Output:
 - 2019–2022 Engineering ranked 200 colleges individually (no bands). 2023+: top 100 + bands.
 - Research ranking pages link only graph images, but the PDFs are at the usual path.
 - **New category?** It appears as a new folder under `rankings/2026/`. Check its ID letter (§8) and that
-  `fetch_nirf.py` finds IDs on its page.
+  `fetch/fetch_nirf.py` finds IDs on its page.
 
 ### 3.3 Download every PDF
 
@@ -109,14 +109,14 @@ state, so IDs are matched by name + city against every year's top lists. Output:
 y=2026
 for d in nirf_data/rankings/$y/*/; do
   c=$(basename "$d")
-  python3 fetch_nirf.py --year $y --category $c --limit 1000 --delay 0.75 --out nirf_data --download-only \
+  python3 fetch/fetch_nirf.py --year $y --category $c --limit 1000 --delay 0.75 --out nirf_data --download-only \
     2>&1 | grep -E "FAILED|PDFs on disk|No institute"
 done
-python3 fetch_nirf.py --year $y --category Engineering --limit 1000 --delay 0.75 --out nirf_data --download-only \
+python3 fetch/fetch_nirf.py --year $y --category Engineering --limit 1000 --delay 0.75 --out nirf_data --download-only \
   --ids-file nirf_data/band_ids_${y}_hosted.csv 2>&1 | grep -E "FAILED|PDFs on disk"
 ```
 
-(`./update_year.sh 2026 --only download` runs exactly this.)
+(`./maintain/update_year.sh 2026 --only download` runs exactly this.)
 
 - Pace: ~70 PDFs/min. Detach long runs: `setsid nohup ... > log 2>&1 < /dev/null &`.
 - PDF URL: `https://www.nirfindia.org/nirfpdfcdn/<year>/pdf/<Folder>/<ID>.pdf`. The folder name is read from the
@@ -130,7 +130,7 @@ python3 fetch_nirf.py --year $y --category Engineering --limit 1000 --delay 0.75
 ### 3.4 Parse the new year
 
 ```bash
-python3 parse_all.py --years 2026          # ~10 PDFs/s with 8 workers; then rebuilds the dataset
+python3 build/parse_all.py --years 2026          # ~10 PDFs/s with 8 workers; then rebuilds the dataset
 ```
 
 - Good result: the last line of `nirf_data/parse_all.log` says `PARSE issues 0, crashes 0`.
@@ -142,9 +142,9 @@ python3 parse_all.py --years 2026          # ~10 PDFs/s with 8 workers; then reb
 
 ### 3.5 Review new and changed fields (the step that needs judgement)
 
-Each PDF field name embeds years ("Sanctioned Intake | UG | 2024-25"). `build_dataset.py` replaces years with
+Each PDF field name embeds years ("Sanctioned Intake | UG | 2024-25"). `build/build_dataset.py` replaces years with
 `{AY}` so a question lines up across ranking years. When NIRF rewords a question, it shows up as a **new field**
-and the old one stops. `python3 diff_fields.py 2026` lists both, grouped by table, with a PDF to open for each,
+and the old one stops. `python3 maintain/diff_fields.py 2026` lists both, grouped by table, with a PDF to open for each,
 in `nirf_data/field_changes_2026.csv` (fill its `decision` column). Tables with both new and stopped fields are the
 likely rewordings. By hand, the same comparison against the snapshot:
 
@@ -162,9 +162,9 @@ For each field that appears only in the new year, decide which of these it is:
 
 | Case | Example from 2019–2025 | What to do |
 |---|---|---|
-| Same question, reworded | median salary gained "per annum" (2023) | add `(old, new)` to `RENAMES` in `build_dataset.py` (the checks import it) |
+| Same question, reworded | median salary gained "per annum" (2023) | add `(old, new)` to `RENAMES` in `build/build_dataset.py` (the checks import it) |
 | Heading changed, a question under it didn't | Medical Ph.D heading gained "(including … MD/MS/DNB)" in 2020; the DM/MCh question merged, the Ph.D counts did not | rename **only** the unchanged field |
-| Questions moved to a new heading | 2024 "sustainability details" Q1–5 moved in 2025 | a pattern like `MOVED` in `build_dataset.py` |
+| Questions moved to a new heading | 2024 "sustainability details" Q1–5 moved in 2025 | a pattern like `MOVED` in `build/build_dataset.py` |
 | **Definition changed** | maintenance spend excludes rent from 2021; spending by academic year (2019) vs financial year (2020+) | keep separate, add a line to `NOTES` explaining both |
 | Genuinely new question | 2025 environment tables | nothing |
 | A list of items (one per row) | FDP courses, startups, grants | add the section to `LIST_SECTIONS` |
@@ -178,14 +178,14 @@ The 2019 spending tables were by **Academic Year**, from 2020 by **Financial Yea
 different periods. Compare the new year's year labels with the previous year's:
 
 ```bash
-python3 check_year_basis.py 2025 > /tmp/basis_old.txt; python3 check_year_basis.py 2026 > /tmp/basis_new.txt
+python3 check/check_year_basis.py 2025 > /tmp/basis_old.txt; python3 check/check_year_basis.py 2026 > /tmp/basis_new.txt
 diff /tmp/basis_old.txt /tmp/basis_new.txt        # ~1 min each (reads every 10th PDF; --every 1 for all)
 ```
 
 Counts will differ; **a table whose label (Academic/Financial/Calendar) changed is what matters.**
 Last known state: intake and placement = Academic Year; spending (2020+), sponsored research, consultancy,
 executive development, incubation = Financial Year; patents = Calendar Year. If a table changes basis, treat it
-as a definition change (§3.5): see `basis()` in `build_dataset.py`.
+as a definition change (§3.5): see `basis()` in `build/build_dataset.py`.
 
 ---
 
@@ -194,18 +194,18 @@ as a definition change (§3.5): see `basis()` in `build_dataset.py`.
 ### 4.1 Run them, in this order, one at a time
 
 ```bash
-python3 check_accuracy.py --jobs 8                   # (a) value in its PDF section, (b) consistency   ~30 s
-python3 check_second_extraction.py --jobs 8          # (c) second reading: intake, placement, salary, spending
-python3 check_second_extraction.py --jobs 8 --rest   #     Ph.D, research, consultancy, PCS, student strength
-python3 check_second_extraction.py --jobs 8 --others #     everything else, incl. Innovation lists
-python3 build_dataset.py                             # attaches the `verified` status to every value
+python3 check/check_accuracy.py --jobs 8                   # (a) value in its PDF section, (b) consistency   ~30 s
+python3 check/check_second_extraction.py --jobs 8          # (c) second reading: intake, placement, salary, spending
+python3 check/check_second_extraction.py --jobs 8 --rest   #     Ph.D, research, consultancy, PCS, student strength
+python3 check/check_second_extraction.py --jobs 8 --others #     everything else, incl. Innovation lists
+python3 build/build_dataset.py                             # attaches the `verified` status to every value
 ```
 
 Proof runs, whenever the parser or the checker changes:
 
 ```bash
-python3 check_overwrites.py --jobs 8   # ~12 min: no value overwritten inside the parser. value->different must be 0
-python3 test_checkers.py               # ~1 min: plants errors in memory; every one must be caught
+python3 check/check_overwrites.py --jobs 8   # ~12 min: no value overwritten inside the parser. value->different must be 0
+python3 check/test_checkers.py               # ~1 min: plants errors in memory; every one must be caught
 ```
 
 ### 4.2 What the checks do
@@ -223,17 +223,17 @@ python3 test_checkers.py               # ~1 min: plants errors in memory; every 
 
 | File | Must be | If not |
 |---|---|---|
-| `summary.txt`: `number_not_in_pdf`, `text_not_in_pdf` | 0 | parser bug: find the PDF, fix `parse_nirf.py`, re-parse all years |
+| `summary.txt`: `number_not_in_pdf`, `text_not_in_pdf` | 0 | parser bug: find the PDF, fix `build/parse_nirf.py`, re-parse all years |
 | `c_disagree.csv`, `c2_…`, `c3_…` | empty | open the PDF (`pdftotext -layout file.pdf - \| less`). Stored value wrong → parser bug. Stored right, reader wrong → add a row to `hand_checked.csv` (or fix the reader if there are many) |
 | `c_unchecked.csv`, `c2_…`, `c3_…` | empty or tiny | the reader can't lay out that row. Check by eye, add to `hand_checked.csv` |
 | `b_flags.csv` | anything | informational. "possible extraction error" verdicts must be looked at |
-| `check_overwrites.py`: `value->different` | 0 | parser bug: two rows written to one field name |
-| `test_checkers.py` | all caught | the checker got weaker: fix before trusting any result |
+| `check/check_overwrites.py`: `value->different` | 0 | parser bug: two rows written to one field name |
+| `check/test_checkers.py` | all caught | the checker got weaker: fix before trusting any result |
 
 `hand_checked.csv` columns: year, category, nirf_id, section, row, column, stored, pdf_says, checked_by, date, note.
 Copy the first seven columns from the `c*_` row. Only add a row after reading the value in the PDF yourself.
 
-**Done when** `build_dataset.py` prints `verification: read twice N, hand-checked M` and nothing else
+**Done when** `build/build_dataset.py` prints `verification: read twice N, hand-checked M` and nothing else
 ("single-read", "DISAGREEMENT", "not checked" mean not done).
 
 ---
@@ -246,14 +246,14 @@ Three kinds, handled differently:
    years, and about 2% of repeated figures differ (≈20,500 in 2019–2025). Both versions are kept, each under its
    own `ranking_year`. Nothing to do. `b_flags.csv` lists them ("same figure across filings"). The site should
    show the latest filing's value and can say it was revised.
-2. **NIRF replaces or removes an old PDF.** `fetch_nirf.py` skips PDFs it already has, so it **won't notice**.
-   Run `python3 check_source_changes.py --years 2023 2024 2025` (network, ~70 PDFs/min; `--sample 20` for a quick
+2. **NIRF replaces or removes an old PDF.** `fetch/fetch_nirf.py` skips PDFs it already has, so it **won't notice**.
+   Run `python3 check/check_source_changes.py --years 2023 2024 2025` (network, ~70 PDFs/min; `--sample 20` for a quick
    test; `--resume` after an interruption). It re-downloads every PDF and ranking page, compares PDFs by SHA-256
    and ranking pages by the institutes listed, and writes `nirf_data/source_changes_<date>.csv`. Fresh copies of
    anything changed go to `nirf_data/source_changes/<date>/`; originals are never touched. If a file changed: keep the old one (rename it `<ID>.<first 8 of sha>.pdf`),
    store the new one, re-parse that year, note it in the changelog. If removed (404 now): keep ours, note it.
-3. **A ranking page changes** (a college's rank corrected, a college added or removed). `check_source_changes.py`
-   reports these too. `build_id_directory.py` reads saved pages from disk and `fetch_nirf.py` overwrites them, so
+3. **A ranking page changes** (a college's rank corrected, a college added or removed). `check/check_source_changes.py`
+   reports these too. `build/build_id_directory.py` reads saved pages from disk and `fetch/fetch_nirf.py` overwrites them, so
    snapshot `rankings/` first (§2).
 
 ---
@@ -262,7 +262,7 @@ Three kinds, handled differently:
 
 AISHE is the government register of institutions. Files come from AIKosh (Open Government Licence India):
 the "AISHE dashboard" lists of universities, colleges and standalone institutions, downloaded as zips (copies of
-the 2026 ones are in the project root). `build_institutions.py` needs, in `nirf_data/aishe/`:
+the 2026 ones are in the project root). `build/build_institutions.py` needs, in `nirf_data/aishe/`:
 
 | File | Kind |
 |---|---|
@@ -272,13 +272,13 @@ the 2026 ones are in the project root). `build_institutions.py` needs, in `nirf_
 
 and these columns: `Aishe Code`, `Name`, `State`, `District`, optional `Website`, `Year Of Establishment`,
 `Location`, `College Type`/`Standalone Type`, `Manegement` (sic, AISHE's spelling), `University Aishe Code`,
-`University Name`. **If AISHE renames a file or column, fix `build_institutions.py` (lines ~96–110), not the file.**
+`University Name`. **If AISHE renames a file or column, fix `build/build_institutions.py` (lines ~96–110), not the file.**
 
 Steps:
 1. Keep the old AISHE files and `institutions.csv` (the §2 snapshot does).
 2. Put the new xlsx files in `nirf_data/aishe/` under the names above.
-3. `python3 build_institutions.py` (~2 min). Writes `institutions.csv` and `institutions_review.csv`.
-4. Compare with the snapshot: `python3 diff_institutions.py nirf_data/releases/<date>/institutions.csv` writes
+3. `python3 build/build_institutions.py` (~2 min). Writes `institutions.csv` and `institutions_review.csv`.
+4. Compare with the snapshot: `python3 maintain/diff_institutions.py nirf_data/releases/<date>/institutions.csv` writes
    `nirf_data/institutions_changes.csv` (lost / gained / changed AISHE record, renamed, new, gone). By hand:
    ```python
    import pandas as pd
@@ -303,8 +303,8 @@ every category and year. U/C/S numbers are AISHE codes; I/N are not, and are mat
 
 ## 7. Rebuild, record and release
 
-1. `python3 build_dataset.py`: check the verification line (§4.3).
-2. Missing reports: `python3 build_missing.py` writes `nirf_data/missing.csv`: every expected-but-absent filing
+1. `python3 build/build_dataset.py`: check the verification line (§4.3).
+2. Missing reports: `python3 build/build_missing.py` writes `nirf_data/missing.csv`: every expected-but-absent filing
    (NIRF 404s, band colleges NIRF doesn't host, band colleges with no ID found) with the reason, and whether the same
    college has another filing that year. Known as of 2025: 8 in 2023 Overall, 1 in 2025 Dental (IR-N-N-71), the rest
    bands. Band years covered = those with a `band_ids_<year>.csv` (2023–2025).
@@ -343,13 +343,13 @@ every category and year. U/C/S numbers are AISHE codes; I/N are not, and are mat
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| HTTP 403 on everything | User-Agent | use the one in `fetch_nirf.py` |
+| HTTP 403 on everything | User-Agent | use the one in `fetch/fetch_nirf.py` |
 | Every PDF of a category 404s | PDF folder name case | check the link on the ranking page |
 | Band IDs blank | college never in a top list | AISHE code + open the PDF's page 1 to confirm the name |
-| `PARSE: ... no column name` | new table layout (merged header cells) | inspect the table, adjust `flatten()` in `parse_nirf.py`, re-parse all years |
+| `PARSE: ... no column name` | new table layout (merged header cells) | inspect the table, adjust `flatten()` in `build/parse_nirf.py`, re-parse all years |
 | Field split across years | heading or wording changed | §3.5 |
-| Many `c*_unchecked` rows in one filing | a layout the second reader doesn't follow (wrapped text, label above values, a wrapped word equal to a heading) | look at `pdftotext -layout` output around the row; fix `check_second_extraction.py`, then re-run `test_checkers.py` |
-| `test_checkers.py` misses | the checker accepts something it shouldn't | fix before trusting any check result |
+| Many `c*_unchecked` rows in one filing | a layout the second reader doesn't follow (wrapped text, label above values, a wrapped word equal to a heading) | look at `pdftotext -layout` output around the row; fix `check/check_second_extraction.py`, then re-run `check/test_checkers.py` |
+| `check/test_checkers.py` misses | the checker accepts something it shouldn't | fix before trusting any check result |
 | Machine freezes | two parallel jobs | one job at a time, `--jobs 8` |
 | Everything "not checked" | check results older than `parsed/` | re-run §4 |
 
@@ -359,13 +359,13 @@ every category and year. U/C/S numbers are AISHE codes; I/N are not, and are mat
 
 | Step | Tool |
 |---|---|
-| whole sequence | `update_year.sh` |
-| new/stopped fields | `diff_fields.py` |
-| year basis | `check_year_basis.py` |
-| accuracy | `check_accuracy.py`, `check_second_extraction.py`, `check_overwrites.py`, `test_checkers.py` |
-| retroactive changes | `check_source_changes.py` |
-| AISHE changes | `diff_institutions.py` |
-| missing reports | `build_missing.py` |
+| whole sequence | `maintain/update_year.sh` |
+| new/stopped fields | `maintain/diff_fields.py` |
+| year basis | `check/check_year_basis.py` |
+| accuracy | `check/check_accuracy.py`, `check/check_second_extraction.py`, `check/check_overwrites.py`, `check/test_checkers.py` |
+| retroactive changes | `check/check_source_changes.py` |
+| AISHE changes | `maintain/diff_institutions.py` |
+| missing reports | `build/build_missing.py` |
 
 Still a person's job: deciding what each new field is (§3.5), resolving flagged values (§4.3), downloading the
 AISHE files (§6), deciding what to do about changed sources (§5), and the release (§7).

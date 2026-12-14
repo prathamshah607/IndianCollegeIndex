@@ -1,7 +1,7 @@
 """
-build_dataset.py - merge every parsed filing (all years, all categories) into one dataset.
+build/build_dataset.py - merge every parsed filing (all years, all categories) into one dataset.
 
-Usage:   python build_dataset.py [nirf_data]      (reads nirf_data/parsed/, writes nirf_data/dataset/)
+Usage:   python build/build_dataset.py [nirf_data]      (reads nirf_data/parsed/, writes nirf_data/dataset/)
 
 Field names carry the academic year they refer to ("Sanctioned Intake | UG | 2018-19"), so the same question
 has a different name every ranking year. Here each field name is split into
@@ -13,10 +13,10 @@ RENAMES below (old wording -> current wording), applied after the year is taken 
 
 Only values that exist are stored: a field a filing did not report has no row.
 
-Every value carries `verified` (from nirf_data/accuracy/, see check_second_extraction.py):
+Every value carries `verified` (from nirf_data/accuracy/, see check/check_second_extraction.py):
   read twice         a second, independent reader (pdftotext -layout) found the same value in the same row/column
   hand-checked       read by eye in the PDF (nirf_data/accuracy/hand_checked.csv)
-  single-read        found in its PDF section (check_accuracy.py) but the second reader could not place it
+  single-read        found in its PDF section (check/check_accuracy.py) but the second reader could not place it
   computed summary   count/median the parser computed from a list of people (never printed as such)
   not checked        the check results are missing or older than the parsed files: re-run the checks
 
@@ -27,7 +27,7 @@ Writes:
   dataset/submissions.csv one row per filing (college x ranking year x category)
   dataset/wide_<year>.csv one row per filing of that ranking year, one column per field as printed that year
   dataset/nirf.sqlite     tables submissions, fields, vals (submission_id, field_id, period, num, text);
-                          plus `institutions` (from institutions.csv, made by build_institutions.py) when present.
+                          plus `institutions` (from institutions.csv, made by build/build_institutions.py) when present.
                           submissions.inst_key links to institutions.inst_key: the last two parts of the NIRF ID
                           (IR-E-U-0490 -> U-0490), shared by one institution's filings in every category and year.
 """
@@ -131,7 +131,8 @@ def split_key(key):
 
 
 def load_verification(root):
-    """How each stored value was verified, from nirf_data/accuracy/ (check_second_extraction.py, hand_checked.csv).
+    """How each stored value was verified, from nirf_data/accuracy/ (check/check_second_extraction.py,
+    hand_checked.csv).
     Every stored value lands in exactly one of the three second-reading runs (c_, c2_, c3_) as agree, disagree or
     unchecked, so a value not listed as disagree/unchecked was read twice and agreed.
     Returns (lookup {(nirf_id, year, category, raw key): status}, default status)."""
@@ -140,7 +141,7 @@ def load_verification(root):
     newest_parse = max(p.stat().st_mtime for p in (root / "parsed").rglob("*.json"))
     if not all(r.exists() for r in runs) or min(r.stat().st_mtime for r in runs) < newest_parse:
         print("WARNING: second-reading results missing or older than parsed/; every value marked 'not checked'. "
-              "Run check_second_extraction.py (all three groups) and rebuild.")
+              "Run check/check_second_extraction.py (all three groups) and rebuild.")
         return {}, "not checked"
     status = {}
 

@@ -1,12 +1,12 @@
 """
-check_year_basis.py - which kind of year (Academic / Financial / Calendar) each table uses, in one ranking year.
+check/check_year_basis.py - which kind of year (Academic / Financial / Calendar) each table uses, in one ranking year.
 
 The same label "2017-18" means different periods under an Academic Year and a Financial Year header. In 2019 the
 spending tables were by Academic Year, from 2020 by Financial Year: a definition change (MAINTENANCE.md §3.6).
 Run this for a new year and compare with the previous year's output; any table whose label changed is a definition
-change to handle in build_dataset.py (basis()) and check_accuracy.py.
+change to handle in build/build_dataset.py (basis()) and check/check_accuracy.py.
 
-Use:  python check_year_basis.py 2026 [--every 10]      (reads every 10th PDF of that year; ~1 min)
+Use:  python check/check_year_basis.py 2026 [--every 10]      (reads every 10th PDF of that year; ~1 min)
 """
 import argparse
 import re

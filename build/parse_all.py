@@ -2,8 +2,8 @@
 Parse every downloaded PDF (no network), write parsed JSON and one report per year+category,
 then rebuild the dataset once.
 
-    python parse_all.py                 # all years
-    python parse_all.py --years 2019 2020
+    python build/parse_all.py                 # all years
+    python build/parse_all.py --years 2019 2020
 """
 import argparse
 import json
@@ -74,7 +74,8 @@ def main():
     print(f"\nTOTAL {total['pdfs']} PDFs, clean {total['clean']}, "
           f"PARSE issues {total['parse']}, crashes {total['crash']}")
     if "--no-build" not in sys.argv:
-        subprocess.run([sys.executable, "build_dataset.py", str(OUT)], check=False)
+        subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "build_dataset.py"), str(OUT)],
+                       check=False)
 
 
 if __name__ == "__main__":

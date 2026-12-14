@@ -1,5 +1,5 @@
 """
-build_institutions.py - link every institution in the dataset to its AISHE directory record.
+build/build_institutions.py - link every institution in the dataset to its AISHE directory record.
 
 An institution is identified by the last two parts of its NIRF ID (IR-E-U-0490 -> U-0490), which it keeps
 across categories. Most of those numbers are AISHE codes. Others are matched by name:
@@ -18,7 +18,7 @@ Inputs:  nirf_data/aishe/*.xlsx (AISHE directory files from AIKosh), nirf_data/p
 Writes:  nirf_data/institutions.csv           one row per institution
          nirf_data/institutions_review.csv    every row that was not a direct code match, for a person to check
 
-    python build_institutions.py [nirf_data]
+    python build/build_institutions.py [nirf_data]
 """
 import csv
 import difflib

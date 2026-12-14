@@ -1,7 +1,7 @@
 """
-check_source_changes.py - has NIRF changed or removed anything we already downloaded? (MAINTENANCE.md §5)
+check/check_source_changes.py - has NIRF changed or removed anything we already downloaded? (MAINTENANCE.md §5)
 
-fetch_nirf.py never re-downloads a PDF it already has, so a report NIRF later replaces or deletes would go
+fetch/fetch_nirf.py never re-downloads a PDF it already has, so a report NIRF later replaces or deletes would go
 unnoticed. This downloads each one again and compares:
 
   PDFs           SHA-256 of the fresh download vs manifest.csv
@@ -14,7 +14,7 @@ Results go to nirf_data/source_changes_<date>.csv, written as it goes; --resume 
 
 Network: one request every --delay seconds (default 0.75), ~70 PDFs/min: ~1.5 h for all 6,214 PDFs.
 
-Use:  python check_source_changes.py --years 2023 2024 2025 [--sample 20] [--pages-only | --pdfs-only] [--resume]
+Use:  python check/check_source_changes.py --years 2023 2024 2025 [--sample 20] [--pages-only | --pdfs-only] [--resume]
 """
 import argparse
 import csv
@@ -23,10 +23,12 @@ import random
 import time
 from datetime import date
 from pathlib import Path
+import sys
 
 import requests
 
-import fetch_nirf as fn
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "fetch"))
+import fetch_nirf as fn  # noqa: E402
 
 ROOT = Path("nirf_data")
 FIELDS = ["kind", "year", "category", "id_or_page", "result", "detail", "url", "saved_copy"]

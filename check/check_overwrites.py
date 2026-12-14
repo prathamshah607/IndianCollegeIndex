@@ -1,5 +1,5 @@
 """
-check_overwrites.py - prove the parser never loses a value by writing two values to the same field name.
+check/check_overwrites.py - prove the parser never loses a value by writing two values to the same field name.
 
 Re-runs parse_nirf's own table reading and flattening on every PDF, with a field store that records every
 time a field name is written twice in one filing. Kinds:
@@ -8,7 +8,7 @@ time a field name is written twice in one filing. Kinds:
     value->different  a value replaced by another one: DATA LOST (must be 0)
     value->empty      parse_nirf keeps the value since v0.9
 
-Use:  python check_overwrites.py [--sample N]      writes nirf_data/accuracy/overwrites.csv (~10 min, 20 jobs)
+Use:  python check/check_overwrites.py [--sample N]      writes nirf_data/accuracy/overwrites.csv (~12 min, 8 jobs)
 """
 import argparse
 import csv
@@ -16,8 +16,10 @@ import time
 from collections import Counter
 from multiprocessing import Pool
 from pathlib import Path
+import sys
 
-import parse_nirf as pn
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "build"))  # parse_nirf
+import parse_nirf as pn  # noqa: E402
 
 
 class Store(dict):

@@ -1,5 +1,5 @@
 """
-parse_nirf.py - turn one NIRF "Data Submitted by Institution" PDF into flat fields.
+build/parse_nirf.py - turn one NIRF "Data Submitted by Institution" PDF into flat fields.
 
 Every table is handled the same way. No list of known sections:
   * A table's section is the bold heading printed above it in the PDF.
@@ -14,7 +14,7 @@ Two deliberate exceptions:
   * A table of people (a "Faculty" table with more than 40 data rows, e.g. the 2026 roster) is reduced
     to counts and medians. Names, dates and other per-person values are never stored.
 
-Use:  python parse_nirf.py some.pdf        (prints the JSON)
+Use:  python build/parse_nirf.py some.pdf        (prints the JSON)
 """
 import json
 import re

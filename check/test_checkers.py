@@ -1,5 +1,5 @@
 """
-test_checkers.py - does check_second_extraction.py actually catch wrong values?
+check/test_checkers.py - does check/check_second_extraction.py actually catch wrong values?
 
 Plants errors in the stored values of random filings (in memory only; no file is changed), runs the second reader
 on the real PDF, and counts how many planted errors it reports as disagreements.
@@ -7,7 +7,7 @@ on the real PDF, and counts how many planted errors it reports as disagreements.
 Numbers (high-risk tables):   +1, swapped last two digits, x10, a neighbouring column's value, two rows swapped
 Text (Innovation list tables): last word dropped, one letter changed, value swapped with another item's
 
-Use:  python test_checkers.py [--files 300] [--seed 7] [--verbose]
+Use:  python check/test_checkers.py [--files 300] [--seed 7] [--verbose]
 """
 import argparse
 import json
@@ -15,7 +15,7 @@ import random
 from collections import Counter, OrderedDict
 from pathlib import Path
 
-import check_second_extraction as c
+import check_second_extraction as c  # same folder
 
 real_loads = json.loads
 

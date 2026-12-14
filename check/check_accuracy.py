@@ -1,5 +1,5 @@
 """
-check_accuracy.py - checks (a) and (b) of the accuracy plan (MAINTENANCE.md section 4).
+check/check_accuracy.py - checks (a) and (b) of the accuracy plan (MAINTENANCE.md section 4).
 
 (a) Every value the parser extracted must appear in its own section of the PDF's text
     (between that section's heading and the next one); "elsewhere_only" = found in the PDF but not
@@ -24,7 +24,7 @@ Writes nirf_data/accuracy/:
     b_flags.csv        consistency flags
     summary.txt        counts
 
-Use:  python check_accuracy.py [--years 2019 2020] [--jobs 8]
+Use:  python check/check_accuracy.py [--years 2019 2020] [--jobs 8]
 """
 import argparse
 import csv
@@ -43,6 +43,7 @@ OUT = ROOT / "accuracy"
 
 # Field naming (years -> {AY}, RENAMES, MOVED, 2019 academic-year spending) comes from the dataset builder itself,
 # so the checks always name fields exactly as the dataset does.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "build"))
 from build_dataset import basis, split_key  # noqa: E402
 
 

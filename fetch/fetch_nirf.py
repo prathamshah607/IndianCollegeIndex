@@ -4,9 +4,9 @@ and test the parser on every one.
 
 Usage (from a machine in India):
     pip install requests pdfplumber
-    python fetch_nirf.py --year 2025 --category Engineering --limit 50
+    python fetch/fetch_nirf.py --year 2025 --category Engineering --limit 50
 
-Put parse_nirf.py in the same folder. Output goes to ./nirf_data/:
+Reads PDFs with build/parse_nirf.py. Output goes to ./nirf_data/:
 
     nirf_data/
       rankings/2025/Engineering/*.html        the ranking pages, as downloaded
@@ -99,7 +99,7 @@ def main():
     ap.add_argument("--limit", type=int, default=50)
     ap.add_argument("--delay", type=float, default=1.5)
     ap.add_argument("--out", default="nirf_data")
-    ap.add_argument("--ids-file", help="extra IDs to fetch, e.g. band_ids_<year>.csv from build_id_directory.py "
+    ap.add_argument("--ids-file", help="extra IDs to fetch, e.g. band_ids_<year>.csv from build/build_id_directory.py "
                                        "(columns category, band, nirf_id); not counted against --limit")
     ap.add_argument("--download-only", action="store_true", help="skip parsing and the dataset rebuild")
     ap.add_argument("--base", default=BASE, help=argparse.SUPPRESS)  # for local testing
@@ -177,9 +177,10 @@ def main():
 
     # 3. Parse every downloaded PDF and report
     try:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "build"))  # parse_nirf
         from parse_nirf import parse, checks, PARSER_VERSION
     except ImportError:
-        sys.exit("\nDownloads done. Put parse_nirf.py next to this script and run again to parse them.")
+        sys.exit("\nDownloads done. build/parse_nirf.py not found, so nothing was parsed.")
 
     lines, sections, issue_kinds, ok = [], Counter(), Counter(), 0
     pdfs = sorted(pdf_dir.glob("*.pdf"))
@@ -221,11 +222,11 @@ def main():
 
     # 4. Merge everything parsed so far into the superset dataset
     import subprocess
-    build = Path(__file__).with_name("build_dataset.py")
+    build = Path(__file__).resolve().parents[1] / "build" / "build_dataset.py"
     if build.exists():
         subprocess.run([sys.executable, str(build), str(out)], check=False)
     else:
-        print("Put build_dataset.py next to this script to get the merged dataset.")
+        print("build/build_dataset.py not found: no merged dataset built.")
 
 
 if __name__ == "__main__":

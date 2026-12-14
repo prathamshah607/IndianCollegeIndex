@@ -97,17 +97,17 @@ ORDER BY v.num DESC LIMIT 10;
 
 The aim was a dataset whose accuracy can be shown, not just asserted. The checks are:
 
-1. **A second, independent reading.** The main reader (`parse_nirf.py`) uses the PDF's table borders. A second reader
-   (`check_second_extraction.py`) uses a different tool, poppler's `pdftotext`, and works only from the positions of
+1. **A second, independent reading.** The main reader (`build/parse_nirf.py`) uses the PDF's table borders. A second reader
+   (`check/check_second_extraction.py`) uses a different tool, poppler's `pdftotext`, and works only from the positions of
    the text. Every stored value was compared with what the second reader found in the same table, row and column.
    **Result: 1,032,838 values agree.** The other 19 are values the second reader could not place cleanly (long
    wrapped names, unusual characters, amounts written in words). Each was checked one by one against the PDF text
    and recorded with a note in `accuracy/hand_checked.csv`. All 19 match the stored value.
-2. **Every value is in its PDF.** `check_accuracy.py` confirms that each value appears in the PDF's text under its
+2. **Every value is in its PDF.** `check/check_accuracy.py` confirms that each value appears in the PDF's text under its
    own section heading. Result: 0 values not found in the PDF.
-3. **The checker was tested.** `test_checkers.py` plants errors (changed digits, swapped values, shortened text) and
+3. **The checker was tested.** `check/test_checkers.py` plants errors (changed digits, swapped values, shortened text) and
    confirms the checks catch them. Result: 1,473 of 1,473 caught.
-4. **No values lost.** `check_overwrites.py` confirms that no value overwrote another while the tables were read.
+4. **No values lost.** `check/check_overwrites.py` confirms that no value overwrote another while the tables were read.
 5. **Consistency.** Male + female = total, state totals, placed + higher studies ≤ graduated, salary ranges, and
    the same batch across filings. These flag what *colleges* reported, not reading errors. The results are in
    `accuracy/b_flags.csv`, with a column saying whether the values involved were confirmed in the PDF.
@@ -136,9 +136,9 @@ Needs Python 3.10+ and poppler-utils (`sudo apt install poppler-utils`).
 
 ```bash
 pip install -r requirements.txt
-./update_year.sh 2025                 # ranking pages, IDs, PDFs, parse; then stops for a field review
-./update_year.sh 2025 --from checks   # after the review: build, accuracy checks, missing list
-python3 build_dataset.py              # rebuild only nirf_data/dataset/ from the parsed PDFs
+./maintain/update_year.sh 2025                 # ranking pages, IDs, PDFs, parse; then stops for a field review
+./maintain/update_year.sh 2025 --from checks   # after the review: build, accuracy checks, missing list
+python3 build/build_dataset.py              # rebuild only nirf_data/dataset/ from the parsed PDFs
 ```
 
 The full procedure is in [MAINTENANCE.md](MAINTENANCE.md). It covers the yearly update, the AISHE refresh, changes
@@ -147,15 +147,15 @@ from an ordinary connection.
 
 | Script | Does |
 |---|---|
-| `fetch_nirf.py` | Downloads ranking pages and PDFs (PDFs are saved byte-for-byte and never modified) |
-| `build_id_directory.py` | Finds NIRF IDs for colleges in rank bands |
-| `parse_nirf.py` / `parse_all.py` | Reads one PDF / every PDF into fields |
-| `build_institutions.py` | Links institutions to the AISHE register |
-| `build_dataset.py` | Builds the dataset files |
-| `build_missing.py` | Writes `missing.csv` |
-| `check_accuracy.py`, `check_second_extraction.py`, `check_overwrites.py`, `test_checkers.py` | The accuracy checks |
-| `check_year_basis.py`, `diff_fields.py`, `diff_institutions.py`, `check_source_changes.py` | Checks for changes between years and in the sources |
-| `update_year.sh` | Runs the yearly update in order and stops where a person must decide |
+| `fetch/fetch_nirf.py` | Downloads ranking pages and PDFs (PDFs are saved byte-for-byte and never modified) |
+| `build/build_id_directory.py` | Finds NIRF IDs for colleges in rank bands |
+| `build/parse_nirf.py` / `build/parse_all.py` | Reads one PDF / every PDF into fields |
+| `build/build_institutions.py` | Links institutions to the AISHE register |
+| `build/build_dataset.py` | Builds the dataset files |
+| `build/build_missing.py` | Writes `missing.csv` |
+| `check/check_accuracy.py`, `check/check_second_extraction.py`, `check/check_overwrites.py`, `check/test_checkers.py` | The accuracy checks |
+| `check/check_year_basis.py`, `maintain/diff_fields.py`, `maintain/diff_institutions.py`, `check/check_source_changes.py` | Checks for changes between years and in the sources |
+| `maintain/update_year.sh` | Runs the yearly update in order and stops where a person must decide |
 
 ---
 
