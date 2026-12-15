@@ -9,7 +9,6 @@ import csv
 import gzip
 import re
 import shutil
-import sqlite3
 from collections import Counter, defaultdict
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -135,6 +134,8 @@ def split_printed(as_printed):
 
 
 def load():
+    import sqlite3
+
     con = sqlite3.connect(f"file:{sqlite_path()}?mode=ro", uri=True)
     fields = {}
     for fid, field, section, row, col, printed, note in con.execute(

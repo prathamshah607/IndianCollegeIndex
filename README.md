@@ -154,24 +154,36 @@ Band colleges are listed for 2023–2025 only. 2019–2022 band colleges are not
 
 ## Building it yourself
 
-### Website
+### Website and D1 deployment
 
-Build the site from the dataset included in the repository. The build extracts the bundled SQLite database when needed.
+Build a D1 release from the dataset included in the repository. The build extracts the bundled SQLite database when needed.
+Set `SITE_URL` when building for a different public origin.
 
 ```bash
 python3 -m pip install -r requirements.txt
-python3 site/build_site.py
-python3 -m http.server 8000 --bind 127.0.0.1 --directory site/dist
+python3 site/build_d1.py
 ```
 
-Preview at `http://localhost:8000/`. Set `SITE_URL` to the public origin when building for a different domain.
-The Cloudflare Pages output directory is `site/dist`. After a full build, run the site checks with Python and Node.js 22 or later.
+Run the release checks with Python and Node.js 22.13 or later.
 
 ```bash
+python3 check/check_d1.py
 python3 check/check_rank_db.py
 node check/check_rank_worker.mjs
 node check/test_search.js
 ```
+
+`site/dist-d1/site.sql` imports into an empty D1 database. The deployment bundle contains the Pages handler, browser
+assets, and a private Python Worker that renders the templates on request. Pages caches a byte-for-byte copy of the D1
+release's SQLite snapshot for the browser's read-only SQL editor.
+
+For a data refresh, import the new SQL into an inactive D1 database and update the `DATA` binding and
+`DATASET_RELEASE` in the generated Pages configuration. Test that deployment in preview before promoting it.
+Keep the preceding deployment and database available for rollback. Reuse the active `RENDERER` service for data-only
+updates. For template or presentation changes, deploy a separate renderer and promote its binding after testing.
+
+The live `indiancollegeindex` Pages project uses direct production deployments on `master`. Deploy the bundle from
+`site/dist-d1` with Wrangler after configuring its D1 database and renderer bindings.
 
 ### Dataset
 

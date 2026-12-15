@@ -1,4 +1,4 @@
-// Compare page: up to four colleges side by side. Reads small JSON files made by site/build_site.py.
+// Compare page: up to four colleges side by side. Loads each college's comparison data from the site.
 // The page link holds the choice (?c=slug1,slug2&cat=Engineering), so it can be shared.
 (function () {
   "use strict";

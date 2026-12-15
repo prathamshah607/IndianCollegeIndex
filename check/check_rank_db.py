@@ -1,34 +1,28 @@
-"""Check a full site build's ranking export against the college pages and source database.
+"""Check the ranking export against the D1 release and source database.
 
-Run `python3 check/check_rank_db.py [site/dist]` after a full build.
+Run `python3 check/check_rank_db.py [site/dist-d1]` after building a release.
 """
 
 import argparse
 from collections import Counter
-from contextlib import closing, contextmanager
 import gzip
 import hashlib
 import json
 from pathlib import Path
 import shutil
-import sqlite3
 import sys
 from tempfile import TemporaryDirectory
 
 
-ROOT = Path(__file__).resolve().parents[1]
+from d1_release import RELEASE, ROOT, open_database, read_body
+
+
 RAW_DB = ROOT / "nirf_data" / "dataset" / "nirf.sqlite"
 PAGES_FILE_LIMIT = 25 * 1024 * 1024
 
 
-@contextmanager
-def open_database(path):
-    with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
-        yield db
-
-
-def unpack(dist, temporary):
-    paths = list((dist / "data" / "rank").glob("core.*.sqlite.gz"))
+def unpack(release, temporary):
+    paths = list((release / "assets" / "data" / "rank").glob("core.*.sqlite.gz"))
     if len(paths) != 1:
         raise ValueError(f"Expected one full ranking database, found {len(paths)}")
     path = paths[0]
@@ -48,8 +42,9 @@ def unpack(dist, temporary):
     return output
 
 
-def parity(core, dist):
-    files = {path.stem: path for path in (dist / "data" / "college").glob("*.json")}
+def parity(core, release):
+    files = {Path(path).stem: path for (path,) in release.execute(
+        "SELECT path FROM resources WHERE path GLOB '/data/college/*.json'")}
     slugs = {slug for slug, in core.execute("SELECT slug FROM colleges")}
     errors = []
     for slug in sorted(slugs - files.keys()):
@@ -62,7 +57,7 @@ def parity(core, dist):
         "SELECT filing_id, figure, value FROM figure_values WHERE is_latest = 1")}
     compared = absent = 0
     for slug, path in sorted(files.items()):
-        info = json.loads(path.read_text(encoding="utf-8"))
+        info = json.loads(gzip.decompress(read_body(release, path)))
         for category, cat in info["cats"].items():
             filing_id = filings.get(cat["url"])
             if filing_id is None:
@@ -87,7 +82,7 @@ def parity(core, dist):
     return headline, errors
 
 
-def check_tables(core, dist, headline):
+def check_tables(core, release, headline):
     errors = []
     for check in ("integrity_check", "foreign_key_check"):
         errors.extend(f"{check}: {row}" for row in core.execute(f"PRAGMA {check}") if row != ("ok",))
@@ -106,9 +101,10 @@ def check_tables(core, dist, headline):
             if value != expected:
                 errors.append(f"Filing {row[0]}, wide column {key}: {value!r}, expected {expected!r}")
 
+    pages = {path for (path,) in release.execute("SELECT path FROM resources WHERE encoding = 'template'")}
     for fid, url, pdf in core.execute("SELECT filing_id, filing_url, pdf_url FROM filings"):
-        if not (dist / url.lstrip("/") / "index.html").is_file():
-            errors.append(f"Filing {fid} missing site page {url}")
+        if url not in pages:
+            errors.append(f"Filing {fid} missing D1 route {url}")
         if not pdf:
             errors.append(f"Filing {fid} missing source PDF URL")
 
@@ -223,20 +219,21 @@ def golden(core, raw):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("dist", type=Path, nargs="?", default=ROOT / "site" / "dist")
+    parser.add_argument("release", type=Path, nargs="?", default=RELEASE)
     args = parser.parse_args()
     with TemporaryDirectory(prefix="check-rank-") as directory:
         temp = Path(directory)
-        core_path = unpack(args.dist, temp)
+        core_path = unpack(args.release, temp)
         raw_path = RAW_DB
         if not raw_path.is_file():
             raw_path = temp / RAW_DB.name
             with gzip.open(RAW_DB.with_suffix(".sqlite.gz"), "rb") as source, raw_path.open("wb") as output:
                 shutil.copyfileobj(source, output)
-        with open_database(core_path) as core, open_database(raw_path) as raw:
-            headline, errors = parity(core, args.dist)
-            errors.extend(check_tables(core, args.dist, headline))
-            errors.extend(golden(core, raw))
+        with open_database(args.release / "site.sqlite") as release, open_database(core_path) as core:
+            headline, errors = parity(core, release)
+            errors.extend(check_tables(core, release, headline))
+            with open_database(raw_path) as raw:
+                errors.extend(golden(core, raw))
     for error in errors:
         print(error, file=sys.stderr)
     print(f"\n{len(errors):,} verification errors")

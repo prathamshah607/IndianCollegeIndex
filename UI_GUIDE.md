@@ -274,8 +274,8 @@ Before you finish, look at the page and ask:
 - **One search.** Any box that finds a college must call `CollegeSearch` (`site/static/search.js`): `prepare` a name,
   `search` or `compile`/`score` a query. Do not write another matcher. To teach it a short form or an old city name,
   add a line to `SAME_WORD` in that file and a test to `check/test_search.js`. Run `node check/test_search.js`.
-- **Build and look:** run `python3 site/build_site.py`, open the page at phone width (about 375px) and at desktop
-  width, and tab through it. Check it against section 9.
+- **Build and look.** Build a D1 release and open its Cloudflare preview at phone width (about 375px) and at desktop
+  width. Tab through the page and check it against section 9.
 - **Ask before** adding a new component, a new colour, a new font, or a new top-level page or nav item. A new nav
   item needs a reason: the nav is already five items.
 - **Do not touch the data text.** Layout and wording are ours; the figures are the government's.

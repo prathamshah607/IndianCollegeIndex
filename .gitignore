@@ -9,6 +9,7 @@ __pycache__/
 *.pyc
 .ruff_cache/
 .venv/
+.wrangler/
 
 # Data: everything in nirf_data/ is published, except:
 # - the three large files, which are published compressed (*.gz, made by build/build_dataset.py);
@@ -22,6 +23,6 @@ nirf_data/dataset/nirf.sqlite
 nirf_data/releases/
 nirf_data/source_changes/
 
-# Website build output (rebuilt from the data by site/build_site.py)
-site/dist/
-site/dist-preview/
+# Local D1 releases
+site/dist-d1/
+site/.nirf-d1-*/

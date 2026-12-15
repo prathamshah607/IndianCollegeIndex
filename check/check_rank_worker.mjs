@@ -1,47 +1,49 @@
-// Run after a full site build: node check/check_rank_worker.mjs
+// Run after building a D1 release: node check/check_rank_worker.mjs
 import assert from "node:assert/strict";
-import { readdirSync } from "node:fs";
-import { basename, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { basename } from "node:path";
+import { fileURLToPath } from "node:url";
 import { Worker as NodeWorker } from "node:worker_threads";
 import { test } from "node:test";
+import { openRelease } from "./d1_release.cjs";
 import { namedRows, programmeQuery, RankDatabase, rankLink, rankQueries, readCatalogue, readRankLink,
          tableColumnsQuery } from "../site/static/rank-query.js";
 
 const staticDir = new URL("../site/static/", import.meta.url);
-const dist = resolve(process.env.RANK_DIST || fileURLToPath(new URL("../site/dist/", import.meta.url)));
-const dataDir = resolve(dist, "data/rank");
-const files = readdirSync(dataDir);
+const storage = openRelease(process.env.RANK_DIST);
+const files = storage.prepare("SELECT path FROM resources WHERE path GLOB '/data/rank/*'").all()
+  .map(({ path }) => basename(path));
+storage.close();
 const fetched = [];
 
 function databaseUrl(name) {
   const matches = files.filter(file => file.startsWith(`${name}.`) && file.endsWith(".sqlite.gz"));
   assert.equal(matches.length, 1, `Build the site to create the ${name} database before running this check`);
-  return pathToFileURL(resolve(dataDir, matches[0])).href;
+  return `https://rank.test/data/rank/${matches[0]}`;
 }
 
-// Run the real browser worker in a separate Node thread with a local file in place of HTTP.
+// Run the browser worker with the local D1 release in place of HTTP.
 globalThis.Worker = class {
   #thread;
 
   constructor(url) {
     this.#thread = new NodeWorker(`
       const { parentPort, workerData } = require("node:worker_threads");
-      const { createReadStream } = require("node:fs");
-      const { Readable } = require("node:stream");
       const { fileURLToPath, pathToFileURL } = require("node:url");
+      const { openRelease, readBody } = require(workerData.reader);
+      const storage = openRelease(process.env.RANK_DIST);
       globalThis.self = globalThis;
-      globalThis.location = pathToFileURL(workerData);
+      globalThis.location = pathToFileURL(workerData.worker);
       globalThis.postMessage = data => parentPort.postMessage(data);
       globalThis.importScripts = url => { globalThis.initSqlJs = require(fileURLToPath(url)); };
       globalThis.fetch = async url => {
-        const path = fileURLToPath(url);
+        const path = new URL(url).pathname;
         parentPort.postMessage({ fetched: path });
-        return new Response(Readable.toWeb(createReadStream(path)));
+        return new Response(readBody(storage, path));
       };
-      require(workerData);
+      require(workerData.worker);
       parentPort.on("message", data => globalThis.onmessage({ data }));
-    `, { eval: true, workerData: fileURLToPath(url) });
+    `, { eval: true, workerData: { worker: fileURLToPath(url),
+      reader: fileURLToPath(new URL("./d1_release.cjs", import.meta.url)) } });
   }
 
   addEventListener(type, receive) {

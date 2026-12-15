@@ -1,9 +1,21 @@
 // Tests for the site's one college search (site/static/search.js), against the real all-India index.
-//   node check/test_search.js [path to search.json]      (default: site/dist/data/search.json, made by the site build)
-const fs = require("fs"), path = require("path"), assert = require("assert");
+//   node check/test_search.js [path to search.json]      (defaults to the index in the D1 release)
+const fs = require("node:fs"), assert = require("node:assert");
+const { gunzipSync } = require("node:zlib");
+const { openRelease, readBody } = require("./d1_release.cjs");
 const S = require("../site/static/search.js");
-const file = process.argv[2] || path.join(__dirname, "..", "site", "dist", "data", "search.json");
-const doc = JSON.parse(fs.readFileSync(file, "utf8"));
+let payload;
+if (process.argv[2]) {
+  payload = fs.readFileSync(process.argv[2]);
+} else {
+  const db = openRelease();
+  try {
+    payload = gunzipSync(readBody(db, "/data/search.json"));
+  } finally {
+    db.close();
+  }
+}
+const doc = JSON.parse(payload);
 const t0 = Date.now();
 const all = doc.rows.map(r => {
   const e = S.prepare([r[0]].concat(r[5] ? [r[5]] : []), r[1] + " " + doc.states[r[2]], r[4] ? 1 : 0);

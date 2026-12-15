@@ -1,27 +1,13 @@
-"""
-site/build_site.py - build the website from the dataset: plain HTML pages, a sitemap, and files for search and AI
-crawlers. Output goes to site/dist/, ready to upload to Cloudflare Pages.
-
-Use:  python3 site/build_site.py            (about a minute)
-      python3 site/build_site.py --only VIT (quick preview in site/dist-preview/)
-
-Every sentence with a number is generated here from the data, never written by hand, and says the figure was
-reported by the college to NIRF.
-"""
-import argparse
+"""Prepare route data, search indexes, and downloads for a D1 release."""
 import csv
 import hashlib
 import json
-import os
 import re
 import shutil
 import time
 from collections import Counter, defaultdict
-from datetime import date, datetime
+from datetime import date
 from pathlib import Path
-
-from jinja2 import Environment, FileSystemLoader, select_autoescape
-from markupsafe import Markup, escape
 
 import charts as ch
 import context as cx
@@ -29,12 +15,9 @@ import data as d
 import districts
 import explore
 from metrics import compare_metrics, general_metrics, latest_batch, program_metrics, rank_text
+from presentation import SITE, SITE_NAME, change_text, money_str, pct_str
 
-SITE = (os.environ.get("SITE_URL") or "https://nirf-data.pages.dev").rstrip("/")
-SITE_NAME = "Indian College Index"
-TAGLINE = "What colleges reported to the Government of India, in plain words"
 HERE = Path(__file__).resolve().parent
-DIST = HERE / "dist"
 DIRECTORY_FIELDS = ["aishe_name", "district", "aishe_code", "aishe_kind", "website", "year_established",
                     "location", "type", "management", "parent_aishe_code"]   # a row of data/directory/<state>.json
 MIN_COLLEGES_FOR_LIST = 3                      # a metric page needs at least this many colleges
@@ -106,19 +89,6 @@ def footnote(rows):
     return out, notes
 
 
-def filing_links(text, urls):
-    """Link filing references in chart tables while escaping all other text."""
-    result, end = [], 0
-    for match in re.finditer(r"\bNIRF (\d{4})\b", str(text)):
-        result.append(escape(str(text)[end:match.start()]))
-        label = escape(match.group())
-        url = urls.get(int(match.group(1)))
-        result.append(Markup('<a href="{}">{}</a>').format(url, label) if url else label)
-        end = match.end()
-    result.append(escape(str(text)[end:]))
-    return Markup('').join(result)
-
-
 def wide_text(note, kind):
     """Table text for a chart point left empty: 'not reported', a held-back figure's own note ('held:...'), or both
     readings when digits and words disagree."""
@@ -177,41 +147,8 @@ def official_site(text):
     return (scheme or "http://") + host + (rest or "")
 
 
-def pct_str(x):
-    return "" if x is None else f"{x:.0f}%" if x >= 10 or x == 0 else f"{x:.1f}%"
-
-
-def pct_of(a, b):
-    """'68%' for a out of b, or '' when either is missing or text."""
-    ok = isinstance(a, (int, float)) and isinstance(b, (int, float)) and b
-    return pct_str(d.pct(a, b)) if ok else ""
-
-
-def num_str(x):
-    return "" if x is None or isinstance(x, str) else d.indian(x)
-
-
-def money_str(x):
-    return "" if x is None or isinstance(x, str) else d.rupees_words(x)
-
-
-def ratio_str(x):
-    return "" if x is None else f"{x:.1f}"
-
-
-def asset(name):
-    """'/static/site.css?v=1a2b3c4d'. Browsers keep /static/ files for a week (_headers below), so a changed file needs
-    a new address, or a returning visitor gets this build's pages with the old styles and scripts."""
-    return f"/static/{name}?v={hashlib.sha256((HERE / 'static' / name).read_bytes()).hexdigest()[:8]}"
-
 
 # ---------- metrics: one number per filing, for lists and comparisons ----------
-
-def figure_str(kind, v):
-    """One figure as text, by its kind (the same kinds compare.js knows)."""
-    return {"money": money_str, "pct": pct_str, "ratio": ratio_str, "num": num_str,
-            "dec": lambda x: f"{x:.2f}"}[kind](v)
-
 
 def peer_figures(f):
     """{key: (label, kind, value)} of one filing: the figures shown beside other colleges'."""
@@ -227,14 +164,6 @@ def peer_figures(f):
     if f["_faculty"] and f["_tot"].get("total"):
         out["students-per-faculty"] = ("Students per faculty member", "ratio", f["_tot"]["total"] / f["_faculty"])
     return out
-
-
-def change_text(r):
-    """'+37%' or '+6 points'. A change that rounds to nothing is "no change"."""
-    n = round(r["change"])
-    if not n:
-        return "no change"
-    return f"{n:+,}%" if r["unit"] == "percent" else f"{n:+,} point{'s' if abs(n) != 1 else ''}"
 
 
 def context_metrics(ctx):
@@ -260,36 +189,16 @@ def context_metrics(ctx):
 
 # ---------- the build ----------
 
-def score_line(ranked):
-    """Line chart of NIRF's total score by year for one subject (ranked is newest first)."""
-    pts = []
-    for x in reversed(ranked):
-        sc = x["_rank"]["score"]
-        try:
-            pts.append((x["year"], float(sc)))
-        except ValueError:
-            pass
-    return ch.line(pts, "NIRF total score out of 100, by year")
-
-
-class Site:
-    def __init__(self, only=None):
+class SiteContent:
+    def __init__(self, staging, save_page):
+        self.staging = staging
+        self.save_page = save_page
         t = time.time()
         self.fields, self.filings, insts, self.verified = d.load()
         self.insts = insts
         print(f"loaded {len(self.filings)} filings in {time.time() - t:.0f}s")
         self.data_date = date.fromtimestamp((d.DATA / "dataset" / "submissions.csv").stat().st_mtime).isoformat()
-        self.env = Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=select_autoescape(),
-                               trim_blocks=True, lstrip_blocks=True)
-        self.env.filters.update(num=num_str, money=money_str, pct=pct_str, ratio=ratio_str, indian=d.indian,
-                                slug=d.slugify, catname=lambda c: d.CATEGORIES[c][1], filing_links=filing_links)
-        self.env.globals.update(SITE=SITE, SITE_NAME=SITE_NAME, TAGLINE=TAGLINE, CATS=d.CATEGORIES,
-                                program_name=d.program_name, data_date=self.data_date, latest=d.latest,
-                                figure=figure_str, change_text=change_text, rank_text=rank_text,
-                                chart_split=ch.split, asset=asset, score_line=score_line, PARAM_MEANING=d.PARAMETER_MEANING,
-                                pct_of=pct_of,
-                                year_now=datetime.now().year)
-        self.urls = defaultdict(list)       # sitemap group -> [path]
+        self.metric_paths = set()
         ranks = d.rankings()
 
         for f in self.filings.values():     # computed once per filing
@@ -357,7 +266,6 @@ class Site:
         self.peers = cx.Peers(self.filings.values(), peer_figures)
         self.changes = cx.Changes([fs for c in self.colleges.values() for cat in c["cats"]
                                    if (fs := [f for f in c["filings"] if f["category"] == cat])])
-        self.only = only
         self.states = defaultdict(list)
         for c in self.colleges.values():
             if c["state"]:
@@ -365,15 +273,9 @@ class Site:
         self.years = sorted({f["year"] for f in self.filings.values()})
 
     # -- output --
-    def write(self, path, template, group="pages", **ctx):
-        out = DIST / path.lstrip("/")
-        if path.endswith("/"):
-            out = out / "index.html"
-        out.parent.mkdir(parents=True, exist_ok=True)
-        ctx.setdefault("canonical", SITE + path)
-        out.write_text(self.env.get_template(template).render(path=path, **ctx), encoding="utf-8")
-        if group:
-            self.urls[group].append(path)
+    def write(self, path, template, **context):
+        context.setdefault("canonical", SITE + path)
+        self.save_page(path, template, self.data_date, context)
 
     @staticmethod
     def crumbs_ld(crumbs):
@@ -382,12 +284,6 @@ class Site:
 
     # -- pages --
     def build(self):
-        DIST.mkdir(exist_ok=True)
-        for old in DIST.iterdir():           # empty it, but keep the folder (a preview server may be serving it)
-            shutil.rmtree(old) if old.is_dir() else old.unlink()
-        shutil.copytree(HERE / "static", DIST / "static")
-        for f in (HERE / "root").glob("*"):  # files that must sit at the site root (search-engine verification)
-            shutil.copy(f, DIST / f.name)
         slug_of = self.directory_slugs()
         self.affiliated = defaultdict(list)
         for row in districts.read_rows(d.DATA / "aishe_directory.csv"):
@@ -398,20 +294,15 @@ class Site:
                 self.affiliated[row["parent_aishe_code"]].append(row)
         for rows in self.affiliated.values():
             rows.sort(key=lambda r: (r["aishe_name"].lower(), r["aishe_code"]))
-        colleges = [c for c in self.colleges.values() if not self.only or self.only.lower() in c["name"].lower()]
-        for c in colleges:
+        for c in self.colleges.values():
             self.college_page(c)
             for f in c["filings"]:
                 self.filing_page(f)
-        if not self.only:
-            self.rank_data = explore.export(self, DIST / "data" / "rank")
+        self.rank_data = explore.export(self, self.staging / "data" / "rank")
         self.lists()
         self.directory_files()
-        self.static_pages()
-        self.search_files()
-        self.sitemaps()
-        n = sum(1 for _ in DIST.rglob("*") if _.is_file())
-        print(f"{n} files -> {DIST}")
+        self.general_pages()
+        self.college_index()
 
     def merged_batches(self, fs, prog):
         """One row per batch (entry year) across every filing of one category: the most recent filing's figures,
@@ -504,7 +395,7 @@ class Site:
         page_tabs = sections[0]["tabs"] if len(sections) == 1 else self.tabs(has, faq)
         if affiliated and len(sections) > 1:
             page_tabs.append(("affiliated-colleges", "Affiliated colleges"))
-        self.write(c["url"], "college.html", group="colleges", c=c, sections=sections, faq=faq, ld=ld,
+        self.write(c["url"], "college.html", c=c, sections=sections, faq=faq, ld=ld,
                    affiliated=affiliated,
                    tabs=page_tabs,
                    crumbs=self.college_crumbs(c), same_state=same_state, description=desc,
@@ -519,7 +410,7 @@ class Site:
                     ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
                         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
                         for q, a in s["faq"]]})
-                self.write(s["url"], "college_cat.html", group="colleges", c=c, s=s, sections=sections,
+                self.write(s["url"], "college_cat.html", c=c, s=s, sections=sections,
                            affiliated=affiliated,
                            faq=s["faq"], crumbs=crumbs, ld=ld, tabs=s["tabs"],
                            title=f"{c['full']}: {name} placements, salary and data, {s['fs'][-1]['year']}–"
@@ -740,7 +631,7 @@ class Site:
         cat = d.CATEGORIES[f["category"]][1]
         crumbs = self.college_crumbs(c) + [(f"{cat} {f['year']}", f["url"])]
         others = [x for x in c["filings"] if x is not f]
-        self.write(f["url"], "filing.html", group="filings", f=f, c=c, cat=cat, tables=d.tables(f),
+        self.write(f["url"], "filing.html", f=f, c=c, cat=cat, tables=d.tables(f),
                    lists=d.list_tables(f), crumbs=crumbs, others=others, ld=[self.crumbs_ld(crumbs)],
                    title=f"{c['full']}: NIRF {f['year']} {cat} data, every table",
                    description=f"Everything {c['name']} reported to NIRF in its {f['year']} {cat} filing: "
@@ -768,7 +659,7 @@ class Site:
                     pos = f"higher than {share} {r['others']} others"
                     m[r["key"]][3] = f"{m[r['key']][3]}; {pos}" if m[r["key"]][3] else pos
             out["cats"][cat] = dict(name=d.CATEGORIES[cat][1], year=f["year"], url=f["url"], metrics=m)
-        p = DIST / "data" / "college" / f"{c['slug']}.json"
+        p = self.staging / "data" / "college" / f"{c['slug']}.json"
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
@@ -811,31 +702,30 @@ class Site:
             crumbs = [("Home", "/"), (name, f"/{slug}/"), (str(year), base)]
             mlist = sorted(metrics.values(), key=lambda m: (0 if m["key"].rsplit("-", 1)[-1] == main else 1,
                                                             m["label"]))
-            if not self.only:
-                self.write(base, "category_year.html", group="lists", cat=cat, name=name, about=about, year=year,
-                           rows=rows, main=main, metrics=mlist, crumbs=crumbs, ld=[self.crumbs_ld(crumbs)],
-                           years=[y for (c2, y) in by_cy if c2 == cat],
-                           title=f"NIRF {year} {name}: all {len(fs)} colleges' placements and data",
-                           description=f"The {len(fs)} institutions in the NIRF {year} {name} list, with the "
-                                       f"placements, salaries and other figures each one reported.")
-                for m in mlist:
-                    rev = m["kind"] != "ratio"   # students per faculty: lowest first
-                    m["rows"].sort(key=lambda r: r[0], reverse=rev)
-                    mc = crumbs + [(m["label"], f"{base}{m['key']}/")]
-                    caution = PHD_LIST_CAUTION if (cat, m["key"]) == ("Medical", "phd-graduates") and year < 2023 else None
-                    self.write(f"{base}{m['key']}/", "metric.html", caution=caution, group="lists", cat=cat, name=name, year=year,
-                               m=m, crumbs=mc, ld=[self.crumbs_ld(mc)], others=mlist,
-                               title=f"{m['label']}: NIRF {year} {name}, as reported by each college",
-                               description=f"{m['label']} for all {len(m['rows'])} {name} institutions in NIRF "
-                                           f"{year}, from highest to lowest, as each college reported it. "
-                                           f"{m['formula']}.")
-        if self.only:
-            return
+            self.write(base, "category_year.html", cat=cat, name=name, about=about, year=year,
+                       rows=rows, main=main, metrics=mlist, crumbs=crumbs, ld=[self.crumbs_ld(crumbs)],
+                       years=[y for (c2, y) in by_cy if c2 == cat],
+                       title=f"NIRF {year} {name}: all {len(fs)} colleges' placements and data",
+                       description=f"The {len(fs)} institutions in the NIRF {year} {name} list, with the "
+                                   f"placements, salaries and other figures each one reported.")
+            for m in mlist:
+                rev = m["kind"] != "ratio"   # students per faculty: lowest first
+                m["rows"].sort(key=lambda r: r[0], reverse=rev)
+                path = f"{base}{m['key']}/"
+                self.metric_paths.add(path)
+                mc = crumbs + [(m["label"], path)]
+                caution = PHD_LIST_CAUTION if (cat, m["key"]) == ("Medical", "phd-graduates") and year < 2023 else None
+                self.write(path, "metric.html", caution=caution, cat=cat, name=name, year=year,
+                           m=m, crumbs=mc, ld=[self.crumbs_ld(mc)], others=mlist,
+                           title=f"{m['label']}: NIRF {year} {name}, as reported by each college",
+                           description=f"{m['label']} for all {len(m['rows'])} {name} institutions in NIRF "
+                                       f"{year}, from highest to lowest, as each college reported it. "
+                                       f"{m['formula']}.")
         for cat, years in cat_years.items():
             slug, name, about = d.CATEGORIES[cat]
             crumbs = [("Home", "/"), (name, f"/{slug}/")]
             latest = max(years)
-            self.write(f"/{slug}/", "category.html", group="lists", cat=cat, name=name, about=about,
+            self.write(f"/{slug}/", "category.html", cat=cat, name=name, about=about,
                        years=sorted(years, reverse=True), crumbs=crumbs, ld=[self.crumbs_ld(crumbs)],
                        count={y: len(by_cy[(cat, y)]) for y in years},
                        title=f"NIRF {name} data for every year, {min(years)}–{latest}",
@@ -843,9 +733,7 @@ class Site:
                                    f"with the figures each reported: {about}.")
         self.cat_years = cat_years
 
-    def static_pages(self):
-        if self.only:
-            return
+    def general_pages(self):
         cats = [(c, d.CATEGORIES[c], max(self.cat_years[c])) for c in d.CATEGORY_ORDER if c in self.cat_years]
         n_values = sum(self.verified.values()) - self.verified.get("no value", 0)
         year_range = f"{self.years[0]}–{self.years[-1]}"
@@ -866,7 +754,7 @@ class Site:
                                f"{self.years[0]}–{self.years[-1]}.", **common)
         az = sorted(self.colleges.values(), key=lambda c: c["name"].lower())
         crumbs = [("Home", "/"), ("Search", "/colleges/")]
-        self.write("/colleges/", "colleges.html", group="lists", cs=az, states=self.dir_index, types=self.type_names,
+        self.write("/colleges/", "colleges.html", cs=az, states=self.dir_index, types=self.type_names,
                    nirf_type=self.nirf_type, n_all=self.n_everyone,
                    subjects=[(d.CATEGORIES[c][0], d.CATEGORIES[c][1]) for c in d.CATEGORY_ORDER if c in self.cat_years],
                    college_subjects={c["slug"]: [d.CATEGORIES[k][0] for k in c["cats"]] for c in az}, crumbs=crumbs, ld=[self.crumbs_ld(crumbs)],
@@ -880,12 +768,12 @@ class Site:
             ("/compare/", "compare.html", "Compare colleges", "Compare up to four colleges side by side."),
         ]:
             crumbs = [("Home", "/"), (title, path)]
-            self.write(path, tpl, group="pages", crumbs=crumbs, ld=[self.crumbs_ld(crumbs)], title=title,
+            self.write(path, tpl, crumbs=crumbs, ld=[self.crumbs_ld(crumbs)], title=title,
                        description=desc, **common)
         self.download_page(common)
         self.map_page(common)
         self.rank_page()
-        self.write("/404.html", "404.html", group=None, title="Page not found", description="", **common)
+        self.write("/404.html", "404.html", title="Page not found", description="", **common)
 
     def download_page(self, common):
         files = [
@@ -896,7 +784,7 @@ class Site:
             ("submissions.csv", "Filing index (CSV)"),
         ]
         spreadsheets = [(f"wide_{year}.csv", str(year)) for year in self.years]
-        output = DIST / "download"
+        output = self.staging / "download"
         output.mkdir(exist_ok=True)
         for filename, _ in files + spreadsheets:
             shutil.copyfile(d.DATA / "dataset" / filename, output / filename)
@@ -923,7 +811,7 @@ class Site:
         for cat, figure, label in fallback_metrics:
             for year in sorted(self.cat_years.get(cat, []), reverse=True):
                 url = f"/{d.CATEGORIES[cat][0]}/{year}/{figure}/"
-                if (DIST / url.lstrip("/") / "index.html").is_file():
+                if url in self.metric_paths:
                     fallbacks.append((label, url))
                     break
         crumbs = [("Home", "/"), ("Rank", "/rank/")]
@@ -957,85 +845,52 @@ class Site:
                 placed.add(c["slug"])
                 college_point(c, c["state"], pin["district"] or c["inst"].get("district", ""),
                               pin["precision"], [pin["lon"], pin["lat"]])
-        if not self.only:
-            lookup = districts.load_lookup()
-            slug_of = self.directory_slugs()
-            by_slug = {c["slug"]: c for c in self.colleges.values()}
-            groups, missing = Counter(), 0
-            for r in districts.read_rows(d.DATA / "aishe_directory.csv"):
-                slug = slug_of.get(r["aishe_code"])
-                if slug in placed:
-                    continue
-                state, district = r["state"], r["district"]
-                if not (centre := lookup.get(districts.district_key(state, district))):
-                    missing += 1
-                elif slug:
-                    college_point(by_slug[slug], state, district, "district", centre)
-                    placed.add(slug)
-                else:
-                    groups[state, district] += 1
-            if missing:
-                print(f"Map: {missing:,} institutions have no district location in the API or cache.")
-            for (state, district), count in sorted(groups.items()):
-                point(dict(s=state, d=district, p="district", w=count, k=""),
-                      lookup[districts.district_key(state, district)])
+        lookup = districts.load_lookup()
+        slug_of = self.directory_slugs()
+        by_slug = {c["slug"]: c for c in self.colleges.values()}
+        groups, missing = Counter(), 0
+        for r in districts.read_rows(d.DATA / "aishe_directory.csv"):
+            slug = slug_of.get(r["aishe_code"])
+            if slug in placed:
+                continue
+            state, district = r["state"], r["district"]
+            if not (centre := lookup.get(districts.district_key(state, district))):
+                missing += 1
+            elif slug:
+                college_point(by_slug[slug], state, district, "district", centre)
+                placed.add(slug)
+            else:
+                groups[state, district] += 1
+        if missing:
+            print(f"Map: {missing:,} institutions have no district location in the API or cache.")
+        for (state, district), count in sorted(groups.items()):
+            point(dict(s=state, d=district, p="district", w=count, k=""),
+                  lookup[districts.district_key(state, district)])
         return features, n
 
     def map_page(self, common):
         features, n = self.map_features()
-        (DIST / "data").mkdir(exist_ok=True)
+        (self.staging / "data").mkdir(exist_ok=True)
         payload = json.dumps({"type": "FeatureCollection", "features": features}, ensure_ascii=False, separators=(",", ":"))
-        (DIST / "data" / "map.geojson").write_text(payload, encoding="utf-8")
+        (self.staging / "data" / "map.geojson").write_text(payload, encoding="utf-8")
         crumbs = [("Home", "/"), ("Map", "/map/")]
-        self.write("/map/", "map.html", group="pages", crumbs=crumbs, ld=[self.crumbs_ld(crumbs)],
+        self.write("/map/", "map.html", crumbs=crumbs, ld=[self.crumbs_ld(crumbs)],
                    title="Map of colleges", n_points=n.total(), n=n,
                    map_data=f"/data/map.geojson?v={hashlib.sha256(payload.encode()).hexdigest()[:8]}",
                    search_data=getattr(self, "directory_search_data", ""),
                    description=f"Explore {d.indian(n.total())} Indian colleges, universities and standalone institutions on a map.",
                    **common)
 
-    def search_files(self):
+    def college_index(self):
         idx = [[c["name"], c["city"], c["state"], c["url"], c["slug"]]
                for c in sorted(self.colleges.values(), key=lambda c: c["name"].lower())]
-        (DIST / "data").mkdir(exist_ok=True)
-        (DIST / "data" / "colleges.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")),
+        (self.staging / "data").mkdir(exist_ok=True)
+        (self.staging / "data" / "colleges.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")),
                                                      encoding="utf-8")
-        if self.only:
-            return
-        (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /compare/?\n\n"
-                                         f"Sitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
-        lines = [f"# {SITE_NAME}", "",
-                 f"> {TAGLINE}. Figures that {len(self.colleges)} Indian colleges and universities reported to NIRF "
-                 f"(National Institutional Ranking Framework, Ministry of Education) in {self.years[0]}–"
-                 f"{self.years[-1]}: placements, median salaries, students, Ph.D, spending and research. Every "
-                 "figure was read from the college's own NIRF PDF and checked a second, independent way.", "",
-                 "Figures are as reported by each college; they are not audited. Placement figures are per batch: "
-                 "a batch is the students who joined in one year.", "",
-                 "## Key pages", "",
-                 f"- [All colleges A–Z]({SITE}/colleges/)",
-                 f"- [Map of colleges]({SITE}/map/)",
-                 f"- [How to read the figures]({SITE}/how-to-read/)",
-                 f"- [How the data was checked]({SITE}/methodology/)",
-                 f"- [Download the full dataset]({SITE}/download/)", "", "## Categories", ""]
-        for c in d.CATEGORY_ORDER:
-            if c in self.cat_years:
-                slug, name, about = d.CATEGORIES[c]
-                lines.append(f"- [{name}]({SITE}/{slug}/): {about}")
-        (DIST / "llms.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-        (DIST / "_headers").write_text("/static/*\n  Cache-Control: public, max-age=604800\n"
-                                       "/data/college/*\n  Cache-Control: public, max-age=86400\n"
-                                       "/data/colleges.json\n  Cache-Control: public, max-age=86400\n"
-                                       "/data/search.json\n  Cache-Control: public, max-age=86400\n"
-                                       "/data/directory/*\n  Cache-Control: public, max-age=86400\n"
-                                       "/data/map.geojson\n  Cache-Control: public, max-age=86400\n"
-                                       "/data/rank/*\n  Cache-Control: public, max-age=31536000, immutable\n",
-                                       encoding="utf-8")
 
     def directory_files(self):
         """data/directory/<state>.json: every institution in the AISHE directory, one file per state. Rows AISHE and
         NIRF both list carry the slug of their NIRF college page (the last column), so the Directory can link to it."""
-        if self.only:
-            return
         slug_of = self.directory_slugs()
         by_state, parents, state_of = defaultdict(list), {}, {}
         university_codes = {c["inst"].get("aishe_code") for c in self.colleges.values()
@@ -1063,7 +918,7 @@ class Site:
                 home = state_of.get(r["parent_aishe_code"])
                 if home and home != state:
                     elsewhere[home][r["parent_aishe_code"]].append(r)
-        out = DIST / "data" / "directory"
+        out = self.staging / "data" / "directory"
         out.mkdir(parents=True, exist_ok=True)
         fields = DIRECTORY_FIELDS
         index, linked = [], 0
@@ -1112,50 +967,10 @@ class Site:
         print(f"directory: {sum(i[2] for i in index)} institutions in {len(index)} states, {linked} with a NIRF page")
         self.dir_index = index
         self.n_everyone = sum(i[2] for i in index)
-        self.directory_pages(index)
+        self.directory_page()
 
-    def directory_pages(self, index):
-        """/directory/view/: one entry, filled in by script from its state's file. Not in the sitemap, marked noindex.
-        The lists of institutions are on the search page."""
+    def directory_page(self):
+        """Load one directory entry from its state data."""
         crumbs = [("Home", "/"), ("Search", "/colleges/")]
-        self.write("/directory/view/", "directory_view.html", group=None, crumbs=crumbs,
+        self.write("/directory/view/", "directory_view.html", crumbs=crumbs,
                    title="Directory entry", description="One institution from the AISHE directory.")
-
-    def sitemaps(self):
-        if self.only:
-            return
-        parts = []
-        for group, paths in self.urls.items():
-            for i in range(0, len(paths), 40000):
-                name = f"sitemap-{group}-{i // 40000 + 1}.xml"
-                body = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{self.data_date}</lastmod></url>\n"
-                               for p in paths[i:i + 40000])
-                (DIST / name).write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
-                                         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                         f"{body}</urlset>\n", encoding="utf-8")
-                parts.append(name)
-        body = "".join(f"<sitemap><loc>{SITE}/{n}</loc><lastmod>{self.data_date}</lastmod></sitemap>\n" for n in parts)
-        (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
-                                          '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                          f"{body}</sitemapindex>\n", encoding="utf-8")
-
-
-def main():
-    global DIST
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--only", help="build only colleges whose name contains this text (quick preview)")
-    args = ap.parse_args()
-    if args.only:
-        DIST = HERE / "dist-preview"
-    t = time.time()
-    Site(args.only).build()
-    if d.UNMATCHED:
-        print(f"WARNING: {sum(d.UNMATCHED.values())} spending values with an item label no rule in data.SPEND "
-              f"matches (left out of charts):")
-        for (kind, item), n in d.UNMATCHED.most_common():
-            print(f"  {n:6}  {kind}: {item[:110]}")
-    print(f"done in {time.time() - t:.0f}s")
-
-
-if __name__ == "__main__":
-    main()
