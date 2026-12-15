@@ -6,6 +6,6 @@
 <li>NIRF ID{{ "s" if c.nirf_ids|length > 1 }}: {{ c.nirf_ids | join(", ") }}{% if c.nirf_ids|length > 1 %} (the same institution filed under more than one ID){% endif %}</li>
 {% set nf = c.filings | selectattr("_naac") | first %}
 {% if nf %}<li>NAAC accreditation (as listed in its NIRF {{ nf.year }} filing): {% if nf._naac.cgpa is number and nf._naac.cgpa <= 4 %}CGPA {{ "%.2f" | format(nf._naac.cgpa) }}{% elif nf._naac.cgpa %}score {{ nf._naac.cgpa }}{% endif %}, valid {{ nf._naac.valid_from }} to {{ nf._naac.valid_upto }}</li>{% endif %}
-{% if c.inst.aishe_code %}<li>AISHE code: {{ c.inst.aishe_code }}</li>{% endif %}
+{% if c.inst.aishe_code %}<li>AISHE code: {{ c.inst.aishe_code }}{% if c.inst.state %} · <a href="/directory/view/?s={{ c.inst.state | slug }}&amp;c={{ c.inst.aishe_code }}">See its Directory entry</a>{% endif %}</li>{% endif %}
 </ul>
 </div>

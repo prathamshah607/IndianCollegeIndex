@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block head %}<meta name="robots" content="noindex, follow">
+<link rel="stylesheet" href="{{ asset('directory.css') }}">{% endblock %}
+{% block main %}
+<div id="entry"><p class="muted">Loading…</p></div>
+<noscript><p class="note">This page needs JavaScript. Without it, see the <a href="/directory/">Directory</a>.</p></noscript>
+<script src="{{ asset('directory-view.js') }}" defer></script>
+{% endblock %}

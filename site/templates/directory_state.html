@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block head %}<meta name="robots" content="noindex, follow">
+<link rel="stylesheet" href="{{ asset('directory.css') }}">{% endblock %}
+{% block main %}
+<h1>Colleges in {{ state }}</h1>
+<p>{{ n | indian }} institutions in the AISHE directory{% if n_nirf %}, {{ n_nirf | indian }} of them with NIRF figures{% endif %}.
+Search by name, or pick a district.</p>
+<form class="dir-form" onsubmit="return false" role="search">
+  <input id="q" type="search" placeholder="College name" aria-label="Search by college name" autocomplete="off">
+  <select id="district" aria-label="District"><option value="">All districts</option></select>
+</form>
+<p id="dir-status" class="muted" aria-live="polite">Loading the list…</p>
+<ul class="links cols" id="dir-list"></ul>
+<p><button type="button" id="dir-more" class="dir-more" hidden>Show more</button></p>
+<noscript><p class="note">This list needs JavaScript. Without it, see the <a href="/colleges/">colleges with NIRF figures</a>.</p></noscript>
+<p class="source">Source: the AISHE directory (Ministry of Education), shown as listed. We have not corrected or checked
+it. Names are as AISHE writes them.</p>
+<script src="{{ asset('directory.js') }}" data-file="/data/directory/{{ slug }}.json" data-state="{{ slug }}" defer></script>
+{% endblock %}

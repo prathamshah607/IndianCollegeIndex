@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block head %}<meta name="robots" content="noindex, follow">{% endblock %}
+{% block main %}
+<h1>Directory of all colleges</h1>
+<p>{{ n_total | indian }} colleges, universities and other institutions in India, from the government's AISHE
+(All India Survey on Higher Education) list. Pick a state to find one.</p>
+<p>Most of them have no NIRF figures. Where we do have NIRF figures for an institution, its entry says so and links
+to its page.</p>
+<ul class="links cols">
+{% for state, slug, n, n_nirf in states %}<li><a href="/directory/{{ slug }}/"><b>{{ state }}</b><small>{{ n | indian }} institutions{% if n_nirf %} · {{ n_nirf | indian }} with NIRF figures{% endif %}</small></a></li>{% endfor %}
+</ul>
+<p class="source">Source: the AISHE directory (Ministry of Education), shown as listed. We have not corrected or checked
+it, so names, districts and websites may contain mistakes.</p>
+{% endblock %}

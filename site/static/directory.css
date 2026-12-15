@@ -1,0 +1,24 @@
+/* Directory pages: the search box, district picker and the "NIRF" tag. Phone layout first. */
+.dir-form { display: flex; flex-direction: column; gap: .5rem; padding: .2rem 0 .6rem; }
+.dir-form input, .dir-form select {
+  font: inherit; min-height: var(--tap); padding: .4rem .6rem; border: 1px solid #999; border-radius: 6px; background: #fff;
+}
+.dir-more { font: inherit; min-height: var(--tap); padding: .4rem 1.2rem; border: 1px solid var(--accent);
+  border-radius: 6px; background: #fff; color: var(--accent); cursor: pointer; }
+.dir-tag { display: inline-block; margin-left: .4rem; padding: 0 .5rem; border-radius: 10px; font-size: .8rem;
+  background: var(--good-bg); color: #1d5a1d; border: 1px solid #b9d4b4; }
+@media (min-width: 760px) {
+  .dir-form { flex-direction: row; max-width: 40rem; }
+  .dir-form input { flex: 2; }
+  .dir-form select { flex: 1; }
+}
+.dir-facts { margin: .6rem 0 1rem; }
+.dir-facts dt { font-size: .85rem; color: var(--muted); margin-top: .7rem; }
+.dir-facts dd { margin: 0; overflow-wrap: anywhere; }
+.dir-go { display: block; padding: .8rem 1rem; min-height: var(--tap); border-radius: 6px; background: var(--accent);
+  color: #fff; text-decoration: none; font-weight: 600; }
+@media (min-width: 760px) {
+  .dir-facts { display: grid; grid-template-columns: 11rem 1fr; gap: .5rem 1rem; max-width: 44rem; }
+  .dir-facts dt { margin: 0; }
+  .dir-go { display: inline-block; }
+}
