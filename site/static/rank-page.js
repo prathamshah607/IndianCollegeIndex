@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  let MAX_FIGURES = 5;
 
   const app = document.getElementById("rank-app");
   const byId = id => document.getElementById(`rank-${id}`);
@@ -8,18 +9,16 @@
   const number = new Intl.NumberFormat("en-IN");
   const groupOrder = ["Placements", "Students", "Teachers", "Spending", "Research", "Hospital", "Innovation", "Sustainability", "NIRF rank"];
   const presets = [
-    { label: "Library spending in Maharashtra", figure: "library_spend", state: "Maharashtra" },
-    { label: "IIT B.Tech median salary", figure: "median_salary_ug4", category: "Engineering", group: "IIT" },
-    { label: "IIM students per teacher", figure: "students_per_faculty", category: "Management", group: "IIM" },
-    { label: "Hospital beds in Medical", figure: "hospital_beds", category: "Medical" },
-    { label: "Patents granted in Innovation", figure: "patents_granted", category: "Innovation" },
-    { label: "Share of women in Engineering", figure: "women", category: "Engineering" },
-    { label: "Research money per teacher", figure: "research_per_teacher" },
-    { label: "NIRF score in Engineering", figure: "nirf_score", category: "Engineering" },
-    { label: "B.Tech salary for four colleges", figure: "median_salary_ug4", category: "Engineering",
+    { label: "Library spending in Maharashtra", figures: ["library_spend"], state: "Maharashtra" },
+    { label: "IIT salary and students per teacher", figures: ["median_salary_ug4", "students_per_faculty:low"],
+      category: "Engineering", group: "IIT" },
+    { label: "Engineering salary, teachers and research money", category: "Engineering",
+      figures: ["median_salary_ug4", "students_per_faculty:low", "research_per_teacher"] },
+    { label: "Medical: hospital beds and students per teacher", figures: ["hospital_beds", "students_per_faculty:low"],
+      category: "Medical" },
+    { label: "IIM students per teacher", figures: ["students_per_faculty:low"], category: "Management", group: "IIM" },
+    { label: "B.Tech salary at four colleges", figures: ["median_salary_ug4"], category: "Engineering",
       colleges: ["U-0490", "C-7252", "U-0473", "C-33777"] },
-    { label: "University research funding", figure: "research_funding", category: "University" },
-    { label: "Engineering Ph.D graduates", figure: "phd_graduates", category: "Engineering" },
   ];
 
   function element(tag, text, className) {
@@ -107,7 +106,7 @@
       chips.replaceChildren(...ordered.map(entry => {
         const chip = element("li");
         const label = element("span", entry.label);
-        const remove = element("button", "×");
+        const remove = element("button", "Remove");
         remove.type = "button";
         remove.setAttribute("aria-label", `Remove ${entry.label}`);
         remove.addEventListener("click", () => {
@@ -125,7 +124,7 @@
 
     function add(entry) {
       if (selected.size >= 50) {
-        status.textContent = "You can pick up to 50 colleges or groups.";
+        status.textContent = "You can choose up to 50 colleges or groups.";
         close();
         return;
       }
@@ -165,7 +164,7 @@
       list.hidden = !suggestions.length;
       input.removeAttribute("aria-activedescendant");
       input.setAttribute("aria-expanded", String(!list.hidden));
-      status.textContent = suggestions.length ? "" : "No colleges or groups match that name.";
+      status.textContent = suggestions.length ? "" : "No college or group matches that name.";
     }
 
     input.addEventListener("input", search);
@@ -215,110 +214,107 @@
     };
   }
 
-  function extraColumns(figures) {
-    const box = byId("extra-columns"), add = byId("add-column");
-    const options = figures.map(figure => ({ key: figure.figure, label: figure.label, group: figure.group_name }));
-    function append(value = "", focus = false) {
-      if (box.children.length >= 3) return;
-      const row = element("div", undefined, "rank-extra-field");
-      const select = element("select");
-      select.setAttribute("aria-label", "Extra figure");
-      select.append(new Option("Choose a figure", ""));
-      groupedOptions(select, options);
-      select.value = value;
-      const remove = element("button", "×");
-      remove.type = "button";
-      remove.setAttribute("aria-label", "Remove extra column");
-      remove.addEventListener("click", () => {
-        row.remove();
-        add.hidden = false;
-        add.focus();
-      });
-      row.append(select, remove);
-      box.append(row);
-      add.hidden = box.children.length >= 3;
-      if (focus) select.focus();
+  const orderLabel = order => (order === "low" ? "Lowest first" : "Highest first");
+
+  // One row per figure: the figure, its programme when it has one, and which end to start from.
+  function figureRows(families, figures) {
+    const box = byId("figures"), add = byId("add-figure");
+    const rows = [];
+    const options = [...families.values()];
+    let onChange = () => {};
+
+    function resolved(row) {
+      const family = families.get(row.family.value);
+      return family.options.get(row.programme.value) || family.options.get("");
     }
-    function clear() { box.replaceChildren(); add.hidden = false; }
-    add.addEventListener("click", () => append("", true));
+
+    function fillProgrammes(row, preferred = "") {
+      const family = families.get(row.family.value);
+      const keys = [...family.options.keys()].filter(Boolean).sort(programmeOrder);
+      row.programmeField.hidden = !keys.length;
+      row.programme.replaceChildren(...keys.map(key => new Option(programmeLabel(key), key)));
+      row.manual = keys.includes(preferred);
+      if (row.manual) row.programme.value = preferred;
+      row.order.value = resolved(row).default_order;
+    }
+
+    function labelled(text, control) {
+      const label = element("label", text);
+      label.append(control);
+      return label;
+    }
+
+    function renumber() {
+      rows.forEach((row, index) => {
+        row.family.setAttribute("aria-label", `Figure ${index + 1}`);
+        row.remove.setAttribute("aria-label", `Remove figure ${index + 1}`);
+        row.remove.hidden = rows.length === 1;
+      });
+      add.hidden = rows.length >= MAX_FIGURES;
+      byId("method-field").hidden = rows.length < 2;
+    }
+
+    function append(spec = { family: "students" }, focus = false) {
+      if (rows.length >= MAX_FIGURES) return;
+      const row = { manual: false };
+      const wrap = element("div", undefined, "rank-figure");
+      row.family = element("select");
+      row.family.name = "figure";
+      groupedOptions(row.family, options);
+      row.programme = element("select");
+      row.order = element("select");
+      row.order.append(new Option("Highest first", "high"), new Option("Lowest first", "low"));
+      row.remove = element("button", "Remove", "rank-link");
+      row.remove.type = "button";
+      row.programmeField = labelled("Programme", row.programme);
+      row.programmeField.hidden = true;
+      row.familyField = labelled("Figure", row.family);
+      wrap.append(row.familyField, row.programmeField, labelled("Start with", row.order), row.remove);
+      row.el = wrap;
+      row.family.value = families.has(spec.family) ? spec.family : "students";
+      fillProgrammes(row, spec.programme || "");
+      if (spec.order) row.order.value = spec.order;
+      row.family.addEventListener("change", () => { fillProgrammes(row); onChange(); });
+      row.programme.addEventListener("change", () => { row.manual = true; });
+      row.remove.addEventListener("click", () => {
+        const index = rows.indexOf(row);
+        rows.splice(index, 1);
+        wrap.remove();
+        renumber();
+        (rows[Math.min(index, rows.length - 1)].family).focus();
+      });
+      rows.push(row);
+      box.append(wrap);
+      renumber();
+      if (focus) row.family.focus();
+    }
+
+    add.addEventListener("click", () => append(undefined, true));
     return {
-      selected: () => [...new Set(Array.from(box.querySelectorAll("select"), select => select.value).filter(Boolean))],
-      clear,
-      restore(keys) {
-        clear();
-        for (const key of keys) if (options.some(option => option.key === key)) append(key);
+      onChange: fn => { onChange = fn; },
+      set(list) {
+        for (const row of rows) row.el.remove();
+        rows.length = 0;
+        for (const entry of list.length ? list : [{ family: "students" }]) append(entry);
       },
+      // A figure with programmes starts on the programme most colleges in the selection reported.
+      choose(reported) {
+        for (const row of rows) {
+          if (row.programmeField.hidden || row.manual) continue;
+          const family = families.get(row.family.value);
+          const match = reported.find(item => family.options.has(item.programme));
+          if (match) row.programme.value = match.programme;
+        }
+      },
+      needsProgrammes: () => rows.some(row => !row.programmeField.hidden && !row.manual),
+      values: () => rows.map(row => ({ figure: resolved(row).figure, order: row.order.value })),
     };
   }
 
-  function renderTable(rows, figure, extras, filters, sort) {
-    const columns = [
-      { key: "position", title: "Position", kind: "position" },
-      { key: "college", title: "College", kind: "college" },
-      { key: figure.figure, title: figure.label, kind: "figure", unit: figure.unit },
-      ...extras.map(extra => ({ key: extra.figure, title: extra.label, kind: "extra", unit: extra.unit })),
-      { key: "period", title: "Period", kind: "period" },
-      { key: "category", title: "Filing", kind: "filing" },
-      { key: "pdf_url", title: "Source", kind: "source" },
-    ];
-    const header = element("tr");
-    header.setAttribute("role", "row");
-    const sorted = filters.sortBy || figure.figure;
-    const direction = filters.sortBy ? filters.sortOrder : filters.order;
-    for (const column of columns) {
-      const cell = element("th", undefined, `rank-col-${column.kind}`);
-      cell.scope = "col";
-      cell.setAttribute("role", "columnheader");
-      if (column.kind === "source") {
-        cell.textContent = column.title;
-      } else {
-        const button = element("button", column.title, "rank-sort");
-        button.type = "button";
-        button.addEventListener("click", () => sort(column.key));
-        if (column.key === sorted) cell.setAttribute("aria-sort", direction === "low" ? "ascending" : "descending");
-        cell.append(button);
-      }
-      header.append(cell);
-    }
-    byId("head").replaceChildren(header);
-    byId("rows").replaceChildren(...rows.map(row => {
-      const tr = element("tr");
-      tr.setAttribute("role", "row");
-      for (const column of columns) {
-        const cell = element("td", undefined, `rank-col-${column.kind}`);
-        cell.setAttribute("role", "cell");
-        cell.dataset.label = column.title;
-        if (column.kind === "college") {
-          const name = link(row.college, row.page_url);
-          name.classList.add("rank-college-link");
-          cell.append(name);
-          if (row.city) cell.append(element("small", row.city));
-        } else if (column.kind === "filing") {
-          cell.append(link(`${row.category_name} ${row.ranking_year}`, row.filing_url));
-        } else if (column.kind === "source") {
-          const pdf = link("Source PDF", row.pdf_url);
-          pdf.setAttribute("aria-label", `Source PDF for ${row.college}`);
-          cell.append(pdf);
-        } else {
-          cell.textContent = column.unit ? CollegeFormat.show(column.unit, row[column.key]) : row[column.key];
-        }
-        tr.append(cell);
-      }
-      return tr;
-    }));
-  }
-
-  function renderMissing(rows) {
-    byId("missing").hidden = !rows.length;
-    byId("missing").open = false;
-    const count = number.format(rows.length);
-    byId("missing-title").textContent = `${count} ${rows.length === 1 ? "college" : "colleges"} in this selection did not report this figure`;
-    byId("missing-list").replaceChildren(...rows.map(row => {
-      const item = element("li");
-      item.append(link(row.name, row.page_url), element("span", row.reason === "no_filing"
-        ? "No filing for the selected category and year." : "This figure is missing from the eligible filing."));
-      return item;
-    }));
+  function fromSpec(figures, text) {
+    const [key, order] = text.split(":");
+    const figure = figures.get(key);
+    return { family: familyKey(figure), programme: figure.programme || "", order: order || figure.default_order };
   }
 
   async function start() {
@@ -326,6 +322,7 @@
     const [query, sqlPage] = await Promise.all([import(app.dataset.queryUrl), import(app.dataset.sqlUrl)]);
     const { RankDatabase, RankUnavailableError, programmeQuery, rankQueries, namedRows, readCatalogue,
             readRankLink, rankLink, tableColumnsQuery } = query;
+    MAX_FIGURES = query.MAX_FIGURES;
     const unavailable = error => updateStatus(error.message || "The ranking data couldn’t load.", true);
     const db = new RankDatabase({
       databaseUrl: app.dataset.databaseUrl, workerUrl: app.dataset.workerUrl,
@@ -341,49 +338,31 @@
       if (!families.has(key)) families.set(key, { key, label, group: figure.group_name, options: new Map() });
       families.get(key).options.set(figure.programme || "", figure);
     }
-    groupedOptions(controls.figure, [...families.values()]);
-    const picker = collegePicker(catalogue, () => updateProgrammes().catch(handleQueryError));
-    const extras = extraColumns(catalogue.figures);
+    const picker = collegePicker(catalogue, () => refreshProgrammes().catch(handleQueryError));
+    const rows = figureRows(families, figures);
     const years = catalogue.years.map(row => row.ranking_year);
-    setOptions(controls.category, "Any category: one row per college", catalogue.categories.map(row => [row.category, row.category_name]));
-    controls.year.replaceChildren(...years.map(year => new Option(`NIRF ${year}`, year)), new Option("Each college’s most recent filing", "recent"));
+    setOptions(controls.category, "Any category", catalogue.categories.map(row => [row.category, row.category_name]));
+    controls.year.replaceChildren(...years.map(year => new Option(`NIRF ${year}`, year)), new Option("Each college’s latest filing", "recent"));
     const states = [...new Set(catalogue.colleges.map(row => row.state).filter(Boolean))].sort();
-    setOptions(controls.state, "All", states.map(state => [state, state]));
-    setOptions(controls.group, "All", Array.from(picker.groups.keys(), name => [name, name]));
+    setOptions(controls.state, "All states", states.map(state => [state, state]));
     const editor = sqlPage.setupSqlEditor({
       byId, figures: catalogue.figures, year: years[0],
       readTables: async tables => namedRows(await db.query(tableColumnsQuery(tables), { maxRows: Infinity })),
       run: sql => showSql(sql),
     });
 
-    let manualProgramme = false, programmeUpdate = 0, request = 0, lastFilters, downloadUrl, shareUrl;
+    let request = 0, programmeUpdate = 0, current, downloadUrl;
 
     function scope() {
       return { ...picker.selection(), state: controls.state.value, category: controls.category.value,
-               year: controls.year.value, group: controls.group.value, management: controls.management.value,
-               name: controls.name.value.trim() };
+               year: controls.year.value, management: controls.management.value };
     }
 
-    function chooseFigure(key, programme = "") {
-      programmeUpdate += 1;
-      const family = families.get(key);
-      controls.figure.value = key;
-      const options = [...family.options.keys()].filter(Boolean).sort(programmeOrder);
-      byId("programme-field").hidden = !options.length;
-      controls.programme.replaceChildren(...options.map(value => new Option(programmeLabel(value), value)));
-      manualProgramme = options.includes(programme);
-      if (manualProgramme) controls.programme.value = programme;
-      controls.order.value = family.options.get(controls.programme.value).default_order;
-    }
-
-    async function updateProgrammes(filters = scope()) {
-      const family = families.get(controls.figure.value);
+    async function refreshProgrammes(colleges = scope()) {
+      if (!rows.needsProgrammes()) return;
       const version = ++programmeUpdate;
-      if (byId("programme-field").hidden || manualProgramme) return;
-      const reported = namedRows(await db.query(programmeQuery(filters)));
-      if (version !== programmeUpdate || manualProgramme) return;
-      const match = reported.find(row => family.options.has(row.programme));
-      if (match) controls.programme.value = match.programme;
+      const reported = namedRows(await db.query(programmeQuery(colleges)));
+      if (version === programmeUpdate) rows.choose(reported);
     }
 
     function handleQueryError(error) {
@@ -391,7 +370,7 @@
       else byId("progress").textContent = error.message;
     }
 
-    function shareResult(result, state, historyMode, fileName) {
+    function publish(result, state, historyMode, fileName) {
       if (downloadUrl) URL.revokeObjectURL(downloadUrl);
       downloadUrl = URL.createObjectURL(result.file);
       const download = byId("csv");
@@ -405,87 +384,163 @@
         if (historyMode === "replace") history.replaceState(null, "", url);
         else history.pushState(null, "", url);
       }
-      shareUrl = url.href;
-      byId("share").disabled = false;
-      byId("share-url").hidden = true;
-      byId("share-status").textContent = "";
     }
 
-    byId("share").addEventListener("click", async () => {
-      if (!shareUrl) return;
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        byId("share-url").hidden = true;
-        byId("share-status").textContent = "Link copied.";
-      } catch {
-        const input = byId("share-url");
-        input.value = shareUrl;
-        input.hidden = false;
-        input.focus();
-        input.select();
-        byId("share-status").textContent = "Copy this link to share the results.";
-      }
-    });
+    // ---- the table: position, college, then each figure with its value and the college's position on it ----
 
-    function sort(key) {
-      if (!lastFilters) return;
-      const filters = { ...lastFilters };
-      if (key === filters.figure) {
-        filters.order = filters.order === "high" ? "low" : "high";
-        if (families.get(controls.figure.value).options.get(controls.programme.value)?.figure === key) {
-          controls.order.value = filters.order;
+    function sortedRows() {
+      const { rows: all, sortKey, sortDirection } = current;
+      if (!sortKey) return all;
+      const sign = sortDirection === "desc" ? -1 : 1;
+      const value = row => row[sortKey];
+      return [...all].sort((left, right) => {
+        const a = value(left), b = value(right);
+        if (a === b) return left.position - right.position;
+        if (a === null || a === undefined) return 1;
+        if (b === null || b === undefined) return -1;
+        return (typeof a === "string" ? a.localeCompare(b) : a - b) * sign;
+      });
+    }
+
+    function sortBy(key) {
+      current.sortDirection = current.sortKey === key && current.sortDirection === "asc" ? "desc" : "asc";
+      current.sortKey = key === "position" ? "" : key;
+      if (key === "position") current.sortDirection = "asc";
+      renderTable();
+    }
+
+    function renderTable() {
+      const { figs, multi, averaged, sortKey, sortDirection } = current;
+      const columns = [
+        { key: "position", title: "Position", kind: "position" },
+        { key: "college", title: "College", kind: "college" },
+        ...(averaged ? [{ key: "average_position", title: "Average position", kind: "average" }] : []),
+        ...figs.map(item => ({ key: `${item.figure.figure}_position`, title: item.figure.label, kind: "figure", item })),
+      ];
+      const header = element("tr");
+      for (const column of columns) {
+        const cell = element("th", undefined, `rank-col-${column.kind}`);
+        cell.scope = "col";
+        const active = column.key === (sortKey || "position");
+        const button = element("button", column.title, "rank-sort");
+        button.type = "button";
+        button.addEventListener("click", () => sortBy(column.key));
+        if (active) cell.setAttribute("aria-sort", sortDirection === "desc" ? "descending" : "ascending");
+        cell.append(button);
+        if (column.item) cell.append(element("small", orderLabel(column.item.order)));
+        header.append(cell);
+      }
+      byId("head").replaceChildren(header);
+      byId("rows").replaceChildren(...sortedRows().map(row => {
+        const tr = element("tr");
+        for (const column of columns) {
+          const cell = element("td", undefined, `rank-col-${column.kind}`);
+          cell.dataset.label = column.kind === "figure" ? column.title : "";
+          if (column.kind === "position") {
+            cell.textContent = row.position;
+            cell.dataset.label = "Position";
+          } else if (column.kind === "college") {
+            const name = link(row.college, row.page_url);
+            name.classList.add("rank-college-link");
+            cell.append(name);
+            const place = [row.city, row.state].filter(Boolean).join(", ");
+            if (place) cell.append(element("small", place));
+          } else if (column.kind === "average") {
+            cell.textContent = row.average_position;
+            cell.dataset.label = "Average position";
+          } else {
+            const { figure } = column.item, key = figure.figure;
+            const value = element("strong", CollegeFormat.show(figure.unit, row[key]));
+            cell.append(value);
+            if (multi) cell.append(element("span", `Position ${row[`${key}_position`]}`, "rank-pos"));
+            const source = element("small");
+            source.append(`${row[`${key}_period`]} · `, link(row[`${key}_filing`], row[`${key}_filing_url`]));
+            cell.append(source);
+          }
+          tr.append(cell);
         }
-      }
-      if (key === "position" || key === filters.figure) {
-        delete filters.sortBy;
-        delete filters.sortOrder;
-      } else {
-        filters.sortOrder = filters.sortBy === key && filters.sortOrder === "low" ? "high" : "low";
-        filters.sortBy = key;
-      }
-      show(filters);
+        return tr;
+      }));
     }
 
-    async function show(filters, { historyMode = "push", sortBy, sortOrder } = {}) {
+    function describe(filters, figs, count) {
+      const names = figs.map(item => item.figure.label);
+      const n = figs.length;
+      if (n === 1) {
+        return `Ordered by ${names[0].toLowerCase()}, ${orderLabel(figs[0].order).toLowerCase()}.`;
+      }
+      const base = `${count} ${count === 1 ? "college" : "colleges"} reported all ${n} figures. Positions compare those colleges with each other. `;
+      if (filters.method === "first") return `${base}They are in order of ${names[0].toLowerCase()}, ${orderLabel(figs[0].order).toLowerCase()}. The other figures are shown beside it.`;
+      const average = "Each figure gives a college a position, where 1 is the first in the order you chose. Average position is the plain average of those positions.";
+      if (filters.method === "top") return `${base}Only colleges in the first ${filters.top} positions on every figure are shown, ordered by average position. ${average}`;
+      return `${base}${average}`;
+    }
+
+    function renderMissing(rowsMissing, figs) {
+      byId("missing").hidden = !rowsMissing.length;
+      byId("missing").open = false;
+      const count = number.format(rowsMissing.length);
+      byId("missing-title").textContent = figs.length === 1
+        ? `${count} ${rowsMissing.length === 1 ? "college" : "colleges"} in this selection did not report this figure`
+        : `${count} ${rowsMissing.length === 1 ? "college" : "colleges"} in this selection did not report every figure`;
+      byId("missing-list").replaceChildren(...rowsMissing.map(row => {
+        const item = element("li");
+        const lacking = figs.filter((_, index) => !row[`has_${index + 1}`]).map(entry => entry.figure.label);
+        item.append(link(row.name, row.page_url), element("span", row.filed
+          ? `Did not report ${lacking.join("; ")}.` : "No filing for the chosen year and category."));
+        return item;
+      }));
+    }
+
+    function renderFormulas(figs) {
+      byId("formulas").replaceChildren(...figs.flatMap(({ figure }) => {
+        const term = element("dt", figure.label);
+        const detail = element("dd", [figure.formula, figure.caution].filter(Boolean).join(" "));
+        return [term, detail];
+      }));
+    }
+
+    async function show(filters, { historyMode = "push" } = {}) {
       const id = ++request;
       byId("progress").textContent = "Ordering colleges…";
       try {
         if (!filters) {
           const colleges = scope();
-          await updateProgrammes(colleges);
+          await refreshProgrammes(colleges);
           if (id !== request) return;
-          const figure = families.get(controls.figure.value).options.get(controls.programme.value).figure;
-          filters = { ...colleges, figure, order: controls.order.value, extras: extras.selected().filter(key => key !== figure) };
-          if (["college", "period", "category", "ranking_year", ...filters.extras].includes(sortBy)) {
-            filters.sortBy = sortBy;
-            filters.sortOrder = sortOrder === "high" ? "high" : "low";
-          }
+          filters = { ...colleges, figures: rows.values(), method: controls.method.value, top: controls.top.value };
         }
+        const unique = [];
+        for (const entry of filters.figures) if (!unique.some(other => other.figure === entry.figure)) unique.push(entry);
+        filters = { ...filters, figures: unique };
+        if (unique.length < 2) filters.method = "average";
         const queries = rankQueries(filters);
         const [results, missing] = await Promise.all([db.query(queries.results, { withCsv: true }),
                                                      db.query(queries.missing, { maxRows: Infinity })]);
         if (id !== request) return;
-        const rows = namedRows(results);
-        const figure = figures.get(filters.figure);
+        const figs = unique.map(entry => ({ ...entry, figure: figures.get(entry.figure) }));
         const count = number.format(results.rowCount);
+        current = { rows: namedRows(results), figs, multi: figs.length > 1,
+                    averaged: figs.length > 1 && filters.method !== "first", sortKey: "", sortDirection: "asc" };
         byId("results-title").textContent = results.rowCount
-          ? `${count} ${results.rowCount === 1 ? "college" : "colleges"} · ${figure.label}` : `No colleges reported ${figure.label.toLowerCase()}`;
-        byId("formula").textContent = figure.formula;
-        byId("caution").textContent = figure.caution || "";
-        byId("caution").hidden = !figure.caution;
+          ? `${count} ${results.rowCount === 1 ? "college" : "colleges"} ranked` : "No colleges to rank";
+        byId("how").textContent = results.rowCount ? describe(filters, figs, count) : "";
+        byId("how").hidden = !results.rowCount;
         byId("empty").hidden = !!results.rowCount;
-        byId("table-frame").hidden = !rows.length;
-        byId("row-limit").hidden = results.rowCount === rows.length;
-        byId("row-limit").textContent = `Showing the first ${number.format(rows.length)} rows.`;
-        const selectedExtras = filters.extras.map(key => figures.get(key));
-        renderTable(rows, figure, selectedExtras, filters, sort);
-        renderMissing(namedRows(missing));
-        lastFilters = filters;
+        byId("empty").textContent = filters.method === "top" && unique.length > 1
+          ? "No college is in the first " + filters.top + " positions on every figure. Try a larger number or fewer figures."
+          : "No college reported every one of these figures. Remove a figure, or widen the year, category or state.";
+        byId("table-frame").hidden = !results.rowCount;
+        byId("row-limit").hidden = results.rowCount === current.rows.length;
+        byId("row-limit").textContent = `Showing the first ${number.format(current.rows.length)} rows. The CSV file has all of them.`;
+        renderTable();
+        renderFormulas(figs);
+        renderMissing(namedRows(missing), figs);
         editor.query(queries.results);
         editor.clear();
         byId("results").hidden = false;
         byId("progress").textContent = "";
-        shareResult(results, { ...filters, family: familyKey(figure), programme: figure.programme }, historyMode, "nirf-ranking.csv");
+        publish(results, filters, historyMode, "nirf-ranking.csv");
       } catch (error) {
         if (id === request) handleQueryError(error);
       }
@@ -501,8 +556,7 @@
         editor.render(result);
         editor.message("");
         byId("results").hidden = true;
-        lastFilters = undefined;
-        shareResult(result, { sql }, historyMode, "nirf-query.csv");
+        publish(result, { sql }, historyMode, "nirf-query.csv");
       } catch (error) {
         if (id !== request) return;
         if (error instanceof RankUnavailableError) unavailable(error);
@@ -515,6 +569,11 @@
       control.value = match ? match.value : fallback;
     }
 
+    function setMethod(method, top) {
+      controls.method.value = method;
+      controls.top.value = top;
+    }
+
     function restoreLink(historyMode) {
       const state = readRankLink(location.search);
       if (state.sql !== null) {
@@ -523,56 +582,49 @@
         return showSql(state.sql, historyMode);
       }
       editor.open(false);
-      const figure = figures.get(state.family);
-      const family = families.has(state.family) ? state.family : (figure && familyKey(figure));
-      chooseFigure(families.has(family) ? family : "students", state.programme || figure?.programme || "");
+      rows.set(state.figures.filter(entry => figures.has(entry.figure))
+        .map(entry => fromSpec(figures, `${entry.figure}:${entry.order}`)));
       picker.restore(state.collegeSlugs, state.groupChips);
       setControl(controls.category, state.category);
       setControl(controls.year, state.year, years[0]);
       setControl(controls.state, state.state);
-      setControl(controls.group, state.group);
       setControl(controls.management, state.management);
-      setControl(controls.order, state.order, controls.order.value);
-      controls.name.value = state.name || "";
-      extras.restore(state.extras);
-      return show(undefined, { historyMode, sortBy: state.sortBy, sortOrder: state.sortOrder });
+      setMethod(state.method, state.top);
+      return show(undefined, { historyMode });
     }
 
     function applyPreset(preset) {
-      const figure = figures.get(preset.figure);
       picker.select(preset.group ? [`g:${preset.group}`] : (preset.colleges || []).map(id => `c:${id}`));
       controls.category.value = preset.category || "";
       controls.state.value = preset.state || "";
       controls.year.value = years[0];
-      controls.group.value = controls.management.value = controls.name.value = "";
-      extras.clear();
-      chooseFigure(familyKey(figure), figure.programme || "");
+      controls.management.value = "";
+      setMethod("average", "25");
+      rows.set(preset.figures.map(text => fromSpec(figures, text)));
       show();
     }
 
-    for (const [index, preset] of presets.entries()) {
-      if (!figures.has(preset.figure)) continue;
+    for (const preset of presets) {
+      if (!preset.figures.every(text => figures.has(text.split(":")[0]))) continue;
+      const item = element("li");
       const button = element("button", preset.label);
       button.type = "button";
       button.addEventListener("click", () => applyPreset(preset));
-      byId(index < 3 ? "presets" : "more-presets").append(button);
+      item.append(button);
+      byId("presets").append(item);
     }
-    controls.figure.addEventListener("change", () => {
-      chooseFigure(controls.figure.value);
-      updateProgrammes().catch(handleQueryError);
-    });
-    controls.programme.addEventListener("change", () => { manualProgramme = true; });
-    for (const name of ["year", "category", "state", "group", "management", "name"]) {
-      controls[name].addEventListener("change", () => updateProgrammes().catch(handleQueryError));
+    rows.onChange(() => refreshProgrammes().catch(handleQueryError));
+    for (const name of ["year", "category", "state", "management"]) {
+      controls[name].addEventListener("change", () => refreshProgrammes().catch(handleQueryError));
     }
     form.addEventListener("submit", event => { event.preventDefault(); show(); });
     window.addEventListener("popstate", () => restoreLink(null));
-    chooseFigure("students");
+    rows.set([]);
     updateStatus("");
     byId("workspace").hidden = false;
     await restoreLink("replace");
   }
 
   byId("retry").addEventListener("click", () => location.reload());
-  start().catch(() => updateStatus("The ranking data couldn’t load. Try again or use the static ranked lists.", true));
+  start().catch(() => updateStatus("The ranking data couldn’t load. Try again or use the ready-made lists.", true));
 })();

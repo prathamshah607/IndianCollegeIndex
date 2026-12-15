@@ -103,24 +103,36 @@ export function namedRows({ columns, rows }) {
   return rows.map(row => Object.fromEntries(columns.map((column, index) => [column, row[index]])));
 }
 
+export const MAX_FIGURES = 5;
+export const METHODS = ["average", "first", "top"];
+export const TOP_SIZES = ["10", "25", "50", "100"];
+
+// A link keeps the whole question: figures as "key:order" pairs, how to combine them, and the colleges.
 export function readRankLink(search) {
   const params = new URLSearchParams(search);
   const list = key => [...new Set((params.get(key) || "").split(",").filter(Boolean))];
+  const figures = list("f").slice(0, MAX_FIGURES).map(pair => {
+    const [figure, order] = pair.split(":");
+    return { figure, order: order === "low" ? "low" : order === "high" ? "high" : "" };
+  });
+  const method = params.get("how");
   return {
-    sql: params.get("sql"), collegeSlugs: list("c"), groupChips: list("g"), extras: list("cols").slice(0, 3),
-    category: params.get("cat"), year: params.get("year"), state: params.get("state"), family: params.get("by"),
-    programme: params.get("prog"), order: params.get("order"), group: params.get("group"),
-    management: params.get("run"), name: params.get("name"), sortBy: params.get("sort"), sortOrder: params.get("dir"),
+    sql: params.get("sql"), collegeSlugs: list("c"), groupChips: list("g"), figures,
+    method: METHODS.includes(method) ? method : "average",
+    top: TOP_SIZES.includes(params.get("top")) ? params.get("top") : "25",
+    category: params.get("cat"), year: params.get("year"), state: params.get("state"),
+    management: params.get("run"),
   };
 }
 
 export function rankLink(state) {
   const params = new URLSearchParams();
   const fields = state.sql === undefined ? {
+    f: state.figures?.map(entry => `${entry.figure}:${entry.order}`).join(","),
+    how: state.figures?.length > 1 && state.method !== "average" ? state.method : "",
+    top: state.method === "top" ? state.top : "",
     c: state.collegeSlugs?.join(","), g: state.groupChips?.join(","), cat: state.category,
-    year: state.year, state: state.state, by: state.family, prog: state.programme,
-    order: state.order, cols: state.extras?.join(","), group: state.group, run: state.management,
-    name: state.name, sort: state.sortBy, dir: state.sortOrder,
+    year: state.year, state: state.state, run: state.management,
   } : { sql: state.sql };
   for (const [key, value] of Object.entries(fields)) if (value) params.set(key, value);
   const search = params.toString();
@@ -213,46 +225,74 @@ GROUP BY p.programme
 ORDER BY colleges DESC, p.programme;`;
 }
 
+// Every figure is read on its own: each college's value comes from the widest filing that reports it.
+// Positions are worked out among the colleges that reported every figure, so they can be compared.
 export function rankQueries(filters) {
-  const { figure, extras = [], order, sortBy, sortOrder } = filters;
-  const main = identifier(figure);
-  const extraFigures = [...new Set(extras)].filter(extra => extra !== figure).slice(0, 3);
-  const extraColumns = extraFigures.map(extra => `l.${identifier(extra)}`);
-  const direction = order === "low" ? "ASC" : "DESC";
-  const displayColumns = ["position", "college", "period", "category", "ranking_year", figure, ...extraFigures];
-  const sort = displayColumns.includes(sortBy) && sortBy !== "position"
-    ? `${identifier(sortBy)} ${sortOrder === "low" ? "ASC" : "DESC"} NULLS LAST, ` : "";
+  const { method = "average", top = "25" } = filters;
+  const seen = new Set();
+  const figures = (filters.figures || []).filter(entry => !seen.has(entry.figure) && seen.add(entry.figure))
+    .slice(0, MAX_FIGURES).map(entry => ({ key: entry.figure, name: identifier(entry.figure),
+                                            direction: entry.order === "low" ? "ASC" : "DESC" }));
+  if (!figures.length) throw new Error("Choose a figure to rank by.");
   const eligible = selection(filters);
-  const reported = reportedFigure(figure);
+  const reported = i => `v.figure = ${literal(figures[i].key)} AND v.is_latest = 1 AND typeof(v.value) IN ('integer', 'real')`;
+  const n = figures.length, each = fn => figures.map((_, i) => fn(i + 1, i));
+
+  const values = each((k, i) => `v${k} AS (
+  SELECT college_id, value, period, category_name, ranking_year, filing_url, pdf_url FROM (
+    SELECT f.college_id, v.value, v.period, f.category_name, f.ranking_year, f.filing_url, f.pdf_url,
+           row_number() OVER (PARTITION BY f.college_id ORDER BY f.scope_order, f.filing_id) AS pick
+    FROM eligible_filings AS f JOIN figure_values AS v USING (filing_id)
+    WHERE ${reported(i)}
+  ) WHERE pick = 1
+)`).join(",\n");
+  const joined = `SELECT v1.college_id, ${each(k => ["value", "period", "category_name", "ranking_year", "filing_url", "pdf_url"]
+    .map(column => `v${k}.${column} AS ${column}_${k}`).join(", ")).join(",\n       ")}
+  FROM v1${each(k => k > 1 ? `\n  JOIN v${k} USING (college_id)` : "").join("")}`;
+  const positions = each((k, i) => `rank() OVER (ORDER BY value_${k} ${figures[i].direction}) AS position_${k}`).join(",\n         ");
+  const average = n > 1 ? `(${each(k => `position_${k}`).join(" + ")}) * 1.0 / ${n}` : "position_1";
+  const kept = method === "top" && n > 1 ? `\nWHERE ${each(k => `position_${k} <= ${Number(top)}`).join(" AND ")}` : "";
+  const orderKey = method === "first" || n === 1 ? "position_1" : "average_position";
+  const columns = each((k, i) => `r.value_${k} AS ${figures[i].name}, r.position_${k} AS "${figures[i].key}_position",
+       r.period_${k} AS "${figures[i].key}_period", r.category_name_${k} || ' ' || r.ranking_year_${k} AS "${figures[i].key}_filing",
+       r.filing_url_${k} AS "${figures[i].key}_filing_url", r.pdf_url_${k} AS "${figures[i].key}_pdf_url"`).join(",\n       ");
+
   const results = `${eligible},
-reported AS (
-  SELECT f.*, v.value, v.period, v.detail,
-         row_number() OVER (PARTITION BY f.college_id ORDER BY f.scope_order, f.filing_id) AS filing_choice
-  FROM eligible_filings AS f JOIN figure_values AS v USING (filing_id)
-  WHERE ${reported}
+${values},
+joined AS (
+  ${joined}
+),
+positioned AS (
+  SELECT *,
+         ${positions}
+  FROM joined
+),
+scored AS (
+  SELECT *, ${average} AS average_position FROM positioned${kept}
 ),
 ranked AS (
-  SELECT *, rank() OVER (ORDER BY value ${direction}) AS position
-  FROM reported WHERE filing_choice = 1
+  SELECT *, rank() OVER (ORDER BY ${orderKey}) AS position FROM scored
 )
-SELECT r.position, c.name AS college, r.value AS ${main}${extraColumns.length ? `, ${extraColumns.join(", ")}` : ""},
-       r.period, r.category, r.category_name, r.ranking_year, r.detail, r.filing_id, r.filing_url, r.pdf_url,
+SELECT r.position, c.name AS college, ${n > 1 ? "round(r.average_position, 1) AS average_position,\n       " : ""}${columns},
        c.college_id, c.slug, c.city, c.state, c.page_url
-FROM ranked AS r JOIN selected_colleges AS c USING (college_id)${extraColumns.length ? "\nJOIN latest AS l USING (filing_id)" : ""}
-ORDER BY ${sort}position, college COLLATE NOCASE, c.college_id;`;
-  const missing = `${eligible},
-having_filed AS (SELECT DISTINCT college_id FROM eligible_filings),
-having_reported AS (
+FROM ranked AS r JOIN selected_colleges AS c USING (college_id)
+ORDER BY r.position, r.average_position, college COLLATE NOCASE, c.college_id;`;
+
+  const have = each((k, i) => `having_${k} AS (
   SELECT DISTINCT f.college_id
   FROM eligible_filings AS f JOIN figure_values AS v USING (filing_id)
-  WHERE ${reported}
+  WHERE ${reported(i)}
+)`).join(",\n");
+  const missing = `${eligible},
+having_filed AS (SELECT DISTINCT college_id FROM eligible_filings),
+${have}
+SELECT * FROM (
+  SELECT c.college_id, c.slug, c.name, c.city, c.state, c.page_url,
+         f.college_id IS NOT NULL AS filed${each(k => `, h${k}.college_id IS NOT NULL AS has_${k}`).join("")}
+  FROM selected_colleges AS c
+  LEFT JOIN having_filed AS f USING (college_id)${each(k => `\n  LEFT JOIN having_${k} AS h${k} USING (college_id)`).join("")}
 )
-SELECT c.college_id, c.slug, c.name, c.city, c.state, c.page_url,
-       CASE WHEN f.college_id IS NULL THEN 'no_filing' ELSE 'no_figure' END AS reason
-FROM selected_colleges AS c
-LEFT JOIN having_filed AS f USING (college_id)
-LEFT JOIN having_reported AS r USING (college_id)
-WHERE r.college_id IS NULL
-ORDER BY c.name COLLATE NOCASE, c.college_id;`;
+WHERE NOT (${each(k => `has_${k}`).join(" AND ")})
+ORDER BY name COLLATE NOCASE, college_id;`;
   return { results, missing };
 }

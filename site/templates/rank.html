@@ -5,128 +5,121 @@
   data-database-url="{{ rank_data.url }}" data-worker-url="{{ asset('rank-worker.js') }}"
   data-loader-url="{{ asset('vendor/sql-wasm.js') }}" data-wasm-url="{{ asset('vendor/sql-wasm.wasm') }}"
   data-query-url="{{ asset('rank-query.js') }}" data-sql-url="{{ asset('rank-sql.js') }}">
-  <header class="rank-heading">
-    <p class="rank-phone-note">This page works best on a laptop or desktop. On a phone it may take a minute to load.</p>
-    <h1>Rank colleges by any figure</h1>
-    <p>This orders colleges by one figure they reported. It is not NIRF's ranking.</p>
-  </header>
+  <h1>Rank colleges</h1>
+  <p>Pick one or more figures that colleges reported. Every row shows each figure and the college's position on it. This is not NIRF's ranking.</p>
+  <p class="note rank-phone-note">This page works best on a laptop. On a phone it can take a minute to load.</p>
 
   <div id="rank-status" class="rank-status" hidden>
     <p id="rank-message" role="status"></p>
-    <div id="rank-recovery" hidden>
-      <a href="{% if fallbacks %}{{ fallbacks[0][1] }}{% else %}/colleges/{% endif %}">Browse static ranked lists</a>
-      <button type="button" id="rank-retry">Try again</button>
-    </div>
+    <p id="rank-recovery" hidden>
+      <button type="button" id="rank-retry" class="go">Try again</button>
+      <a href="{% if fallbacks %}{{ fallbacks[0][1] }}{% else %}/colleges/{% endif %}">Browse the ready-made lists</a>
+    </p>
   </div>
 
   <div id="rank-workspace" hidden>
-    <div class="rank-presets">
-      <span>Try</span>
-      <div id="rank-presets"></div>
-      <details class="rank-more-presets">
-        <summary>More examples</summary>
-        <div id="rank-more-presets"></div>
-      </details>
-    </div>
+    <p class="rank-try"><strong>Examples</strong></p>
+    <ul class="chips" id="rank-presets" aria-label="Example rankings"></ul>
 
     <form id="rank-form" class="rank-form">
-      <fieldset class="rank-scope">
-        <legend>Which colleges?</legend>
-        <div class="rank-picker">
-          <label for="rank-picker">Find a college or group</label>
-          <input id="rank-picker" type="search" role="combobox" aria-autocomplete="list"
-            aria-expanded="false" aria-controls="rank-suggestions" autocomplete="off"
-            placeholder="Type a college or group…" aria-describedby="rank-picker-status">
-          <ul id="rank-suggestions" class="rank-suggestions" role="listbox" aria-label="Matching colleges and groups" hidden></ul>
-        </div>
-        <ul id="rank-chips" class="rank-chips" aria-label="Selected colleges and groups" hidden></ul>
-        <p id="rank-picker-status" class="rank-picker-status" role="status"></p>
-        <div class="rank-filters">
-          <label>Category<select name="category"></select></label>
-          <label>Year<select name="year"></select></label>
-          <label>State<select name="state"></select></label>
-          <label>Group<select name="group"></select></label>
-          <label>Run by<select name="management"><option value="">All</option><option value="government">Government</option><option value="private">Private</option></select></label>
-          <label>Name has<input name="name" type="search" autocomplete="off"></label>
-        </div>
+      <div class="rank-cols">
+      <section aria-labelledby="rank-by-title">
+      <h2 id="rank-by-title">Rank by</h2>
+      <div id="rank-figures"></div>
+      <p><button type="button" id="rank-add-figure" class="rank-add">Add another figure</button></p>
+
+      <fieldset id="rank-method-field" class="rank-method" hidden>
+        <legend>Put the colleges in order by</legend>
+        <label><input type="radio" name="method" value="average" checked>
+          <span><b>Average position</b> <small>Each figure gives every college a position. The order is the average of those positions.</small></span></label>
+        <label><input type="radio" name="method" value="first">
+          <span><b>The first figure only</b> <small>The other figures are shown beside it.</small></span></label>
+        <label><input type="radio" name="method" value="top">
+          <span><b>Only colleges in the first <select name="top" aria-label="How many positions">
+            <option value="10">10</option><option value="25" selected>25</option>
+            <option value="50">50</option><option value="100">100</option></select> on every figure</b>
+            <small>Colleges outside that on any figure are left out. The rest are ordered by average position.</small></span></label>
       </fieldset>
-      <fieldset class="rank-measure">
-        <legend>Rank by</legend>
-        <div class="rank-figure-fields">
-          <label>Figure<select name="figure"></select></label>
-          <label id="rank-programme-field" hidden>Programme<select name="programme"></select></label>
-          <label>Order<select name="order"><option value="high">Highest first</option><option value="low">Lowest first</option></select></label>
-        </div>
-        <div class="rank-measure-bottom">
-          <div class="rank-extras">
-            <span>Also show</span>
-            <div id="rank-extra-columns"></div>
-            <button id="rank-add-column" type="button">+ Add a column</button>
-          </div>
-          <button class="go" type="submit">Show</button>
-        </div>
-        <p id="rank-progress" role="status"></p>
-      </fieldset>
+      </section>
+
+      <section aria-labelledby="rank-colleges-title">
+      <h2 id="rank-colleges-title">Colleges</h2>
+      <div class="rank-picker">
+        <label for="rank-picker">College or group (optional)</label>
+        <span class="rank-hint" id="rank-picker-hint">Leave empty to include every college. Type a name, or IIT, IIM, NIT.</span>
+        <input id="rank-picker" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false"
+          aria-controls="rank-suggestions" autocomplete="off" aria-describedby="rank-picker-hint rank-picker-status">
+        <ul id="rank-suggestions" class="suggest" role="listbox" aria-label="Matching colleges and groups" hidden></ul>
+      </div>
+      <ul id="rank-chips" class="chips rank-chosen" aria-label="Chosen colleges and groups" hidden></ul>
+      <p id="rank-picker-status" class="rank-hint" role="status"></p>
+      <div class="rank-filters">
+        <label>Year<select name="year"></select></label>
+        <label>Category<select name="category"></select></label>
+        <label>State<select name="state"></select></label>
+        <label>Run by<select name="management"><option value="">Anyone</option><option value="government">Government</option><option value="private">Private</option></select></label>
+      </div>
+      </section>
+      </div>
+      <p><button class="go" type="submit">Show ranking</button></p>
+      <p id="rank-progress" role="status"></p>
     </form>
 
     <section id="rank-results" class="rank-results" aria-labelledby="rank-results-title" hidden>
       <h2 id="rank-results-title"></h2>
-      <p class="rank-formula"><strong>How it is worked out</strong> <span id="rank-formula"></span></p>
-      <p id="rank-caution" class="rank-caution" hidden></p>
+      <p id="rank-how"></p>
+      <p id="rank-empty" hidden>No college reported every one of these figures. Remove a figure, or widen the year, category or state.</p>
+      <div id="rank-table-frame" class="scroll" role="region" aria-label="Ranked colleges" tabindex="0" hidden>
+        <table class="rank-table">
+          <thead id="rank-head"></thead>
+          <tbody id="rank-rows"></tbody>
+        </table>
+      </div>
+      <p id="rank-row-limit" class="muted" hidden></p>
+      <p><a id="rank-csv" download="nirf-ranking.csv" hidden>Download this table as a CSV file</a></p>
+      <h3>What the figures mean</h3>
+      <dl id="rank-formulas" class="rank-formulas"></dl>
       <details id="rank-missing" class="rank-missing" hidden>
         <summary id="rank-missing-title"></summary>
         <ul id="rank-missing-list"></ul>
       </details>
-      <p id="rank-empty" hidden>Try changing the figure, year, or college filters.</p>
-      <div id="rank-table-frame" class="rank-table-frame" role="region" aria-label="Ranked colleges" tabindex="0" hidden>
-        <table class="rank-table" role="table" aria-labelledby="rank-results-title">
-          <thead id="rank-head" role="rowgroup"></thead>
-          <tbody id="rank-rows" role="rowgroup"></tbody>
-        </table>
-      </div>
-      <p id="rank-row-limit" class="muted" hidden></p>
     </section>
 
-    <div class="rank-tools">
-      <a id="rank-csv" download="nirf-ranking.csv" hidden>Download as CSV</a>
-      <button type="button" id="rank-share" disabled>Copy link</button>
-      <button type="button" id="rank-sql-toggle" aria-expanded="false" aria-controls="rank-sql-panel">Show the SQL</button>
-      <input id="rank-share-url" type="url" readonly aria-label="Link to these results" hidden>
-      <span id="rank-share-status" role="status"></span>
-    </div>
+    <h2>Write your own query</h2>
+    <p>The ranking above is an SQL query. You can read it, change it and run it.
+      <button type="button" id="rank-sql-toggle" class="rank-link" aria-expanded="false" aria-controls="rank-sql-panel">Show the SQL</button></p>
 
-    <section id="rank-sql-panel" class="rank-sql-panel" aria-labelledby="rank-sql-title" hidden>
+    <section id="rank-sql-panel" class="rank-sql-panel" aria-label="SQL query" hidden>
       <form id="rank-sql-form">
-        <h2 id="rank-sql-title">SQL query</h2>
-        <label class="rank-visually-hidden" for="rank-sql-input">SQL query</label>
+        <label for="rank-sql-input">SQL query</label>
         <textarea id="rank-sql-input" rows="14" autocapitalize="off" autocomplete="off" spellcheck="false"
           aria-describedby="rank-sql-instructions"></textarea>
-        <p id="rank-sql-instructions">Run one read-only query starting with <code>SELECT</code> or <code>WITH</code>.</p>
+        <p id="rank-sql-instructions">Run one read-only query that starts with <code>SELECT</code> or <code>WITH</code>.</p>
         <button type="submit" class="go">Run query</button>
         <p id="rank-sql-message" role="status"></p>
       </form>
-      <aside class="rank-sql-help" aria-labelledby="rank-sql-help-title">
-        <h2 id="rank-sql-help-title">Tables and figures</h2>
+      <div class="rank-sql-help">
+        <h3>Tables and figures</h3>
         <details id="rank-sql-schema">
           <summary>Tables and columns</summary>
           <dl id="rank-sql-tables"></dl>
         </details>
         <label for="rank-figure-search">Search figures</label>
-        <input id="rank-figure-search" type="search" placeholder="Name or SQL column" autocomplete="off">
+        <input id="rank-figure-search" type="search" autocomplete="off">
         <ul id="rank-sql-figures" class="rank-sql-figures" aria-label="Matching figures"></ul>
         <details>
           <summary>Example queries</summary>
           <ul id="rank-sql-examples" class="rank-sql-examples"></ul>
         </details>
         <p class="muted">The <a href="/download/">data download page</a> has the tables as published in the filings.</p>
-      </aside>
+      </div>
     </section>
 
-    <section id="rank-sql-results" class="rank-results rank-sql-results" aria-labelledby="rank-sql-results-title" hidden>
+    <section id="rank-sql-results" class="rank-sql-results" aria-labelledby="rank-sql-results-title" hidden>
       <h2 id="rank-sql-results-title">Query results</h2>
       <p id="rank-sql-result-count" role="status"></p>
-      <div id="rank-sql-table-frame" class="rank-table-frame" role="region" aria-label="SQL query results" tabindex="0" hidden>
-        <table class="rank-sql-table" aria-labelledby="rank-sql-results-title">
+      <div id="rank-sql-table-frame" class="scroll" role="region" aria-label="SQL query results" tabindex="0" hidden>
+        <table class="rank-sql-table">
           <thead id="rank-sql-head"></thead>
           <tbody id="rank-sql-rows"></tbody>
         </table>
@@ -134,10 +127,10 @@
     </section>
   </div>
 
-  <section class="rank-static" id="rank-static" aria-labelledby="rank-static-title">
-    <h2 id="rank-static-title">Static ranked lists</h2>
-    <noscript><p>Use the lists below to browse ranked figures without JavaScript.</p></noscript>
-    <ul class="rank-static-links">
+  <section id="rank-static" aria-labelledby="rank-static-title">
+    <h2 id="rank-static-title">Ready-made lists</h2>
+    <noscript><p>This page needs JavaScript. These lists work without it.</p></noscript>
+    <ul class="links">
       {% for label, url in fallbacks %}<li><a href="{{ url }}">{{ label }}</a></li>{% endfor %}
     </ul>
   </section>

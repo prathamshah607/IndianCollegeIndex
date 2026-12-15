@@ -171,6 +171,10 @@ Target: **WCAG 2.2 AA**, the standard GOV.UK services must meet.
 - State figures and positions as numbers ("higher than 70% of other colleges that reported a number").
 - **Never** write or style anything as a judgement: no "best", "top", "good", "poor", "improved", "recommended".
 - **No red/green, no up/down value arrows, no stars, no badges, no composite score of our own.**
+  One exception, chosen by the owner on 15 December 2026: `/rank/` can order colleges by their **average position** across
+  the figures the visitor picked. It is a plain average with equal weights, never a weighted or hidden score, and every
+  row shows each figure's value and position beside it so the sum can be checked. The visitor can switch to "first figure
+  only" or "top N on every figure" instead.
 - **Do not fix, hide or soften government data.** If a figure looks odd, show it as reported (a neutral flag that it
   differs between filings is allowed; a correction is not). See `PROJECT_NOTES.md`.
 - No admissions advice, cutoffs or "chances". The site compares what colleges reported; it does not tell anyone
