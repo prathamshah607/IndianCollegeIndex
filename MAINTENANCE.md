@@ -351,6 +351,64 @@ latest PDF: the current name after a rename. The site's page addresses are made 
    no file over 100 MB (GitHub's limit): `find nirf_data -size +90M -not -path '*/releases/*'` lists only the
    ignored raw files.
 6. Tag the commit with the version (`git tag v1.1`), push, and upload the same version to Zenodo/Kaggle if used.
+7. Publish the updated database to the live site (§7.1).
+
+### 7.1 Publish the updated database to Cloudflare D1
+
+Run this from your computer after rebuilding the dataset. Pushing the data to GitHub publishes the files there.
+The website picks up the update when you deploy the matching database and Pages bundle to Cloudflare.
+
+1. **Build the website release.** From the repository root, run the following commands. Keep the release ID printed
+   by the build for the checks below.
+
+   ```bash
+   python3 -m pip install -r requirements.txt
+   python3 site/build_d1.py
+   python3 check/check_d1.py
+   python3 check/check_rank_db.py
+   ```
+
+2. **Sign in and import into a fresh D1 database.** Use Wrangler's browser login and choose the Cloudflare account
+   that hosts `indiancollegeindex`. Run these commands in the same terminal from the repository root. Save the
+   database name and UUID that Wrangler prints. The query should return the release ID from step 1.
+
+   ```bash
+   npx wrangler login
+   d1_name="nirf-$(date +%Y%m%d-%H%M%S)"
+   npx wrangler d1 create "$d1_name" --update-config=false
+   npx wrangler d1 execute "$d1_name" --remote --file=site/dist-d1/site.sql
+   npx wrangler d1 execute "$d1_name" --remote --command="SELECT id FROM release;"
+   ```
+
+   See the [Wrangler D1 import guide](https://developers.cloudflare.com/d1/best-practices/import-export-data/).
+
+3. **Point the Pages bundle at the new database.** Edit `site/dist-d1/wrangler.json`. Set `name` to
+   `indiancollegeindex` and set the `DATA` binding's `database_name` and `database_id` to the name and UUID from
+   step 2. Leave `DATASET_RELEASE` and `RENDER_VERSION` at the values from the build. For a data-only update,
+   set the `RENDERER` binding's `service` to the Worker currently used by production. Find it in the project's
+   **Settings → Bindings** in Cloudflare. If templates or renderer code changed, deploy the renderer bundled in
+   `site/dist-d1/renderer` as a separate Worker and use its name for `RENDERER`.
+
+4. **Test a preview, then publish.** Run the preview command first. Open the URL Wrangler prints and check a
+   college page with updated data, `/rank/`, and the SQL editor. In production, confirm that `X-NIRF-Release`
+   matches the ID from step 1. The new release gets its own cache keys.
+   [Cloudflare Pages deployment guide](https://developers.cloudflare.com/pages/get-started/direct-upload/)
+
+   ```bash
+   cd site/dist-d1
+   npx wrangler pages deploy assets --project-name=indiancollegeindex --branch=d1-preview
+   ```
+
+   Run the production commands from the same directory once the preview checks pass.
+
+   ```bash
+   npx wrangler pages deploy assets --project-name=indiancollegeindex --branch=master
+   curl -fsS -D - -o /dev/null https://indiancollegeindex.pages.dev/
+   ```
+
+Keep the previous production deployment and its D1 database available. To roll back, open the preceding
+production deployment in Cloudflare Pages and choose **Rollback to this deployment**.
+[Cloudflare Pages rollback guide](https://developers.cloudflare.com/pages/configuration/rollbacks/)
 
 ---
 

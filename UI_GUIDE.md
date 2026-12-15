@@ -188,7 +188,7 @@ Target: **WCAG 2.2 AA**, the standard GOV.UK services must meet.
   row shows each figure's value and position beside it so the sum can be checked. The visitor can switch to "first figure
   only" or "top N on every figure" instead.
 - **Do not fix, hide or soften government data.** If a figure looks odd, show it as reported (a neutral flag that it
-  differs between filings is allowed; a correction is not). See `PROJECT_NOTES.md`.
+  differs between filings is allowed; a correction is not). See [Things to watch](README.md#things-to-watch).
 - No admissions advice, cutoffs or "chances". The site compares what colleges reported; it does not tell anyone
   where to apply.
 - The footer disclaimer stays on every page: figures are self-reported, not audited, and the site is not part of
