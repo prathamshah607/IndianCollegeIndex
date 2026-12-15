@@ -22,3 +22,4 @@ nirf_data/source_changes/
 
 # Website build output (rebuilt from the data by site/build_site.py)
 site/dist/
+site/dist-preview/

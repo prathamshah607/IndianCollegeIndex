@@ -82,13 +82,6 @@ def xlab(label, slot):
     return label
 
 
-def _col_path(x, y, w, h, r=4):
-    """A column with a rounded top (data end) and a square base."""
-    r = min(r, w / 2, h)
-    return (f"M{x:.1f},{y + h:.1f}V{y + r:.1f}Q{x:.1f},{y:.1f} {x + r:.1f},{y:.1f}"
-            f"H{x + w - r:.1f}Q{x + w:.1f},{y:.1f} {x + w:.1f},{y + r:.1f}V{y + h:.1f}Z")
-
-
 MAX_COLS = 9                 # more than this and labels collide on a phone; the table keeps every year
 
 
@@ -114,11 +107,12 @@ def columns(points, kind, label, color=BLUE, unit=None):
         if v is None:
             out.append(f'<text x="{cx:.1f}" y="{base - 4}" text-anchor="middle" class="na">–</text>')
             continue
-        h = max(1.5, ph * v / vmax) if v > 0 else 0
+        h = ph * v / vmax if v > 0 else 0
         tip = f"{x}: {full(v, kind)}" + (f" ({note})" if note else "")
         out.append(f'<g><title>{escape(tip)}</title>')
         if h:
-            out.append(f'<path d="{_col_path(cx - bw / 2, base - h, bw, h)}" fill="{color}"/>')
+            out.append(f'<rect x="{cx - bw / 2:.1f}" y="{base - h:.1f}" width="{bw:.1f}" '
+                       f'height="{h:.1f}" fill="{color}"/>')
         out.append(f'<rect x="{cx - slot / 2:.1f}" y="{top - 20}" width="{slot:.1f}" height="{ph + 20}" '
                    f'fill="transparent"/>')
         out.append(f'<text x="{cx:.1f}" y="{base - h - 5:.1f}" text-anchor="middle" class="vl">'
@@ -150,17 +144,13 @@ def stacked_columns(xs, names, rows, kind, label, unit=None):
             continue
         y = base
         parts = [(j, v) for j, v in enumerate(r) if v]
-        for k, (j, v) in enumerate(parts):
+        for j, v in parts:
             h = ph * v / vmax
-            gap = 2 if k < len(parts) - 1 else 0          # 2px surface gap between stacked parts
+            lower = y
             y -= h
             tip = f"{x}, {names[j]}: {full(v, kind)}"
-            shape = (_col_path(cx - bw / 2, y, bw, h) if k == len(parts) - 1 else None)
-            if shape:
-                out.append(f'<path d="{shape}" fill="{SLOTS[j]}"><title>{escape(tip)}</title></path>')
-            else:
-                out.append(f'<rect x="{cx - bw / 2:.1f}" y="{y + gap:.1f}" width="{bw:.1f}" '
-                           f'height="{max(0.5, h - gap):.1f}" fill="{SLOTS[j]}"><title>{escape(tip)}</title></rect>')
+            out.append(f'<rect x="{cx - bw / 2:.1f}" y="{y:.1f}" width="{bw:.1f}" '
+                       f'height="{round(lower, 1) - round(y, 1):.1f}" fill="{SLOTS[j]}"><title>{escape(tip)}</title></rect>')
         out.append(f'<text x="{cx:.1f}" y="{y - 5:.1f}" text-anchor="middle" class="vl">'
                    f'<title>{escape(x)}: total {escape(full(totals[i], kind))}</title>'
                    f'{escape(short(totals[i], kind, unit))}</text>')

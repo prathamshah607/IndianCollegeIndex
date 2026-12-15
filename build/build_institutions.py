@@ -39,8 +39,8 @@ from build_id_directory import top_rows
 root = Path(sys.argv[1] if len(sys.argv) > 1 else "nirf_data")
 AISHE = root / "aishe"
 
-STATE_ALIASES = {"orissa": "odisha", "pondicherry": "puducherry", "uttaranchal": "uttarakhand",
-                 "nctofdelhi": "delhi", "jammukashmir": "jammuandkashmir"}
+STATE_ALIASES = {}   # normalised NIRF spelling -> normalised AISHE spelling; learned from the data by learn_state_aliases
+ALIAS_MIN_PAIRS, ALIAS_MIN_SHARE, ALIAS_MIN_SIMILARITY = 2, 0.9, 0.9
 FILLER = {"of", "and", "the", "for", "in", "at", "a", "an"}
 ABBREVIATIONS = {   # short forms NIRF uses that AISHE spells out (or the reverse)
     "imi": "international management institute", "imt": "institute of management technology",
@@ -58,6 +58,29 @@ def norm(s):
 def state_key(s):
     k = norm(s)
     return STATE_ALIASES.get(k, k)
+
+
+def learn_state_aliases(ours, by_code, aishe):
+    """Fill STATE_ALIASES from the data, with no hand-kept list. Where a NIRF number is also an AISHE code and the two
+    names are near-identical (the state is not looked at), NIRF and AISHE are describing the same institution, so they
+    vote for how AISHE spells the state NIRF wrote. A NIRF spelling becomes an alias of an AISHE state when it is not
+    itself an AISHE state, and at least ALIAS_MIN_PAIRS such institutions put at least ALIAS_MIN_SHARE of their votes on
+    that one state. Returns the aliases learned, with their evidence, for printing."""
+    aishe_states = {norm(a["state"]) for a in aishe}
+    votes = defaultdict(lambda: defaultdict(list))
+    for k, info in ours.items():
+        a = by_code.get(key(k)) if k[0] in "UCS" else None
+        if a and norm(info["state"]) not in aishe_states and \
+                max(similarity(n, a["aishe_name"]) for n in set(info["names"])) >= ALIAS_MIN_SIMILARITY:
+            votes[norm(info["state"])][norm(a["state"])].append(k)
+    learned = {}
+    for nirf, tally in votes.items():
+        best, keys = max(tally.items(), key=lambda t: len(t[1]))
+        if best in aishe_states and len(keys) >= ALIAS_MIN_PAIRS and len(keys) / sum(map(len, tally.values())) >= ALIAS_MIN_SHARE:
+            learned[nirf] = best
+    STATE_ALIASES.clear()
+    STATE_ALIASES.update(learned)
+    return {n: (a, len(votes[n][a])) for n, a in learned.items()}
 
 
 def words(s):
@@ -177,10 +200,13 @@ def best_by_name(info, pool_by_state):
 def main():
     aishe = load_aishe()
     by_code = {key(a["aishe_code"]): a for a in aishe}
+    ours = load_ours()
+    for nirf, (a, n) in learn_state_aliases(ours, by_code, aishe).items():
+        print(f"state spelling learned: NIRF {nirf!r} = AISHE {a!r} ({n} institutions with a matching code and name)")
     by_state = defaultdict(list)
     for a in aishe:
         by_state[state_key(a["state"])].append(a)
-    ours = load_ours()
+    aishe_spelling = {norm(a["state"]): a["state"] for a in aishe}
     overrides = {}
     ov_path = root / "institutions_overrides.csv"
     if ov_path.exists():
@@ -226,6 +252,8 @@ def main():
         row.update({f: (match or {}).get(f, "") for f in
                     ("aishe_code", "aishe_kind", "aishe_name", "state", "district", "website", "year_established",
                      "location", "type", "management", "parent_aishe_code", "parent_name")})
+        # the state as AISHE spells it: from the match, else NIRF's state read through the learned spellings
+        row["state_standard"] = (match or {}).get("state") or aishe_spelling.get(state_key(info["state"]), info["state"])
         row.update({"match_method": method, "name_similarity": sim, "review_note": note})
         out.append(row)
         if method not in ("code", "checked by hand") or (sim != "" and sim < 0.6 and method == "code"):

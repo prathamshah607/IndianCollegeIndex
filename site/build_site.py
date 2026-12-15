@@ -3,7 +3,7 @@ site/build_site.py - build the website from the dataset: plain HTML pages, a sit
 crawlers. Output goes to site/dist/, ready to upload to Cloudflare Pages.
 
 Use:  python3 site/build_site.py            (about a minute)
-      python3 site/build_site.py --only VIT (just the colleges whose name contains VIT, for a quick look)
+      python3 site/build_site.py --only VIT (quick preview in site/dist-preview/)
 
 Every sentence with a number is generated here from the data, never written by hand, and says the figure was
 reported by the college to NIRF.
@@ -20,6 +20,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+from markupsafe import Markup, escape
 
 import charts as ch
 import context as cx
@@ -35,6 +36,20 @@ DIST = HERE / "dist"
 DIRECTORY_FIELDS = ["aishe_name", "district", "aishe_code", "aishe_kind", "website", "year_established",
                     "location", "type", "management", "parent_aishe_code"]   # a row of data/directory/<state>.json
 MIN_COLLEGES_FOR_LIST = 3                      # a metric page needs at least this many colleges
+
+# NIRF reports programme lengths rather than degree names.
+FLAGSHIP_PROGRAMME = {"Engineering": "ug4", "Management": "pg2", "Medical": "ug5",
+                      "Dental": "ug5", "Law": "ug5", "Pharmacy": "ug4",
+                      "Architecture": "ug5", "Agriculture": "ug4"}
+
+
+def default_programme(category, programmes):
+    """Choose an available flagship, or the programme with the most recent graduates."""
+    available = [p for p in programmes if p["now"] or p["batches"]]
+    flagship = FLAGSHIP_PROGRAMME.get(category)
+    return next((p["key"] for p in available if p["key"] == flagship),
+                max(available, key=lambda p: (p["now"] or {}).get("graduated") or 0)["key"]
+                if available else None)
 PIN_ORDER = {"campus": 0, "district": 1, "city": 2}     # map position, most exact first
 # NIRF IDs whose AISHE record is a different college: the site shows only what the filing itself says.
 # (The dataset keeps the link as made; this only stops the site showing another college's details.)
@@ -87,6 +102,19 @@ def footnote(rows):
         if sep:
             notes.append(f"{r[0]}: {rest}")
     return out, notes
+
+
+def filing_links(text, urls):
+    """Link filing references in chart tables while escaping all other text."""
+    result, end = [], 0
+    for match in re.finditer(r"\bNIRF (\d{4})\b", str(text)):
+        result.append(escape(str(text)[end:match.start()]))
+        label = escape(match.group())
+        url = urls.get(int(match.group(1)))
+        result.append(Markup('<a href="{}">{}</a>').format(url, label) if url else label)
+        end = match.end()
+    result.append(escape(str(text)[end:]))
+    return Markup('').join(result)
 
 
 def wide_text(note, kind):
@@ -240,7 +268,7 @@ class Site:
         self.env = Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=select_autoescape(),
                                trim_blocks=True, lstrip_blocks=True)
         self.env.filters.update(num=num_str, money=money_str, pct=pct_str, ratio=ratio_str, indian=d.indian,
-                                slug=d.slugify, catname=lambda c: d.CATEGORIES[c][1])
+                                slug=d.slugify, catname=lambda c: d.CATEGORIES[c][1], filing_links=filing_links)
         self.env.globals.update(SITE=SITE, SITE_NAME=SITE_NAME, TAGLINE=TAGLINE, CATS=d.CATEGORIES,
                                 program_name=d.program_name, data_date=self.data_date, latest=d.latest,
                                 figure=figure_str, change_text=change_text, rank_text=rank_text,
@@ -291,7 +319,7 @@ class Site:
             inst = insts.get(key, {})
             name = inst.get("nirf_name") or fs[0]["name"]
             city = inst.get("nirf_city", "")
-            state = inst.get("state") or inst.get("nirf_state", "")
+            state = inst.get("state_standard") or inst.get("state") or inst.get("nirf_state", "")
             base = d.slugify(name if not city or d.slugify(city) in d.slugify(name) else f"{name} {city}")
             slug = base if base not in used else f"{base}-{key.lower()}"
             used.add(slug)
@@ -422,7 +450,8 @@ class Site:
                        hospital="Hospital" in groups,
                        innovation="Innovation" in groups or any(n for _, n in f["_startups"]),
                        sustainability="Sustainability" in groups)
-            sections.append(dict(cat=cat, f=f, fs=fs, progs=progs, url=url, faq=faq_cat, charts=charts,
+            sections.append(dict(cat=cat, f=f, fs=fs, progs=progs, default_prog=default_programme(cat, progs),
+                                 url=url, faq=faq_cat, charts=charts,
                                  spend=spend, has=has, ranked=ranked, ctx=ctx, tabs=self.tabs(has, faq_cat)))
         ld = [self.crumbs_ld(self.college_crumbs(c)), {
             "@context": "https://schema.org", "@type": "CollegeOrUniversity", "name": c["name"],
@@ -658,6 +687,9 @@ class Site:
         yearly_part("Sustainability", "_sdg", "waste", "num", "Waste generated (kg)", "Total waste generated on campus.")
         yearly_part("Sustainability", "_sdg", "recycled", "num", "Waste recycled or reused (kg)",
                     "Total waste recycled and reused.")
+        urls = {f["year"]: f["url"] for f in fs}
+        for block in [b for _, b in blocks] + [p[k] for p in out["progs"].values() for k in ("median", "intake") if p[k]]:
+            block["filing_urls"] = urls
         return out
 
     def college_crumbs(self, c):
@@ -814,11 +846,11 @@ class Site:
                "temporalCoverage": f"{self.years[0]}/{self.years[-1]}", "spatialCoverage": "India",
                "dateModified": self.data_date}]
         common = dict(verified=self.verified, cats=cats, n_colleges=len(self.colleges), n_filings=len(self.filings),
-                      n_values=n_values, years=self.years, states=sorted(self.states))
+                      n_values=n_values, years=self.years, states=self.dir_index)
         self.write("/", "home.html", ld=ld, title=f"{SITE_NAME}: placements and data of Indian colleges, from NIRF",
-                   description="Placements, median salaries, students, Ph.D and research figures of "
-                               f"{len(self.colleges)} Indian colleges and universities, as they reported them to "
-                               "NIRF (Government of India), 2019–2025. Free, plain and checked.", **common)
+                   description="Browse Indian colleges by NIRF category or state. Explore placements, median salaries, "
+                               f"students and research reported by {len(self.colleges)} institutions, "
+                               f"{self.years[0]}–{self.years[-1]}.", **common)
         az = sorted(self.colleges.values(), key=lambda c: c["name"].lower())
         crumbs = [("Home", "/"), ("All colleges", "/colleges/")]
         self.write("/colleges/", "colleges.html", group="lists", cs=az, crumbs=crumbs, ld=[self.crumbs_ld(crumbs)],

@@ -11,7 +11,7 @@ national AISHE register, and checks every value twice against the PDF.
 |---|---|
 | Filings | 6,214 (2019: 710 · 2020: 761 · 2021: 845 · 2022: 902 · 2023: 933 · 2024: 1,026 · 2025: 1,037) |
 | Values | 955,579 table values in 382 fields, plus 77,491 list values (startups, patents, programmes …). Another 47,462 cells are printed "-", "NA" or "Nil" and are kept as such |
-| Institutions | 860, of which 836 are linked to an AISHE record (the other 24 have no AISHE entry we could confirm; 7 of these were checked by hand) |
+| Institutions | 860 by NIRF ID (the site shows 856 pages: 4 institutions filed under two IDs share one AISHE record and one page), of which 836 are linked to an AISHE record (the other 24 have no AISHE entry we could confirm; 7 of these were checked by hand) |
 | Categories | All 17: Overall, University, College, Research, Engineering, Management, Pharmacy, Medical, Dental, Law, Architecture, Agriculture, Innovation, Open, Skill and State Public Universities, SDG Institutions |
 | Checked | Every value read by two independent methods and found to agree, except 44 checked by hand (see [How it was checked](#how-it-was-checked)) |
 

@@ -10,9 +10,11 @@
 {% macro peer_list(c, s) %}{% set f = s.f %}
 <h3>Next to other colleges</h3>
 <p class="muted">Each figure next to the same figure from the other colleges in NIRF's {{ CATS[s.cat][1] }} data for {{ f.year }}. "Higher than 70%" means that 70% of the others reported a lower number.</p>
-<ul class="ctx">{% for r in s.ctx.peers %}
-<li><span>{{ r.label }}</span><b>{{ figure(r.kind, r.value) }}</b>
-<small>Higher than {{ "all" if r.pct == 100 else r.pct ~ "% of" }} {{ r.others | num }} other colleges. Middle value: {{ figure(r.kind, r.middle) }}.</small></li>{% endfor %}
+<p class="source">The bars run from the lowest reported value (red) to the highest (green); colour shows the numerical range, not a judgement. <span class="peer-key peer-key-middle">Middle value</span> <span class="peer-key peer-key-value">This college</span></p>
+<ul class="ctx peer-list">{% for r in s.ctx.peers %}
+<li><div><span>{{ r.label }}</span><b>{{ figure(r.kind, r.value) }}</b>
+<small>Higher than {{ "all" if r.pct == 100 else r.pct ~ "% of" }} {{ r.others | num }} other colleges. Middle value: {{ figure(r.kind, r.middle) }}.</small></div>
+<div class="peer-scale" aria-hidden="true"><div class="peer-track"><i class="peer-marker peer-middle" style="left: {{ '%.3f' | format(r.middle_pos) }}%"></i><i class="peer-marker peer-value" style="left: {{ '%.3f' | format(r.value_pos) }}%"></i></div><div class="peer-ends"><span>{{ figure(r.kind, r.low) }}</span><span>{{ figure(r.kind, r.high) }}</span></div></div></li>{% endfor %}
 </ul>{% endmacro %}
 
 {% macro context_panel(c, s) %}{% set x = s.ctx %}
@@ -48,7 +50,7 @@
 
 {% macro pdf_link(f) %}{% if f.pdf %}<a href="{{ f.pdf }}" rel="nofollow noopener">original PDF on nirfindia.org</a>{% endif %}{% endmacro %}
 
-{% macro source(f) %}<p class="source">Source: {{ f.college.name }}'s NIRF {{ f.year }} {{ CATS[f.category][1] }} filing
+{% macro source(f) %}<p class="source">Source: {{ f.college.name }}'s <a href="{{ f.url }}">NIRF {{ f.year }} {{ CATS[f.category][1] }} filing</a>
 ({{ pdf_link(f) }}{% if f.pdf %} · {% endif %}<a href="{{ f.url }}">every table</a>).</p>{% endmacro %}
 
 {% macro college_li(c, extra="") %}<li><a href="{{ c.url }}"><b>{{ c.name }}</b><small>{{ c.city }}{% if c.city and c.state %}, {% endif %}{{ c.state }}{% if extra %} · {{ extra }}{% endif %}</small></a></li>{% endmacro %}
@@ -59,8 +61,8 @@
 {% if b.caution %}<p class="note">{{ b.caution }}</p>{% endif %}
 <details class="tbl"><summary>See the numbers</summary>
 <div class="scroll"><table><thead><tr>{% for col in b.cols %}<th>{{ col }}</th>{% endfor %}</tr></thead>
-<tbody>{% for r in b.rows %}<tr>{% for v in r %}<td>{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
-{% for n in b.notes %}<p class="source">* {{ n }}</p>{% endfor %}
+<tbody>{% for r in b.rows %}<tr>{% for v in r %}<td>{{ v | filing_links(b.filing_urls) }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+{% for n in b.notes %}<p class="source">* {{ n | filing_links(b.filing_urls) }}</p>{% endfor %}
 </details>
 </figure>{% endmacro %}
 

@@ -2,9 +2,9 @@
 {% block topsearch %}<span></span>{% endblock %}
 {% block main %}
 <h1>What did the college actually report?</h1>
-<p>Placements, median salaries, students, Ph.D and research figures of <b>{{ n_colleges | indian }} Indian colleges and
-universities</b>, as they reported them to <b>NIRF</b>, the Government of India's ranking framework, from {{ years[0] }}
-to {{ years[-1] }}. Free, with every figure linked to the college's own filing.</p>
+<p>Placements, median salaries, students and research figures of <b>{{ n_colleges | indian }} Indian colleges and
+universities</b>, as they reported them to <b>NIRF</b>, the Government of India's ranking framework, {{ years[0] }}
+to {{ years[-1] }}. Every figure links to the college's own filing.</p>
 
 <form class="search" action="/colleges/" method="get" role="search" style="padding:.4rem 0 1rem">
 <input type="search" name="q" placeholder="Type a college name or city" aria-label="Search a college" style="border:2px solid #0a4d8c">
@@ -13,7 +13,8 @@ to {{ years[-1] }}. Free, with every figure linked to the college's own filing.<
 
 <div class="herolinks">
 <p><a class="maplink" href="/rank/">Rank colleges by any figure</a></p>
-<p><a class="maplink" href="/map/">See colleges on a map, or find ones near you</a></p>
+<p><a class="maplink" href="/compare/">Compare colleges side by side</a></p>
+<p><a class="maplink" href="/map/">Find colleges near you on a map</a></p>
 </div>
 
 <h2>Browse by subject</h2>
@@ -24,8 +25,8 @@ to {{ years[-1] }}. Free, with every figure linked to the college's own filing.<
 </ul>
 
 <h2>Browse by state</h2>
-<ul class="chips">
-{% for st in states %}<li><a href="/state/{{ st | slug }}/">{{ st }}</a></li>{% endfor %}
+<ul class="links cols cols3">
+{% for st, slug, n_all, n_nirf in states %}<li><a href="/state/{{ slug }}/"><b>{{ st }}</b><small>{{ n_all | indian }} institutions{% if n_nirf %} · {{ n_nirf | indian }} with NIRF data{% endif %}</small></a></li>{% endfor %}
 </ul>
 
 <h2>Good to know</h2>

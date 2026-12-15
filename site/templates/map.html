@@ -1,23 +1,65 @@
-{% extends "base.html" %}
-{% block head %}<link rel="stylesheet" href="{{ asset('vendor/maplibre-gl.css') }}">{% endblock %}
-{% block main %}
-<h1>Map of colleges</h1>
-<p>{{ n_points | indian }} colleges. Tap a circle to zoom in, a dot to see the college.</p>
-<div class="map-tools">
-<select id="subject" aria-label="Subject"><option value="">All subjects</option>
-{% for cat, (slug, name, about), latest in cats %}<option value="{{ slug }}">{{ name }}</option>{% endfor %}
-</select>
-<button class="go" id="near" type="button">Near me</button>
-</div>
-<p class="legend"><span><i class="dot"></i> On the campus</span> <span><i class="dot hollow"></i> Not exact: district or town</span></p>
-<div id="map" role="region" aria-label="Map of colleges"></div>
-<div id="nearby"></div>
-<p class="source">{{ n.campus | indian }} dots are on the campus. {{ n.district | indian }} are at the centre of the
-college's district, as recorded by AISHE (Ministry of Education), which can be far from the campus.
-{{ n.city | indian }} with no district found are at the town centre. Locations from OpenStreetMap (via Nominatim) and
-GeoNames (via Open-Meteo). "Near me" uses your phone's location only inside your browser; it is never sent
-anywhere.</p>
-<noscript><p>The map needs JavaScript. You can also <a href="/states/">browse colleges by state</a>.</p></noscript>
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ title }} | {{ SITE_NAME }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ canonical }}">
+<meta name="theme-color" content="#0a4d8c">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{ asset('site.css') }}">
+<link rel="stylesheet" href="{{ asset('vendor/maplibre-gl.css') }}">
+<link rel="stylesheet" href="{{ asset('map.css') }}">
+{% for item in ld or [] %}<script type="application/ld+json">{{ item | tojson }}</script>{% endfor %}
+</head>
+<body class="map-page">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">{{ SITE_NAME }}</a>
+    <form class="search" action="/colleges/" method="get" role="search">
+      <input type="search" name="q" placeholder="Search a college or city" aria-label="Search a college or city">
+      <button type="submit">Search</button>
+    </form>
+    <nav class="nav" aria-label="Main">
+      <a href="/colleges/">Colleges</a>
+      <a href="/map/" aria-current="page">Map</a>
+      <a href="/rank/">Rank</a>
+      <a href="/compare/">Compare</a>
+      <a href="/how-to-read/">Help</a>
+    </nav>
+  </div>
+</header>
+<main class="map-viewer">
+  <div id="map" role="region" aria-label="Map of colleges"></div>
+  <div class="map-overlay">
+    <section class="map-panel" aria-label="Find colleges on the map">
+      <h1>Explore colleges</h1>
+      <p class="map-count">{{ n_points | indian }} colleges across India</p>
+      <form id="map-search" role="search" autocomplete="off">
+        <label for="college-search">Find a college</label>
+        <div class="map-search-box"><span aria-hidden="true">⌕</span><input id="college-search" type="search" placeholder="Search college, city or state" aria-controls="search-results" aria-describedby="search-status"><button type="submit" aria-label="Search colleges">Search</button></div>
+      </form>
+      <div id="search-status" class="map-status" role="status" aria-live="polite"></div>
+      <div id="search-results" class="map-results" aria-label="College search results" hidden></div>
+      <div class="map-tools">
+        <label class="map-subject" for="subject"><span>Subject</span><select id="subject"><option value="">All subjects</option>
+        {% for cat, (slug, name, about), latest in cats %}<option value="{{ slug }}">{{ name }}</option>{% endfor %}
+        </select></label>
+        <button class="map-near" id="near" type="button" aria-expanded="false" aria-controls="nearby"><span aria-hidden="true">◎</span> Near me</button>
+      </div>
+      <div id="nearby" class="map-results map-nearby" aria-live="polite" hidden></div>
+    </section>
+    <details class="map-info">
+      <summary>About the map</summary>
+      <div><p><span class="dot"></span> On the campus &nbsp; <span class="dot hollow"></span> District or town centre</p>
+      <p>{{ n.campus | indian }} dots are on campus. {{ n.district | indian }} are at district centres and {{ n.city | indian }} are at town centres; these may be far from the campus.</p>
+      <p>Locations from OpenStreetMap (via Nominatim) and GeoNames (via Open-Meteo). “Near me” uses your location only in your browser.</p></div>
+    </details>
+  </div>
+  <noscript><div class="map-nojs">The map needs JavaScript. You can <a href="/states/">browse colleges by state</a>.</div></noscript>
+</main>
 <script src="{{ asset('vendor/maplibre-gl.js') }}" defer></script>
 <script src="{{ asset('map.js') }}" defer></script>
-{% endblock %}
+</body>
+</html>

@@ -6,7 +6,7 @@
 <h2>{{ "Teachers and research" if id == "teachers" else label }}</h2>
 {% for s in sections if s.has[id] %}{% set f = s.f %}{% set t = f._tot %}
 <div class="subj">
-<h3><a href="{{ s.url }}">{{ CATS[s.cat][1] }}</a> <small class="muted">· NIRF {{ f.year }} filing</small></h3>
+<h3><a href="{{ s.url }}">{{ CATS[s.cat][1] }}</a> <small class="muted">· <a href="{{ f.url }}">NIRF {{ f.year }} filing</a></small></h3>
 {% if id == "ranking" %}
 {{ m.rank_panel(c, s) }}
 {% elif id == "context" %}

@@ -47,8 +47,12 @@ class Peers:
             all_values = self.values[(f["category"], f["year"], key)]
             others = len(all_values) - 1
             if others >= MIN_PEERS:
-                out.append(dict(key=key, label=label, kind=kind, value=v, middle=_middle(all_values),
-                                pct=int(100 * bisect_left(all_values, v) / others), others=others))
+                low, high = all_values[0], all_values[-1]
+                position = lambda n: 100 * (n - low) / (high - low) if high != low else 50
+                middle = _middle(all_values)
+                out.append(dict(key=key, label=label, kind=kind, value=v, middle=middle,
+                                pct=int(100 * bisect_left(all_values, v) / others), others=others,
+                                low=low, high=high, value_pos=position(v), middle_pos=position(middle)))
         return out
 
 

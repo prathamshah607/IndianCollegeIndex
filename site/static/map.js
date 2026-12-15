@@ -2,8 +2,12 @@
 // Tiles and style: OpenFreeMap (free, no key). "Near me" works out distances in the browser; nothing is sent.
 (function () {
   "use strict";
-  var all = null, map = null;
+  var all = null, map = null, currentPopup = null;
   var params = new URLSearchParams(location.search);
+  var search = document.getElementById("college-search"), results = document.getElementById("search-results");
+  var status = document.getElementById("search-status"), nearby = document.getElementById("nearby");
+  var nearButton = document.getElementById("near");
+  function hideNearby() { nearby.hidden = true; nearButton.setAttribute("aria-expanded", "false"); }
 
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
@@ -32,16 +36,55 @@
     var to = { center: at, offset: [0, map.getContainer().clientHeight * 0.3] };
     if (zoom) { to.zoom = zoom; to.duration = 0; }
     map.easeTo(to);
-    new maplibregl.Popup({ maxWidth: "300px", anchor: "bottom", offset: 12 }).setLngLat(at)
+    if (currentPopup) currentPopup.remove();
+    currentPopup = new maplibregl.Popup({ maxWidth: "300px", anchor: "bottom", offset: 12 }).setLngLat(at)
       .setHTML("<ul class=\"links\">" + props.map(function (p) { return line(p); }).join("") + "</ul>").addTo(map);
   }
   function zoomFor(p) { return p === "campus" ? 14 : p === "city" ? 11 : 9; }
+  function matches() {
+    var q = search.value.trim().toLocaleLowerCase();
+    if (!q || !all) return [];
+    var words = q.split(/\s+/);
+    return shown().features.filter(function (f) {
+      var p = f.properties, text = (p.n + " " + p.c + " " + p.s).toLocaleLowerCase();
+      return words.every(function (word) { return text.indexOf(word) !== -1; });
+    });
+  }
+  function updateSearch() {
+    results.replaceChildren();
+    if (!search.value.trim() || !all) { results.hidden = true; status.textContent = ""; return; }
+    var found = matches();
+    status.textContent = found.length ? found.length + (found.length === 1 ? " college found" : " colleges found") +
+      (found.length > 30 ? " · showing first 30" : "") : "No matching colleges with map locations.";
+    found.slice(0, 30).forEach(function (f) {
+      var p = f.properties, button = document.createElement("button"), title = document.createElement("strong"), detail = document.createElement("small");
+      button.type = "button"; title.textContent = p.n;
+      detail.textContent = p.c + ", " + p.s + (where(p) ? " · " + where(p) : "");
+      button.append(title, detail);
+      button.addEventListener("click", function () { selectCollege(f); });
+      results.appendChild(button);
+    });
+    results.hidden = !found.length;
+  }
+  function selectCollege(f) {
+    if (!map || !map.getSource("c")) { status.textContent = "The map is still loading. Try again in a moment."; return; }
+    results.hidden = true; hideNearby(); status.textContent = "";
+    search.value = f.properties.n;
+    popup(f.geometry.coordinates, [f.properties], zoomFor(f.properties.p));
+  }
   function fail() {
-    document.getElementById("nearby").innerHTML =
-      "<p>The map could not be loaded. You can <a href=\"/states/\">browse colleges by state</a>.</p>";
+    status.textContent = "The map could not be loaded. You can browse colleges using the link above.";
   }
 
-  fetch("/data/map.geojson").then(function (r) { return r.json(); }).then(function (data) {
+  search.addEventListener("input", function () { hideNearby(); updateSearch(); });
+  search.addEventListener("keydown", function (e) { if (e.key === "Escape") { results.hidden = true; status.textContent = ""; } });
+  document.getElementById("map-search").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var found = matches();
+    if (found.length) selectCollege(found[0]); else updateSearch();
+  });
+
+  fetch("/data/map.geojson").then(function (r) { if (!r.ok) throw new Error("Map data unavailable"); return r.json(); }).then(function (data) {
     all = data;
     map = new maplibregl.Map({ container: "map", style: "https://tiles.openfreemap.org/styles/liberty",
       center: [79, 22.5], zoom: window.innerWidth < 600 ? 3.3 : 4, cooperativeGestures: window.innerWidth < 600 });
@@ -90,11 +133,17 @@
     });
     document.getElementById("subject").addEventListener("change", function () {
       if (map.getSource("c")) map.getSource("c").setData(shown());
+      updateSearch();
+      hideNearby();
     });
+    updateSearch();
   }).catch(fail);
 
-  document.getElementById("near").addEventListener("click", function () {
+  nearButton.addEventListener("click", function () {
     var out = document.getElementById("nearby");
+    if (!out.hidden) { hideNearby(); return; }
+    results.hidden = true; status.textContent = ""; out.hidden = false;
+    nearButton.setAttribute("aria-expanded", "true");
     if (!all) { out.innerHTML = "<p>The map is still loading. Try again in a moment.</p>"; return; }
     if (!navigator.geolocation) { out.innerHTML = "<p>Your browser cannot share its location.</p>"; return; }
     out.innerHTML = "<p>Finding your location…</p>";

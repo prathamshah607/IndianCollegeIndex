@@ -1,0 +1,49 @@
+/* The map is the page. Panels scroll internally on small screens. */
+html, .map-page { width: 100%; height: 100%; overflow: hidden; }
+.map-page { margin: 0; background: #e6eef1; display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+.map-page > .top { flex: none; }
+.map-viewer { position: relative; width: 100%; flex: 1; min-height: 0; padding: 0; overflow: hidden; }
+.map-page #map { position: absolute; inset: 0; height: 100%; min-height: 0; margin: 0; border: 0; border-radius: 0; }
+.map-overlay { position: absolute; z-index: 2; top: max(20px, env(safe-area-inset-top)); left: max(20px, env(safe-area-inset-left)); width: min(390px, calc(100% - 80px)); max-height: calc(100% - 68px); display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+.map-overlay > * { pointer-events: auto; }
+.map-panel, .map-info { background: #fff; border: 1px solid #dbe3e8; border-radius: 12px; box-shadow: 0 5px 24px #132f4024; }
+.map-panel { padding: 15px; min-height: 0; display: flex; flex-direction: column; }
+.map-panel h1 { margin: 0; color: #102f42; font-size: 1.38rem; line-height: 1.2; }
+.map-count { margin: 3px 0 12px; color: #617b89; font-size: .85rem; }
+.map-panel label { display: block; color: #335467; font-size: .76rem; font-weight: 700; margin-bottom: 6px; }
+.map-search-box { display: flex; align-items: center; border: 1px solid #b9cad3; border-radius: 7px; overflow: hidden; }
+.map-search-box:focus-within { outline: 2px solid #2581b6; outline-offset: 1px; }
+.map-search-box > span { padding-left: 11px; font-size: 1.5rem; color: #547688; line-height: 1; }
+.map-search-box input { width: 100%; min-width: 0; height: 44px; padding: 0 8px; border: 0; outline: 0; font: inherit; font-size: .9rem; }
+.map-search-box button, .map-near { border: 0; font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; }
+.map-search-box button { align-self: stretch; padding: 0 12px; color: #fff; background: #116a9b; }
+.map-tools { display: flex; align-items: end; gap: 9px; margin-top: 13px; }
+.map-tools .map-subject { flex: 1; min-width: 0; margin: 0; }
+.map-subject span { display: block; margin-bottom: 6px; }
+.map-tools select { width: 100%; max-width: none; height: 42px; min-height: 0; background: #fff; border: 1px solid #b9cad3; color: #294a5c; }
+.map-near { height: 42px; padding: 0 13px; border: 1px solid #b9cad3; border-radius: 6px; background: #f6fafb; color: #175b80; white-space: nowrap; }
+.map-near span { font-size: 1.1rem; }
+.map-status { color: #5b7481; font-size: .8rem; }
+.map-status:not(:empty) { margin-top: 9px; }
+.map-results { overflow-y: auto; overscroll-behavior: contain; min-height: 0; margin-top: 8px; }
+.map-results[hidden] { display: none; }
+.map-results button { display: block; text-align: left; width: 100%; min-height: 44px; padding: 9px 5px; border: 0; border-bottom: 1px solid #e5ecef; background: #fff; color: #174b6a; font: inherit; font-size: .88rem; cursor: pointer; }
+.map-results button:hover, .map-results button:focus-visible { background: #eef7fa; }
+.map-results small { display: block; margin-top: 2px; color: #657d89; font-size: .78rem; }
+.map-nearby h2, .map-nearby h3 { font-size: .9rem; margin: 12px 0 3px; }
+.map-nearby p, .map-nearby .links { font-size: .82rem; margin: 5px 0; }
+.map-info { flex-shrink: 0; font-size: .78rem; color: #4c6877; overflow-y: auto; max-height: 25vh; }
+.map-page .map-info summary { min-height: 0; padding: 10px 14px; color: #245773; cursor: pointer; font-weight: 700; }
+.map-info div { padding: 0 14px 10px; }
+.map-info p { margin: 5px 0 9px; }
+.map-info .dot { width: 10px; height: 10px; }
+.map-nojs { position: absolute; top: 16rem; left: 2rem; z-index: 3; background: white; padding: 1rem; }
+@media (max-width: 600px) {
+  .map-overlay { top: max(10px, env(safe-area-inset-top)); left: max(10px, env(safe-area-inset-left)); width: calc(100% - 64px); max-height: calc(100% - 65px); gap: 7px; }
+  .map-panel { padding: 10px; }
+  .map-panel h1 { font-size: 1.1rem; }
+  .map-count { margin-bottom: 8px; font-size: .76rem; }
+  .map-tools { margin-top: 9px; }
+  .map-info { max-height: 20vh; }
+  .map-page .map-info summary { padding: 7px 10px; }
+}
