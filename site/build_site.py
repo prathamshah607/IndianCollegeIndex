@@ -949,12 +949,21 @@ def main():
             page = self.colleges.get(self.groups.get(key, key))
             if r.get("aishe_code") and page:
                 slug_of[r["aishe_code"]] = page["slug"]
-        by_state, parents = defaultdict(list), {}
+        by_state, parents, state_of = defaultdict(list), {}, {}
         with (d.DATA / "aishe_directory.csv").open(encoding="utf-8") as fh:
             for r in csv.DictReader(fh):
                 if r["parent_aishe_code"]:
                     parents[r["parent_aishe_code"]] = r["parent_name"]
                 by_state[r["state"]].append(r)
+                state_of[r["aishe_code"]] = r["state"]
+        # A few colleges are affiliated to a university in another state. They are listed in the university's own
+        # state file, under "elsewhere", so its page can show every affiliated college.
+        elsewhere = defaultdict(lambda: defaultdict(list))
+        for state, rows in by_state.items():
+            for r in rows:
+                home = state_of.get(r["parent_aishe_code"])
+                if home and home != state:
+                    elsewhere[home][r["parent_aishe_code"]].append(r)
         out = DIST / "data" / "directory"
         out.mkdir(parents=True, exist_ok=True)
         fields = ["aishe_name", "district", "aishe_code", "aishe_kind", "website", "year_established", "location",
@@ -967,7 +976,9 @@ def main():
             linked += n_linked
             used = {r["parent_aishe_code"] for r in rows if r["parent_aishe_code"]}
             doc = dict(state=state, fields=fields + ["nirf_slug"], rows=body,
-                       parents={k: parents[k] for k in sorted(used)})
+                       parents={k: parents[k] for k in sorted(used)},
+                       elsewhere={u: [[r[f] for f in fields] + [slug_of.get(r["aishe_code"], ""), d.slugify(r["state"])]
+                                      for r in kids] for u, kids in sorted(elsewhere[state].items())})
             (out / f"{slug}.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")),
                                               encoding="utf-8")
             index.append([state, slug, len(rows), n_linked])
