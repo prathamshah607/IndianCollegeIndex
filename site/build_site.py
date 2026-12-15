@@ -31,7 +31,7 @@ import explore
 from metrics import compare_metrics, general_metrics, latest_batch, program_metrics, rank_text
 
 SITE = (os.environ.get("SITE_URL") or "https://nirf-data.pages.dev").rstrip("/")
-SITE_NAME = "Indian College Data"
+SITE_NAME = "Indian College Index"
 TAGLINE = "What colleges reported to the Government of India, in plain words"
 HERE = Path(__file__).resolve().parent
 DIST = HERE / "dist"
@@ -856,7 +856,7 @@ class Site:
                "temporalCoverage": f"{self.years[0]}/{self.years[-1]}", "spatialCoverage": "India",
                "dateModified": self.data_date}]
         common = dict(verified=self.verified, cats=cats, n_colleges=len(self.colleges), n_filings=len(self.filings),
-                      n_values=n_values, years=self.years, states=self.dir_index,
+                      n_values=n_values, n_figures=getattr(self, "n_figures", 0), years=self.years, states=self.dir_index,
                       n_all=sum(i[2] for i in self.dir_index))
         self.write("/", "home.html", ld=ld, title=f"{SITE_NAME}: placements and data of Indian colleges, from NIRF",
                    description="Browse Indian colleges by NIRF category or state. Explore placements, median salaries, "

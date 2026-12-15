@@ -190,7 +190,7 @@
       else byUrl.set(p.u, f);
     });
     map = new maplibregl.Map({ container: "map", style: "https://tiles.openfreemap.org/styles/liberty",
-      center: [79, 22.5], zoom: window.innerWidth < 600 ? 3.3 : 4, cooperativeGestures: window.innerWidth < 600 });
+      center: [79, 22.5], zoom: window.innerWidth < 600 ? 3.3 : 4, pitch: params.get("view") === "3d" ? 60 : 0, cooperativeGestures: window.innerWidth < 600 });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
     // "style.load" fires once the style file is parsed; "load" would also wait for the base-map tiles.
     map.once("style.load", function () {

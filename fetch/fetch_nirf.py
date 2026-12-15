@@ -35,7 +35,7 @@ import requests
 
 BASE = "https://www.nirfindia.org"
 ID_RE = re.compile(r"IR-[A-Z]-[A-Z]-\d+")
-HEADERS = {"User-Agent": "Mozilla/5.0 (Indian College Data research; open-data project)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (Indian College Index research; open-data project)"}
 MANIFEST_FIELDS = ["nirf_id", "year", "category", "rank_page", "ranking_row", "url", "local_path",
                    "bytes", "sha256", "downloaded_at", "status", "error"]
 

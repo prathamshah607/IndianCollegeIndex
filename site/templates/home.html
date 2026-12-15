@@ -4,34 +4,19 @@
 <section class="brand-hero" style="background-image: url('{{ asset('graduation.webp') }}')">
 <div class="wrap">
 <div class="lead">
-<p class="eyebrow">Independent · free · no adverts</p>
-<h1>What did the college actually report?</h1>
-<p class="mission">Every year, colleges file official figures with the Government of India: placements, salaries,
-students, research. They sit in thousands of PDFs that few people read. We put them in one place, exactly as filed,
-so a family can check a college's own numbers before choosing it.</p>
-<ul class="pledge">
-<li><b>As filed.</b> We never adjust a figure. If a college reported it, we show it.</li>
-<li><b>Every number has a source.</b> Each one links to the college's own filing.</li>
-<li><b>Numbers, not verdicts.</b> We show figures and positions. We never say which college is better.</li>
-</ul>
-<p class="muted scope">{{ n_all | indian }} colleges and universities in India. {{ n_colleges | indian }} of them
-reported to <b>NIRF</b>, the Government of India's ranking framework, {{ years[0] }} to {{ years[-1] }}.</p>
-
+<h1>The best place to find college information across India</h1>
+<p class="mission">Placements, spending and quality figures for {{ n_all | indian }} higher education institutions, copied from
+the filings colleges make to the Government of India. Not from brochures.</p>
 <div class="finder">
+<label for="finder-q">Search for a college or city</label>
 <form id="finder" action="/colleges/" method="get" role="search">
-<input id="finder-q" type="search" name="q" placeholder="College or city" aria-label="Search every college in India"
+<input id="finder-q" type="search" name="q" placeholder="For example: IIT Madras, Pune, or a college name" aria-label="Search every college in India"
   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="finder-list" autocomplete="off">
-<button type="submit">Search</button>
+<a class="go" href="/colleges/">Advanced filters</a>
 </form>
 <ul id="finder-list" class="suggest" role="listbox" aria-label="Suggested colleges" hidden></ul>
 </div>
 <p id="finder-status" class="muted" aria-live="polite"></p>
-
-<div class="herolinks">
-<a class="btn" href="/rank/">Rank colleges</a>
-<a class="btn" href="/compare/">Compare colleges</a>
-<a class="btn" href="/map/">Colleges on a map</a>
-</div>
 </div>
 </div>
 </section>
@@ -39,6 +24,22 @@ reported to <b>NIRF</b>, the Government of India's ranking framework, {{ years[0
 <script src="{{ asset('finder.js') }}" defer></script>
 {% endblock %}
 {% block main %}
+
+<h2>Explore college information</h2>
+<div class="explore">
+<a href="/rank/"><b>Rank colleges</b><span>Order colleges by any of <strong>{{ n_figures | indian }} figures</strong> from their NIRF filings, such as placements, spending and research.</span></a>
+<a href="/compare/"><b>Compare colleges</b><span>Put up to several colleges side by side, figure by figure and year by year.</span></a>
+<a href="/map/?view=3d"><b>Explore Campuses in 3D</b><span>Tilt the map and zoom in on a campus to see its buildings in 3D, then open the college from the map.</span></a>
+</div>
+
+<h2>About this site</h2>
+<ul class="pledge">
+<li><svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5M5 10v8m4-8v8m6-8v8m4-8v8M3 20h18"/></svg><div><b>Straight from the government.</b> Every figure comes from a filing to NIRF or AISHE. Each one links to the filing. We never adjust a figure.</div></li>
+<li><svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M4 16l5-5 4 3 7-8"/><path d="M15 6h5v5"/></svg><div><b>Trends over time.</b> Compare a college's own filings for every year from {{ years[0] }} to {{ years[-1] }}.</div></li>
+<li><svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-2 8 2v16M9 9h2m2 0h2M9 13h2m2 0h2M10 21v-4h4v4"/></svg><div><b>{{ n_all | indian }} institutions.</b> {{ n_colleges | indian }} of them also reported placements, spending and quality figures to NIRF.</div></li>
+<li><svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></svg><div><b>Open source and open data.</b> The code is open source and the data is under the ODbL. <a href="/download/">Download the data and see the licences</a>.</div></li>
+<li><svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg><div><b>No adverts, no analytics.</b> We set no cookies and run no trackers.</div></li>
+</ul>
 
 <h2>Browse by subject</h2>
 <ul class="links cols">

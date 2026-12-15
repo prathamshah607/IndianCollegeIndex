@@ -15,7 +15,7 @@
       input.setAttribute("aria-expanded", "false"); input.removeAttribute("aria-activedescendant");
     }
     function mark(i) {
-      var rows = list.children;
+      var rows = list.querySelectorAll('li[role="option"]');
       if (active >= 0 && rows[active]) rows[active].setAttribute("aria-selected", "false");
       active = i;
       if (i >= 0 && rows[i]) {
@@ -41,11 +41,11 @@
         h += '<li role="option" class="all" id="' + list.id + '-' + (shown.length - 1) + '" aria-selected="false" data-href="' + esc(allUrl(q)) +
           '">See all ' + found.total.toLocaleString("en-IN") + " matches</li>";
       }
+      if (found.total) h = '<li class="count" role="presentation">' + found.total.toLocaleString("en-IN") + (found.total === 1 ? " match" : " matches") + "</li>" + h;
       list.innerHTML = h; active = -1;
       list.hidden = !shown.length;
       input.setAttribute("aria-expanded", shown.length ? "true" : "false");
-      status.textContent = found.total ? found.total.toLocaleString("en-IN") + (found.total === 1 ? " match." : " matches.")
-        : "No college matches. Try part of the name, or the city.";
+      status.textContent = found.total ? "" : "No college matches. Try part of the name, or the city.";
     }
 
     function start() {
@@ -65,8 +65,8 @@
     input.addEventListener("blur", function () { setTimeout(close, 150); });
     list.addEventListener("mousedown", function (e) { e.preventDefault(); });
     list.addEventListener("click", function (e) {
-      var li = e.target.closest("li");
-      if (li) choose(Array.prototype.indexOf.call(list.children, li));
+      var li = e.target.closest('li[role="option"]');
+      if (li) choose(Array.prototype.indexOf.call(list.querySelectorAll('li[role="option"]'), li));
     });
     function choose(i) {
       if (!shown[i]) return;

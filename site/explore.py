@@ -441,6 +441,7 @@ def core_database(path, site):
         for name in ("colleges", "college_groups", "filings", "filing_programmes", "figures", "figure_values", "latest"):
             count, = db.execute(f"SELECT count(*) FROM {name}").fetchone()
             print(f"  {name}: {count:,}")
+        site.n_figures = db.execute("SELECT count(*) FROM figures").fetchone()[0]
 
 
 def compress(path):

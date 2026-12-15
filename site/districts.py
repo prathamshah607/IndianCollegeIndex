@@ -39,7 +39,7 @@ def load_lookup():
 def refresh():
     saved = {district_key(r["state"], r["district"]): r for r in read_rows(CENTRES)} if CENTRES.exists() else {}
     try:
-        request = Request(URL, headers={"User-Agent": "IndianCollegeData/1.0"})
+        request = Request(URL, headers={"User-Agent": "IndianCollegeIndex/1.0"})
         with urlopen(request, timeout=10) as response:
             data = json.load(response)["data"]
         if data["truncated"] or len(data["rows"]) != data["total"] or not data["rows"]:

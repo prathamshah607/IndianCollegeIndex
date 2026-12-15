@@ -33,7 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "fetch"))
 import fetch_nirf as fn  # noqa: E402
 
 BASE = "https://www.nirfindia.org"
-HEADERS = {"User-Agent": "Mozilla/5.0 (Indian College Data research; open-data project)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (Indian College Index research; open-data project)"}
 ID_RE = re.compile(r"IR-([A-Z])-([A-Z])-(\d+)")
 BANDS = ("150", "200", "300")
 

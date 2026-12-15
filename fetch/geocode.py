@@ -42,7 +42,7 @@ DISTRICT_ALIASES = {"kancheepuram": "kanchipuram", "kamrup metro": "kamrup metro
                     "mumbai": "mumbai city", "davangere": "davanagere", "pondicherry": "puducherry",
                     "south andamans": "south andaman", "east singhbum": "east singhbhum",
                     "udam singh nagar": "udham singh nagar", "ahmednagar": "ahilyanagar", "gurugram": "gurgaon"}
-UA = {"User-Agent": "IndianCollegeData-geocoder/1.0 (one-time batch for an open-data college site)"}
+UA = {"User-Agent": "IndianCollegeIndex-geocoder/1.0 (one-time batch for an open-data college site)"}
 MAX_KM = 60
 COLS = ["inst_key", "lat", "lon", "precision", "source", "matched", "city_lat", "city_lon", "city_matched",
         "km_from_city", "query", "fetched_at"]

@@ -32,7 +32,7 @@
 </div>
 <p id="status" class="muted" aria-live="polite">{{ cs|length | indian }} institutions with NIRF data, A to Z.</p>
 <ul class="links cols" id="list">
-{% for c in cs %}<li data-s="{{ c.state | slug }}" data-t="{{ nirf_type.get(c.slug, '') }}" data-c="{{ college_subjects[c.slug] | join(' ') }}"><a href="{{ c.url }}"><b>{{ c.name }}</b><small>{{ c.city }}{% if c.city and c.state %}, {% endif %}{{ c.state }}</small></a></li>
+{% for c in cs %}<li data-s="{{ c.state | slug }}" data-t="{{ nirf_type.get(c.slug, '') }}" data-c="{{ college_subjects[c.slug] | join(' ') }}"><a href="{{ c.url }}"><b>{{ c.name }}</b><span class="tag">NIRF data</span><small>{{ c.city }}{% if c.city and c.state %}, {% endif %}{{ c.state }}</small></a></li>
 {% endfor %}
 </ul>
 <ul class="links cols" id="all-list" hidden></ul>

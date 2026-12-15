@@ -16,9 +16,10 @@
 <body class="map-page">
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/">{{ SITE_NAME }}</a>
+    <a class="brand" href="/"><img src="/static/favicon.svg" alt="" width="30" height="30">{{ SITE_NAME }}</a>
     <span></span>
     <nav class="nav" aria-label="Main">
+      <a href="/"{% if path == "/" %} aria-current="page"{% endif %}>Home</a>
       <a href="/colleges/">Search</a>
       <a href="/map/" aria-current="page">Map</a>
       <a href="/rank/">Rank</a>
