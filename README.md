@@ -194,4 +194,4 @@ from an ordinary connection.
 - **Data** (everything else in `nirf_data/`: the dataset, the parsed files, `institutions.csv`, `missing.csv`
   and the check results): Open Database License (ODbL)
   1.0 ([LICENSE-DATA-ODbL.txt](LICENSE-DATA-ODbL.txt)). You may use, share and adapt it, including commercially, if
-  you credit this project, and share any adapted database under the ODbL as well.
+  you credit this project, and share any adapted database under the ODbL as well.# IndianCollegeIndex
