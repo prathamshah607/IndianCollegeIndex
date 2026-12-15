@@ -1,27 +1,28 @@
 /* global importScripts, initSqlJs */
 
-let database;
+let database, databaseUrl;
+const figureLoads = new Map();
 
 class QueryError extends Error {}
 
-async function readDatabase(url) {
+async function readAsset(url) {
   if (typeof DecompressionStream !== "function") {
     throw new QueryError("This browser can’t open the ranking data. You can still use the individual figure pages.");
   }
   const response = await fetch(url);
   if (!response.ok || !response.body) throw new Error("Ranking data unavailable");
-  const unpacked = response.body.pipeThrough(new DecompressionStream("gzip"));
-  return new Uint8Array(await new Response(unpacked).arrayBuffer());
+  return new Response(response.body.pipeThrough(new DecompressionStream("gzip")));
 }
 
-async function openDatabase({ databaseUrl, loaderUrl, wasmUrl }) {
+async function openDatabase({ databaseUrl: url, loaderUrl, wasmUrl }) {
   const start = performance.now();
+  databaseUrl = new URL(url, self.location.href);
   const loadEngine = Promise.resolve().then(() => {
     importScripts(loaderUrl);
     return initSqlJs({ locateFile: () => wasmUrl });
   });
-  const [SQL, bytes] = await Promise.all([loadEngine, readDatabase(databaseUrl)]);
-  const db = new SQL.Database(bytes);
+  const [SQL, bytes] = await Promise.all([loadEngine, readAsset(databaseUrl).then(response => response.arrayBuffer())]);
+  const db = new SQL.Database(new Uint8Array(bytes));
   try {
     db.run("PRAGMA query_only = ON");
     db.exec("SELECT figure FROM figures LIMIT 1");
@@ -32,6 +33,32 @@ async function openDatabase({ databaseUrl, loaderUrl, wasmUrl }) {
     throw error;
   }
   return { elapsedMs: performance.now() - start };
+}
+
+async function importFigure(figure) {
+  const file = database.exec("SELECT filename FROM figure_files WHERE figure = ?", [figure])[0];
+  if (!file) return;
+  const response = await readAsset(new URL(file.values[0][0], databaseUrl));
+  const rows = await response.text();
+  database.run("PRAGMA query_only = OFF");
+  try {
+    // Let SQLite parse the original numbers so large integers keep their precision.
+    database.run(`INSERT INTO figure_values (filing_id, figure, period, value, is_latest)
+        SELECT json_extract(value, '$[0]'), ?, json_extract(value, '$[1]'), json_extract(value, '$[2]'), 1
+        FROM json_each(?)`, [figure, rows]);
+  } finally {
+    database.run("PRAGMA query_only = ON");
+  }
+}
+
+function loadFigure(figure) {
+  if (!figureLoads.has(figure)) {
+    figureLoads.set(figure, importFigure(figure).catch(() => {
+      figureLoads.delete(figure);
+      throw new QueryError("Some ranking data couldn’t load. Try showing the ranking again.");
+    }));
+  }
+  return figureLoads.get(figure);
 }
 
 function addNumber(values, value) {
@@ -160,11 +187,12 @@ function queryMessage(error) {
   return "This query couldn’t run. Check the SQL and try again.";
 }
 
-self.onmessage = async ({ data: { id, action, config, sql, maxRows, withCsv } }) => {
+self.onmessage = async ({ data: { id, action, config, sql, maxRows, withCsv, figures = [] } }) => {
   try {
     if (action === "load") {
       self.postMessage({ id, result: await openDatabase(config) });
     } else if (action === "query") {
+      if (figures.length) await Promise.all(figures.map(loadFigure));
       self.postMessage({ id, running: true });
       self.postMessage({ id, result: runQuery(sql, maxRows, withCsv) });
     }

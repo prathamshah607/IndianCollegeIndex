@@ -1,8 +1,9 @@
-"""Build the SQLite database used by the browser ranking page."""
+"""Build the static data used by the browser ranking page."""
 
 import csv
 import gzip
 import hashlib
+import json
 import re
 import shutil
 import sqlite3
@@ -444,28 +445,63 @@ def core_database(path, site):
         site.n_figures = db.execute("SELECT count(*) FROM figures").fetchone()[0]
 
 
-def compress(path):
-    compressed = path.with_suffix(".sqlite.gz")
+def publish(path, destination):
+    compressed = path.with_name(path.name + ".gz")
     with path.open("rb") as src, compressed.open("wb") as dst:
         with gzip.GzipFile(fileobj=dst, filename="", mode="wb", compresslevel=9, mtime=0) as stream:
             shutil.copyfileobj(src, stream)
     size = compressed.stat().st_size
-    print(f"  {size:,} bytes compressed, {path.stat().st_size:,} bytes unpacked")
     if size > PAGES_FILE_LIMIT:
-        raise ValueError(f"Ranking database exceeds the {PAGES_FILE_LIMIT:,}-byte Pages limit ({size:,} bytes)")
+        raise ValueError(f"{path.name} exceeds the {PAGES_FILE_LIMIT:,}-byte Pages limit ({size:,} bytes)")
     digest = hashlib.sha256()
     with compressed.open("rb") as file:
         for chunk in iter(lambda: file.read(1024 * 1024), b""):
             digest.update(chunk)
-    return compressed, f"{path.stem}.{digest.hexdigest()[:12]}.sqlite.gz", size
+    name = f"{path.stem}.{digest.hexdigest()[:12]}{path.suffix}.gz"
+    compressed.replace(destination / name)
+    return name, size
+
+
+def form_database(path, core, destination):
+    """Copy the catalogue and filing data once, with numeric headline values in separate files."""
+    count = size = 0
+    with closing(sqlite3.connect(path)) as db:
+        db.executescript(SCHEMA)
+        db.execute("ATTACH DATABASE ? AS core", (str(core),))
+        for name in ("colleges", "college_groups", "filings", "filing_programmes", "figures"):
+            db.execute(f"INSERT INTO {name} SELECT * FROM core.{name}")
+        db.execute("CREATE TABLE figure_files (figure TEXT PRIMARY KEY REFERENCES figures, filename TEXT NOT NULL)")
+        for figure, in db.execute("SELECT figure FROM figures ORDER BY figure"):
+            rows = db.execute("""
+                SELECT filing_id, period, value
+                FROM core.figure_values
+                WHERE figure = ? AND is_latest = 1 AND typeof(value) IN ('integer', 'real')
+                ORDER BY filing_id
+            """, (figure,)).fetchall()
+            if not rows:
+                continue
+            values = path.with_name(f"{figure}.json")
+            values.write_text(json.dumps(rows, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+            filename, bytes_written = publish(values, destination)
+            db.execute("INSERT INTO figure_files VALUES (?, ?)", (figure, filename))
+            count += 1
+            size += bytes_written
+        db.commit()
+        db.execute("VACUUM")
+    print(f"  Ranking figures: {count:,} files, {size:,} bytes compressed in total")
 
 
 def export(site, destination):
     print("Building ranking database")
     destination.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix="rank-", dir=destination) as directory:
-        core = Path(directory) / "core.sqlite"
+        working = Path(directory)
+        core = working / "core.sqlite"
         core_database(core, site)
-        path, name, size = compress(core)
-        path.replace(destination / name)
-        return {"url": f"/data/rank/{name}", "bytes": size}
+        core_name, core_size = publish(core, destination)
+        form = working / "form.sqlite"
+        form_database(form, core, destination)
+        form_name, form_size = publish(form, destination)
+        print(f"  Ranking catalogue: {form_size:,} bytes compressed")
+        print(f"  Full SQL database: {core_size:,} bytes compressed, {core.stat().st_size:,} bytes unpacked")
+        return {"url": f"/data/rank/{form_name}", "query_url": f"/data/rank/{core_name}"}

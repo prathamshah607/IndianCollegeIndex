@@ -28,9 +28,9 @@ def open_database(path):
 
 
 def unpack(dist, temporary):
-    paths = list((dist / "data" / "rank").glob("*.sqlite*"))
+    paths = list((dist / "data" / "rank").glob("core.*.sqlite.gz"))
     if len(paths) != 1:
-        raise ValueError(f"Expected one ranking database, found {len(paths)}")
+        raise ValueError(f"Expected one full ranking database, found {len(paths)}")
     path = paths[0]
     size = path.stat().st_size
     if size > PAGES_FILE_LIMIT:

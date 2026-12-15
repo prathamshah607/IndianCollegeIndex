@@ -2,12 +2,13 @@
 {% block head %}<link rel="stylesheet" href="{{ asset('rank.css') }}">{% endblock %}
 {% block main %}
 <article class="rank-page" id="rank-app"
-  data-database-url="{{ rank_data.url }}" data-worker-url="{{ asset('rank-worker.js') }}"
+  data-database-url="{{ rank_data.url }}" data-query-database-url="{{ rank_data.query_url }}"
+  data-worker-url="{{ asset('rank-worker.js') }}"
   data-loader-url="{{ asset('vendor/sql-wasm.js') }}" data-wasm-url="{{ asset('vendor/sql-wasm.wasm') }}"
   data-query-url="{{ asset('rank-query.js') }}" data-sql-url="{{ asset('rank-sql.js') }}">
   <h1>Rank colleges</h1>
   <p>Pick one or more figures that colleges reported. Every row shows each figure and the college's position on it. This is not NIRF's ranking.</p>
-  <p class="note rank-phone-note">This page works best on a laptop. On a phone it can take a minute to load.</p>
+  <p class="note rank-phone-note">This page works best on a laptop. Custom SQL queries may take longer on a phone.</p>
 
   <div id="rank-status" class="rank-status" hidden>
     <p id="rank-message" role="status"></p>

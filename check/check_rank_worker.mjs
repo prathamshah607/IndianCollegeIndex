@@ -1,7 +1,7 @@
 // Run after a full site build: node check/check_rank_worker.mjs
 import assert from "node:assert/strict";
 import { readdirSync } from "node:fs";
-import { resolve } from "node:path";
+import { basename, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { Worker as NodeWorker } from "node:worker_threads";
 import { test } from "node:test";
@@ -10,8 +10,15 @@ import { namedRows, programmeQuery, RankDatabase, rankLink, rankQueries, readCat
 
 const staticDir = new URL("../site/static/", import.meta.url);
 const dist = resolve(process.env.RANK_DIST || fileURLToPath(new URL("../site/dist/", import.meta.url)));
-const files = readdirSync(resolve(dist, "data/rank")).filter(file => /^core\.[a-f0-9]+\.sqlite\.gz$/.test(file));
-assert.equal(files.length, 1, "Build the site to create one ranking database before running this check");
+const dataDir = resolve(dist, "data/rank");
+const files = readdirSync(dataDir);
+const fetched = [];
+
+function databaseUrl(name) {
+  const matches = files.filter(file => file.startsWith(`${name}.`) && file.endsWith(".sqlite.gz"));
+  assert.equal(matches.length, 1, `Build the site to create the ${name} database before running this check`);
+  return pathToFileURL(resolve(dataDir, matches[0])).href;
+}
 
 // Run the real browser worker in a separate Node thread with a local file in place of HTTP.
 globalThis.Worker = class {
@@ -22,18 +29,26 @@ globalThis.Worker = class {
       const { parentPort, workerData } = require("node:worker_threads");
       const { createReadStream } = require("node:fs");
       const { Readable } = require("node:stream");
-      const { fileURLToPath } = require("node:url");
+      const { fileURLToPath, pathToFileURL } = require("node:url");
       globalThis.self = globalThis;
+      globalThis.location = pathToFileURL(workerData);
       globalThis.postMessage = data => parentPort.postMessage(data);
       globalThis.importScripts = url => { globalThis.initSqlJs = require(fileURLToPath(url)); };
-      globalThis.fetch = async url => new Response(Readable.toWeb(createReadStream(fileURLToPath(url))));
+      globalThis.fetch = async url => {
+        const path = fileURLToPath(url);
+        parentPort.postMessage({ fetched: path });
+        return new Response(Readable.toWeb(createReadStream(path)));
+      };
       require(workerData);
       parentPort.on("message", data => globalThis.onmessage({ data }));
     `, { eval: true, workerData: fileURLToPath(url) });
   }
 
   addEventListener(type, receive) {
-    this.#thread.on(type, value => receive(type === "message" ? { data: value } : value));
+    this.#thread.on(type, value => {
+      if (type === "message" && value.fetched) fetched.push(basename(value.fetched));
+      else receive(type === "message" ? { data: value } : value);
+    });
   }
 
   postMessage(message) { this.#thread.postMessage(message); }
@@ -44,8 +59,38 @@ const config = {
   workerUrl: new URL("rank-worker.js", staticDir).href,
   loaderUrl: new URL("vendor/sql-wasm.js", staticDir).href,
   wasmUrl: fileURLToPath(new URL("vendor/sql-wasm.wasm", staticDir)),
-  databaseUrl: pathToFileURL(resolve(dist, "data/rank", files[0])).href,
+  databaseUrl: databaseUrl("core"),
 };
+
+test("ranking form loads selected figures and matches the full SQL database", async t => {
+  const form = new RankDatabase({ ...config, databaseUrl: databaseUrl("form") });
+  const full = new RankDatabase(config);
+  t.after(() => { form.close(); full.close(); });
+
+  const offset = fetched.length;
+  const catalogue = await readCatalogue(form);
+  assert.match(fetched[offset], /^form\./);
+  assert.equal(fetched.length - offset, 1);
+
+  const filters = { year: "2025", figures: [{ figure: "students", order: "high" }] };
+  const queries = rankQueries(filters);
+  const options = { figures: ["students"], withCsv: true };
+  const [results, missing] = await Promise.all([form.query(queries.results, options), form.query(queries.missing, options)]);
+  assert.deepEqual(fetched.slice(offset + 1), [files.find(file => file.startsWith("students."))]);
+  assert.ok(results.rowCount > 0 && missing.rowCount > 0);
+  for (const [name, result] of Object.entries({ results, missing })) {
+    const expected = await full.query(queries[name], { withCsv: true });
+    assert.deepEqual(result.rows, expected.rows);
+    assert.equal(await result.file.text(), await expected.file.text());
+  }
+  assert.deepEqual(catalogue, await readCatalogue(full));
+
+  const second = rankQueries({ ...filters, year: "recent", figures: [...filters.figures, { figure: "faculty", order: "low" }] });
+  const nextOffset = fetched.length;
+  const next = await form.query(second.results, { figures: ["students", "faculty"] });
+  assert.deepEqual(fetched.slice(nextOffset), [files.find(file => file.startsWith("faculty."))]);
+  assert.deepEqual(next.rows, (await full.query(second.results)).rows);
+});
 
 test("ranking worker with the exported SQLite database", async t => {
   const db = new RankDatabase(config);

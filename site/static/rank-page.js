@@ -347,10 +347,13 @@
             readRankLink, rankLink, tableColumnsQuery } = query;
     MAX_FIGURES = query.MAX_FIGURES;
     const unavailable = error => updateStatus(error.message || "The ranking data couldn’t load.", true);
-    const db = new RankDatabase({
-      databaseUrl: app.dataset.databaseUrl, workerUrl: app.dataset.workerUrl,
+    const config = {
+      workerUrl: app.dataset.workerUrl,
       loaderUrl: app.dataset.loaderUrl, wasmUrl: app.dataset.wasmUrl,
-    }, { onCrash: unavailable });
+    };
+    const db = new RankDatabase({ ...config, databaseUrl: app.dataset.databaseUrl }, { onCrash: unavailable });
+    const sqlDb = new RankDatabase({ ...config, databaseUrl: app.dataset.queryDatabaseUrl });
+    if (readRankLink(location.search).sql !== null) sqlDb.load().catch(() => {});
     const catalogue = await readCatalogue(db);
     const figures = new Map(catalogue.figures.map(figure => [figure.figure, figure]));
     const families = new Map();
@@ -377,7 +380,7 @@
     setOptions(controls.state, "All states", states.map(state => [state, state]));
     const editor = sqlPage.setupSqlEditor({
       byId, figures: catalogue.figures, year: years[0],
-      readTables: async tables => namedRows(await db.query(tableColumnsQuery(tables), { maxRows: Infinity })),
+      readTables: async tables => namedRows(await sqlDb.query(tableColumnsQuery(tables), { maxRows: Infinity })),
       run: sql => showSql(sql),
     });
 
@@ -545,8 +548,11 @@
         filters = { ...filters, figures: unique };
         if (unique.length < 2) filters.method = "average";
         const queries = rankQueries(filters);
-        const [results, missing] = await Promise.all([db.query(queries.results, { withCsv: true }),
-                                                     db.query(queries.missing, { maxRows: Infinity })]);
+        const requiredFigures = unique.map(entry => entry.figure);
+        const [results, missing] = await Promise.all([
+          db.query(queries.results, { figures: requiredFigures, withCsv: true }),
+          db.query(queries.missing, { figures: requiredFigures, maxRows: Infinity }),
+        ]);
         if (id !== request) return;
         const figs = unique.map(entry => ({ ...entry, figure: figures.get(entry.figure) }));
         const count = number.format(results.rowCount);
@@ -578,10 +584,13 @@
 
     async function showSql(sql, historyMode = "push") {
       const id = ++request;
-      editor.message("Running query…");
+      editor.message("Opening the SQL database…");
       byId("progress").textContent = "";
       try {
-        const result = await db.query(sql, { withCsv: true });
+        await sqlDb.load();
+        if (id !== request) return;
+        editor.message("Running query…");
+        const result = await sqlDb.query(sql, { withCsv: true });
         if (id !== request) return;
         editor.render(result);
         editor.message("");
@@ -589,8 +598,7 @@
         publish(result, { sql }, historyMode, "nirf-query.csv");
       } catch (error) {
         if (id !== request) return;
-        if (error instanceof RankUnavailableError) unavailable(error);
-        else editor.message(error.message);
+        editor.message(error.message);
       }
     }
 

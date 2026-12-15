@@ -45,9 +45,9 @@ export class RankDatabase {
     return this.#ready;
   }
 
-  async query(sql, { maxRows = SCREEN_ROW_LIMIT, withCsv = false } = {}) {
+  async query(sql, { maxRows = SCREEN_ROW_LIMIT, withCsv = false, figures = [] } = {}) {
     await this.load();
-    return this.#send({ action: "query", sql, maxRows, withCsv });
+    return this.#send({ action: "query", sql, maxRows, withCsv, figures });
   }
 
   close() {
