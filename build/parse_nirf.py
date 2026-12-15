@@ -98,6 +98,7 @@ UNITS.update({"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60,
               "ninteen": 19, "fourty": 40, "ninty": 90})
 SCALES = {"thousand": 10**3, "thousands": 10**3, "lakh": 10**5, "lakhs": 10**5, "lac": 10**5, "lacs": 10**5,
           "crore": 10**7, "crores": 10**7, "million": 10**6, "billion": 10**9}
+DIGIT_WORDS = {"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"}
 FILLER = {"rs", "rupees", "rupee", "inr", "only", "and", "zero paisa", "paise", "paisa"}
 
 
@@ -109,6 +110,10 @@ def words_to_number(text):
     toks = [x for x in toks if x not in FILLER]
     if not toks:
         return None
+    # Read out digit by digit ("two five four eight zero one nine four" = 25480194): two or more bare digit words
+    # in a row and nothing else. In ordinary number words a digit word is never followed by another ("two five").
+    if len(toks) >= 2 and all(x in DIGIT_WORDS for x in toks):
+        return int("".join(str(UNITS[x]) for x in toks))
     if {"million", "billion"} & set(toks) and {"lakh", "lakhs", "lac", "lacs", "crore", "crores"} & set(toks):
         return None               # two number systems mixed ("one million twenty three crore"): no reading is safe
     # A scale word multiplies everything before it that is at a smaller scale: "one thousand twenty two crore" is

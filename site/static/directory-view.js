@@ -61,9 +61,8 @@
     if (!r) return missing();
     var name = r[F.aishe_name], nirf = r[F.nirf_slug], pc = r[F.parent_aishe_code], pname = doc.parents[pc] || "", parent = "";
     if (pc && pname) {
-      var pr = doc.rows.filter(function (x) { return x[F.aishe_code] === pc; })[0];
-      parent = pr ? '<a href="' + (pr[F.nirf_slug] ? "/college/" + pr[F.nirf_slug] + "/" :
-        "/directory/view/?s=" + s + "&c=" + encodeURIComponent(pc)) + '">' + esc(pname) + "</a>" : esc(pname);
+      var parentUrl = (doc.parent_urls || {})[pc];
+      parent = parentUrl ? '<a href="' + esc(parentUrl) + '">' + esc(pname) + "</a>" : esc(pname);
     }
     document.title = name + " | Directory | " + document.title.split("|").pop().trim();
     box.innerHTML =
@@ -80,7 +79,7 @@
         row("Managed by", esc(r[F.management])) +
         row("Type", esc(r[F.type])) +
         row("Location", esc(r[F.location])) +
-        row("Part of", parent) +
+        row("Affiliated to", parent) +
         row("AISHE code", esc(code)) +
       "</dl>" +
       (r[F.aishe_kind] === "university" ? '<div id="kids"></div>' : "") +

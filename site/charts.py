@@ -122,6 +122,31 @@ def columns(points, kind, label, color=BLUE, unit=None):
     return "".join(out)
 
 
+def line(points, label):
+    """Score over years. points = [(year, value)], oldest first. Every point carries its value as text, so there
+    is no y-axis; the line starts from a padded minimum, not zero, so small moves stay visible (the table below
+    the chart has every figure)."""
+    pts = [(str(x), float(v)) for x, v in points if v is not None]
+    if len(pts) < 2:
+        return ""
+    top, bottom, left, right = 28, 28, 24, 24
+    ph, pw = H - top - bottom, W - left - right
+    lo, hi = min(v for _, v in pts), max(v for _, v in pts)
+    pad = (hi - lo) * 0.25 or 1
+    lo, hi = lo - pad, hi + pad
+    xy = [(left + pw * i / (len(pts) - 1), top + ph * (1 - (v - lo) / (hi - lo))) for i, (_, v) in enumerate(pts)]
+    out = [f'<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(label)}">',
+           f'<line x1="{left}" x2="{W - right}" y1="{top + ph + 6}" y2="{top + ph + 6}" stroke="{GRID}" stroke-width="1"/>',
+           f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in xy)}" fill="none" stroke="{BLUE}" '
+           f'stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>']
+    for (x, v), (cx, cy) in zip(pts, xy):
+        out.append(f'<g><title>{escape(x)}: {v:.2f} out of 100</title><circle cx="{cx:.1f}" cy="{cy:.1f}" r="4.5" fill="{BLUE}"/>'
+                   f'<text x="{cx:.1f}" y="{cy - 10:.1f}" text-anchor="middle" class="vl">{v:.2f}</text>'
+                   f'<text x="{cx:.1f}" y="{H - 8}" text-anchor="middle" class="xl">{escape(x)}</text></g>')
+    out.append("</svg>")
+    return "".join(out)
+
+
 def stacked_columns(xs, names, rows, kind, label, unit=None):
     """Parts over time. xs = x labels; names = part names (<= 4, fixed colour order); rows[i][j] = value of part j
     in column i (None = not reported). Total printed on top; legend above (HTML)."""

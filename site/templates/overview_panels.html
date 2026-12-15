@@ -1,7 +1,7 @@
 {% import "macros.html" as m %}
 {# A college ranked in several subjects: each tab shows the latest figures for every subject,
    with a link to that subject's page (charts, every year) opened on the same tab. #}
-{% for id, label in tabs if id != "questions" %}
+{% for id, label in tabs if id not in ["questions", "affiliated-colleges"] %}
 <section class="panel" id="{{ id }}" role="tabpanel" aria-labelledby="tab-{{ id }}">
 <h2>{{ "Teachers and research" if id == "teachers" else label }}</h2>
 {% for s in sections if s.has[id] %}{% set f = s.f %}{% set t = f._tot %}

@@ -214,6 +214,11 @@
     };
   }
 
+  // Figures the filings give both as a count and as a percentage. Each pair becomes one figure with a "Show as" choice.
+  // [count figure, percentage figure], without the programme suffix.
+  const PAIRS = [["graduated", "ontime"], ["placed_count", "placed"], ["higher_studies_count", "higher_studies"],
+                 ["admitted", "seats"], ["waste_recycled_kg", "waste_recycled"], ["energy_generated", "energy_made_on_campus"]];
+
   const orderLabel = order => (order === "low" ? "Lowest first" : "Highest first");
 
   // One row per figure: the figure, its programme when it has one, and which end to start from.
@@ -225,13 +230,16 @@
 
     function resolved(row) {
       const family = families.get(row.family.value);
-      return family.options.get(row.programme.value) || family.options.get("");
+      const source = row.show.value === "number" && family.counts ? family.counts : family.options;
+      return source.get(row.programme.value) || source.get("");
     }
 
     function fillProgrammes(row, preferred = "") {
       const family = families.get(row.family.value);
       const keys = [...family.options.keys()].filter(Boolean).sort(programmeOrder);
       row.programmeField.hidden = !keys.length;
+      row.showField.hidden = !family.counts;
+      if (!family.counts) row.show.value = "percent";
       row.programme.replaceChildren(...keys.map(key => new Option(programmeLabel(key), key)));
       row.manual = keys.includes(preferred);
       if (row.manual) row.programme.value = preferred;
@@ -266,15 +274,25 @@
       row.order.append(new Option("Highest first", "high"), new Option("Lowest first", "low"));
       row.remove = element("button", "Remove", "rank-link");
       row.remove.type = "button";
+      row.show = element("select");
+      row.show.append(new Option("Percentage", "percent"), new Option("Number", "number"));
+      row.showField = labelled("Show as", row.show);
       row.programmeField = labelled("Programme", row.programme);
       row.programmeField.hidden = true;
       row.familyField = labelled("Figure", row.family);
-      wrap.append(row.familyField, row.programmeField, labelled("Start with", row.order), row.remove);
+      row.orderField = labelled("Start with", row.order);
+      row.familyField.classList.add("rank-f-figure");
+      row.programmeField.classList.add("rank-f-programme");
+      row.showField.classList.add("rank-f-show");
+      row.orderField.classList.add("rank-f-order");
+      wrap.append(row.familyField, row.programmeField, row.showField, row.orderField, row.remove);
       row.el = wrap;
       row.family.value = families.has(spec.family) ? spec.family : "students";
       fillProgrammes(row, spec.programme || "");
-      if (spec.order) row.order.value = spec.order;
+      if (spec.show && !row.showField.hidden) row.show.value = spec.show;
+      row.order.value = spec.order || resolved(row).default_order;
       row.family.addEventListener("change", () => { fillProgrammes(row); onChange(); });
+      row.show.addEventListener("change", () => { row.order.value = resolved(row).default_order; });
       row.programme.addEventListener("change", () => { row.manual = true; });
       row.remove.addEventListener("click", () => {
         const index = rows.indexOf(row);
@@ -311,10 +329,15 @@
     };
   }
 
+  const alias = new Map();   // count family -> the merged family it lives in
+
   function fromSpec(figures, text) {
     const [key, order] = text.split(":");
     const figure = figures.get(key);
-    return { family: familyKey(figure), programme: figure.programme || "", order: order || figure.default_order };
+    const family = familyKey(figure);
+    const merged = alias.get(family);
+    return { family: merged || family, programme: figure.programme || "", order: order || figure.default_order,
+             show: merged ? "number" : "percent" };
   }
 
   async function start() {
@@ -337,6 +360,13 @@
       const label = figure.programme ? figure.label.slice(0, figure.label.lastIndexOf(", ")) : figure.label;
       if (!families.has(key)) families.set(key, { key, label, group: figure.group_name, options: new Map() });
       families.get(key).options.set(figure.programme || "", figure);
+    }
+    for (const [count, percent] of PAIRS) {
+      const counts = families.get(count), merged = families.get(percent);
+      if (!counts || !merged) continue;
+      merged.counts = counts.options;
+      alias.set(count, percent);
+      families.delete(count);
     }
     const picker = collegePicker(catalogue, () => refreshProgrammes().catch(handleQueryError));
     const rows = figureRows(families, figures);

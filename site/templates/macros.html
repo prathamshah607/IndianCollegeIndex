@@ -67,3 +67,13 @@
 </figure>{% endmacro %}
 
 {% macro chart_group(blocks, group) %}{% set bs = blocks | selectattr(0, "equalto", group) | map(attribute=1) | list %}{% if bs %}<div class="charts">{% for b in bs %}{{ chart_block(b) }}{% endfor %}</div>{% endif %}{% endmacro %}
+
+{% macro student_pie(parts, total, show_pie=true) %}
+<div class="student-pie-layout">
+  {% set pos = namespace(value=0) %}
+  {% if show_pie %}<div class="student-pie" aria-hidden="true" style="background: conic-gradient({% for label, value, color in parts %}{% set start = pos.value %}{% set pos.value = pos.value + value / total * 100 %}{{ color }} {{ start }}% {{ pos.value }}%{{ ', ' if not loop.last }}{% endfor %})"></div>{% endif %}
+  <ul class="student-pie-key">{% for label, value, color in parts %}
+    <li><span class="student-pie-label"><i style="background:{{ color }}" aria-hidden="true"></i>{{ label }}</span><span class="student-pie-value"><b>{{ value | num }}</b> <span>({{ pct_of(value, total) }})</span></span></li>
+  {% endfor %}</ul>
+</div>
+{% endmacro %}

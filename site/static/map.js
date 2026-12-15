@@ -192,7 +192,8 @@
     map = new maplibregl.Map({ container: "map", style: "https://tiles.openfreemap.org/styles/liberty",
       center: [79, 22.5], zoom: window.innerWidth < 600 ? 3.3 : 4, cooperativeGestures: window.innerWidth < 600 });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }));
-    map.on("load", function () {
+    // "style.load" fires once the style file is parsed; "load" would also wait for the base-map tiles.
+    map.once("style.load", function () {
       map.addSource("c", { type: "geojson", data: shown(), cluster: true, clusterRadius: 42, clusterMaxZoom: 16,
         clusterProperties: { total: ["+", ["coalesce", ["get", "w"], 1]] } });
       var count = ["coalesce", ["get", "total"], ["get", "w"], 1];

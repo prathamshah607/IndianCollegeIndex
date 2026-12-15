@@ -5,6 +5,7 @@
 {% if sections|length == 1 %}{% set s = sections[0] %}{% set f = s.f %}{% include "section_full.html" %}
 {% else %}{% include "overview_panels.html" %}{% endif %}
 {% include "questions_panel.html" %}
+{% include "affiliated_colleges.html" %}
 {% include "about_college.html" %}
 <script src="{{ asset('tabs.js') }}" defer></script>
 {% endblock %}

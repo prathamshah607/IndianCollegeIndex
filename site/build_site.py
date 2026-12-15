@@ -259,6 +259,18 @@ def context_metrics(ctx):
 
 # ---------- the build ----------
 
+def score_line(ranked):
+    """Line chart of NIRF's total score by year for one subject (ranked is newest first)."""
+    pts = []
+    for x in reversed(ranked):
+        sc = x["_rank"]["score"]
+        try:
+            pts.append((x["year"], float(sc)))
+        except ValueError:
+            pass
+    return ch.line(pts, "NIRF total score out of 100, by year")
+
+
 class Site:
     def __init__(self, only=None):
         t = time.time()
@@ -273,7 +285,7 @@ class Site:
         self.env.globals.update(SITE=SITE, SITE_NAME=SITE_NAME, TAGLINE=TAGLINE, CATS=d.CATEGORIES,
                                 program_name=d.program_name, data_date=self.data_date, latest=d.latest,
                                 figure=figure_str, change_text=change_text, rank_text=rank_text,
-                                chart_split=ch.split, asset=asset,
+                                chart_split=ch.split, asset=asset, score_line=score_line, PARAM_MEANING=d.PARAMETER_MEANING,
                                 pct_of=pct_of,
                                 year_now=datetime.now().year)
         self.urls = defaultdict(list)       # sitemap group -> [path]
@@ -373,6 +385,16 @@ class Site:
         for old in DIST.iterdir():           # empty it, but keep the folder (a preview server may be serving it)
             shutil.rmtree(old) if old.is_dir() else old.unlink()
         shutil.copytree(HERE / "static", DIST / "static")
+        slug_of = self.directory_slugs()
+        self.affiliated = defaultdict(list)
+        for row in districts.read_rows(d.DATA / "aishe_directory.csv"):
+            if row["parent_aishe_code"]:
+                slug = slug_of.get(row["aishe_code"])
+                row["url"] = (f"/college/{slug}/" if slug else
+                              f"/directory/view/?s={d.slugify(row['state'])}&c={row['aishe_code']}")
+                self.affiliated[row["parent_aishe_code"]].append(row)
+        for rows in self.affiliated.values():
+            rows.sort(key=lambda r: (r["aishe_name"].lower(), r["aishe_code"]))
         colleges = [c for c in self.colleges.values() if not self.only or self.only.lower() in c["name"].lower()]
         for c in colleges:
             self.college_page(c)
@@ -471,8 +493,17 @@ class Site:
                 f"reported to NIRF, {min(f['year'] for f in c['filings'])}–{latest['year']}. "
                 f"Every figure links to the college's own NIRF filing.")
         has = {k: any(x["has"][k] for x in sections) for k in TABS}
+        affiliated = (self.affiliated.get(c["inst"].get("aishe_code"), [])
+                      if c["inst"].get("aishe_kind") == "university" else [])
+        if affiliated:
+            for section in sections:
+                section["tabs"].append(("affiliated-colleges", "Affiliated colleges"))
+        page_tabs = sections[0]["tabs"] if len(sections) == 1 else self.tabs(has, faq)
+        if affiliated and len(sections) > 1:
+            page_tabs.append(("affiliated-colleges", "Affiliated colleges"))
         self.write(c["url"], "college.html", group="colleges", c=c, sections=sections, faq=faq, ld=ld,
-                   tabs=sections[0]["tabs"] if len(sections) == 1 else self.tabs(has, faq),
+                   affiliated=affiliated,
+                   tabs=page_tabs,
                    crumbs=self.college_crumbs(c), same_state=same_state, description=desc,
                    title=f"{c['full']}: placements, salary and NIRF data")
         self.write_json(c)
@@ -486,6 +517,7 @@ class Site:
                         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
                         for q, a in s["faq"]]})
                 self.write(s["url"], "college_cat.html", group="colleges", c=c, s=s, sections=sections,
+                           affiliated=affiliated,
                            faq=s["faq"], crumbs=crumbs, ld=ld, tabs=s["tabs"],
                            title=f"{c['full']}: {name} placements, salary and data, {s['fs'][-1]['year']}–"
                                  f"{s['f']['year']}",
@@ -496,6 +528,8 @@ class Site:
     def tabs(has, faq=None):
         """[(id, label)] for the tab bar on a college page: only the tabs that have something in them."""
         out = [(k, v) for k, v in TABS.items() if has.get(k)]
+        if faq:
+            out.append(("questions", "Questions"))
         return out
 
     @staticmethod
@@ -978,6 +1012,8 @@ class Site:
             return
         slug_of = self.directory_slugs()
         by_state, parents, state_of = defaultdict(list), {}, {}
+        university_codes = {c["inst"].get("aishe_code") for c in self.colleges.values()
+                            if c["inst"].get("aishe_kind") == "university"}
         with (d.DATA / "aishe_directory.csv").open(encoding="utf-8") as fh:
             for r in csv.DictReader(fh):
                 if r["parent_aishe_code"]:
@@ -1027,6 +1063,9 @@ class Site:
             used = {r["parent_aishe_code"] for r in rows if r["parent_aishe_code"]}
             doc = dict(state=state, fields=fields + ["nirf_slug"], rows=body,
                        parents={k: parents[k] for k in sorted(used)},
+                       parent_urls={k: (f"/college/{slug_of[k]}/#affiliated-colleges" if k in slug_of and k in university_codes else
+                                        f"/directory/view/?s={d.slugify(state_of[k])}&c={k}")
+                                    for k in sorted(used) if k in state_of},
                        elsewhere={u: [[r[f] for f in fields] + [slug_of.get(r["aishe_code"], ""), d.slugify(r["state"])]
                                       for r in kids] for u, kids in sorted(elsewhere[state].items())})
             (out / f"{slug}.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")),

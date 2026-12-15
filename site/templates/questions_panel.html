@@ -1,5 +1,5 @@
 {% if faq %}
-<section class="faq" id="questions">
+<section class="panel faq" id="questions" role="tabpanel" aria-labelledby="tab-questions">
 <h2>Questions</h2>
 {% for q, a in faq %}
 <details><summary>{{ q }}</summary><p>{{ a }}</p></details>

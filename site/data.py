@@ -370,6 +370,19 @@ PARAMETERS = [("tlr", "TLR", "Teaching, learning and resources"), ("rpc", "RPC",
               ("oi", "OI", "Outreach and inclusivity"), ("perception", "PR", "Perception among employers and academics")]
 
 
+# What NIRF measures in each part, in plain words (NIRF's own parameter descriptions, shortened).
+PARAMETER_MEANING = {
+    "TLR": "Teaching, learning and resources: student numbers, teacher numbers and experience, and money spent on running the college.",
+    "RPC": "Research and professional practice: research papers, patents and money earned from research and consultancy.",
+    "QNR": "Quantity of research: how many research papers and other outputs were published.",
+    "QLR": "Quality of research: how often that research is cited, and how it is used.",
+    "SFC": "Contribution of students and faculty: what students and teachers give back to the institution's field.",
+    "GO": "Graduation outcomes: how many students pass on time, go on to jobs or higher studies, and their pay.",
+    "OI": "Outreach and inclusivity: students from other states, women, and students from poorer or disadvantaged groups.",
+    "PR": "Perception: what employers and academics say about the college when NIRF asks them.",
+}
+
+
 def rankings():
     """{(year, category, nirf_id): dict(rank, score, band, params)}. rank and score are text as NIRF prints them
     ("Rank Withdrawn*" included). Colleges listed only in a band have band ("101-150") and nothing else."""
@@ -418,6 +431,15 @@ def student_shares(f):
         if total:
             out[key], out[key + "_of"] = sum(p[key] for p in ps), total
             out[key + "_pct"] = pct(out[key], total)
+    # The two groups do not overlap: in 17,145 of 17,147 programme rows they add up to no more than all students
+    # (checked 15 Dec 2026), so what is left is the students in neither group (NIRF's own words: not stated).
+    ds = [p for p in progs.values() if all(k in p for k in ("econ", "social", "total"))
+          and p["econ"] + p["social"] <= p["total"]]
+    dtot = sum(p["total"] for p in ds)
+    if dtot:
+        out["demo"] = dict(social=sum(p["social"] for p in ds), econ=sum(p["econ"] for p in ds))
+        out["demo"]["other"] = dtot - out["demo"]["social"] - out["demo"]["econ"]
+        out["demo_of"] = dtot
     need = [k for _, k in FEE_COLS] + ["econ", "social"]
     ps = [p for p in progs.values() if all(k in p for k in need)
           and abs(sum(p[k] for _, k in FEE_COLS) - p["econ"] - p["social"]) <= 0.01 * (p["econ"] + p["social"])]

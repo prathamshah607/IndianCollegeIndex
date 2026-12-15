@@ -98,25 +98,32 @@ Seats filled = admitted ÷ approved seats; over 100% means more were admitted th
 {% if s.has.ranking %}
 <section class="panel" id="ranking" role="tabpanel" aria-labelledby="tab-ranking">
 <h2>NIRF rank</h2>
-{{ m.rank_panel(c, s) }}
 {% set r = s.ranked[0]._rank %}
+{% set svg = score_line(s.ranked) %}
+{% if r.params or svg %}
+<div class="rank-explain">
 {% if r.params %}
-<h3>The parts of the score</h3>
-<table class="stack">
-<thead><tr><th>Part</th><th class="n">Score out of 100</th></tr></thead>
-<tbody>{% for k, short, name, v in r.params %}<tr><td class="head">{{ name }} <small class="muted">({{ short }})</small></td><td class="n" data-label="Score out of 100">{{ v }}</td></tr>{% endfor %}</tbody>
-</table>
+<div>
+<h3>What the score is made of</h3>
+<p class="muted">The {{ s.ranked[0].year }} score for each part, out of 100.</p>
+<dl class="metrics">{% for k, short, name, v in r.params %}<div><dt>{{ name }} <small>({{ short }})</small></dt><dd class="n">{{ v }}</dd>
+<dd class="what">{{ PARAM_MEANING[short].split(": ", 1)[1] }}</dd></div>{% endfor %}</dl>
+</div>
 {% endif %}
-{% if s.ranked|length > 1 %}
-<details>
-<summary>Rank and scores, year by year</summary>
+{% if svg %}
+<figure class="chartbox">
+<figcaption><b>Total score over the years</b><small>NIRF's score out of 100, {{ CATS[s.cat][1] }} list.</small></figcaption>
+{{ svg | safe }}
+</figure>
+{% endif %}
+</div>
+{% endif %}
+<h3>Rank and scores, year by year</h3>
 <div class="scroll"><table>
-<thead><tr><th>Year</th><th>Rank</th><th class="n">Score</th>{% for k, short, name, v in r.params %}<th class="n">{{ short }}</th>{% endfor %}</tr></thead>
+<thead><tr><th>Year</th><th>Rank</th><th class="n">Score</th>{% for k, short, name, v in r.params %}<th class="n" title="{{ name }}">{{ short }}</th>{% endfor %}</tr></thead>
 <tbody>{% for x in s.ranked %}{% set xr = x._rank %}<tr><td>{{ x.year }}</td><td>{{ xr.rank or "band " ~ xr.band }}</td><td class="n">{{ xr.score }}</td>
 {% for k, short, name, v in r.params %}<td class="n">{% for k2, s2, n2, v2 in xr.params if k2 == k %}{{ v2 }}{% endfor %}</td>{% endfor %}</tr>{% endfor %}</tbody>
 </table></div>
-</details>
-{% endif %}
 <p class="source">Rank and scores are worked out by NIRF, and copied from its ranking pages on nirfindia.org. They compare only within one subject and year.</p>
 </section>
 {% endif %}
@@ -132,37 +139,34 @@ Seats filled = admitted ÷ approved seats; over 100% means more were admitted th
 {% if s.has.students %}
 <section class="panel" id="students" role="tabpanel" aria-labelledby="tab-students">
 <h2>Students</h2>
-{% if t.total %}
-<div class="stats">
-{{ m.stat(t.total | num, "students in all programmes") }}
-{{ m.stat(t.women_pct | pct if t.women_pct is defined else "", "women") }}
-{{ m.stat(t.other_state_pct | pct if t.other_state_pct is defined else "", "from other states") }}
-{{ m.stat(t.outside_country | num if t.outside_country else "", "from other countries") }}
-</div>
-{% if t.women_pct is defined %}
-<p class="muted" style="margin-bottom:.2rem">Women and men</p>
-{{ chart_split([("Women", t.female, "#00b894"), ("Men", t.male, "#cfd4da")], "Women and men") | safe }}
-{% endif %}
-{% if t.other_state_pct is defined %}
-<p class="muted" style="margin-bottom:.2rem">Where students come from</p>
-{{ chart_split([("Same state", t.within_state, "#257de0"), ("Other states", t.outside_state, "#f47230"), ("Other countries", t.outside_country or 0, "#f2a600")], "Where students come from") | safe }}
-{% endif %}
-{% endif %}
 {% set sh = f._shares %}
-{% if sh.econ_pct is defined or sh.social_pct is defined %}
-<h3>Background and fee support</h3>
-<div class="stats">
-{{ m.stat(sh.econ_pct | pct if sh.econ_pct is defined else "", "economically backward students") }}
-{{ m.stat(sh.social_pct | pct if sh.social_pct is defined else "", "SC, ST and OBC students") }}
-{{ m.stat(sh.fee_pct | pct if sh.fee_pct is defined else "", "of these two groups had full tuition fee reimbursed") }}
-</div>
+{% if t.total %}<p>{{ t.total | num }} students in all programmes, as reported in the <a href="{{ f.url }}">NIRF {{ f.year }} filing</a>.</p>{% endif %}
+<div class="student-charts">
+<figure class="student-chart">
+<figcaption><h3>Women and men</h3>{% if t.women_pct is defined %}<p>Of {{ t.gender_of | num }} students with gender reported</p>{% endif %}</figcaption>
+{% if t.women_pct is defined %}
+{{ m.student_pie([("Women", t.female, "#0a4d8c"), ("Men", t.male, "#aab8c5")], t.gender_of) }}
+{% else %}<p class="muted">Not reported</p>{% endif %}
+</figure>
+<figure class="student-chart">
+<figcaption><h3>Where students come from</h3>{% if t.other_state_pct is defined %}<p>Of {{ t.state_of | num }} students with origin reported</p>{% endif %}</figcaption>
+{% if t.other_state_pct is defined %}
+{{ m.student_pie([("Same state", t.within_state, "#0a4d8c"), ("Other states", t.outside_state, "#6593b8"), ("Other countries", t.outside_country, "#c3ccd4")], t.state_of) }}
+{% else %}<p class="muted">Not reported</p>{% endif %}
+</figure>
+<figure class="student-chart">
+<figcaption><h3>Student background</h3>{% if sh.demo is defined %}<p>Of {{ sh.demo_of | num }} students in programmes that report these groups</p>{% endif %}</figcaption>
+{% if sh.demo is defined %}
+{{ m.student_pie([("Other / unreserved", sh.demo.other, "#c3ccd4"), ("SC, ST and OBC", sh.demo.social, "#0a4d8c"), ("Economically backward (EWS)", sh.demo.econ, "#6593b8")], sh.demo_of) }}
+<p class="source">Other / unreserved is every student in neither of the two groups NIRF asks about.</p>
+{% else %}<p class="muted">Not reported</p>{% endif %}
 {% if sh.fee_pct is defined %}
-<p class="muted" style="margin-bottom:.2rem">Who reimbursed the full fee, among economically backward and SC/ST/OBC students</p>
-{{ chart_split([("Government", sh.fees.government, "#257de0"), ("College's own funds", sh.fees.institution, "#00b894"), ("Private bodies", sh.fees.private, "#f2a600"), ("Not fully reimbursed", sh.fees.not_full, "#cfd4da")], "Full tuition fee reimbursement") | safe }}
-<p class="source">NIRF asks about fee reimbursement only for economically backward and SC/ST/OBC students. A student
-in both groups may be counted twice.</p>
-{% endif %}
-{% endif %}
+<div class="student-background"><b>Full tuition fee reimbursement</b>
+<p>Out of {{ sh.fee_of | num }} reported group entries (SC, ST, OBC and economically backward students)</p>
+{{ m.student_pie([("Government", sh.fees.government, "#0a4d8c"), ("Institution", sh.fees.institution, "#6593b8"), ("Private bodies", sh.fees.private, "#aab8c5"), ("Not fully reimbursed", sh.fees.not_full, "#e0e5e9")], sh.fee_of, false) }}
+</div>{% endif %}
+</figure>
+</div>
 {% if f._access %}
 <h3>Access for students with disabilities</h3>
 <ul>{% for q, a in f._access %}<li>{{ q }}: <b>{{ a }}</b></li>{% endfor %}</ul>

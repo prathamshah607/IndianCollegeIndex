@@ -271,12 +271,12 @@ details.tbl table { font-size: .88rem; }
 .subj h3 small { font-weight: 400; font-size: .9rem; }
 .sub { font-weight: 600; margin: .8rem 0 0; }
 /* 5 or more tabs (Medical: + Hospital) do not fit one row on a phone: rows of three boxes */
-.tabs.n5 ul, .tabs.n6 ul, .tabs.n7 ul, .tabs.n8 ul { display: grid; grid-template-columns: repeat(3, 1fr); }
-.tabs.n5 li:nth-child(n+4) a, .tabs.n6 li:nth-child(n+4) a, .tabs.n7 li:nth-child(n+4) a, .tabs.n8 li:nth-child(n+4) a { border-top: 1px solid var(--line); }
-.tabs.n5 li:nth-child(3n+1) a, .tabs.n6 li:nth-child(3n+1) a, .tabs.n7 li:nth-child(3n+1) a, .tabs.n8 li:nth-child(3n+1) a { box-shadow: none; }
+.tabs:is(.n5, .n6, .n7, .n8, .n9, .n10, .n11) ul { display: grid; grid-template-columns: repeat(3, 1fr); }
+.tabs:is(.n5, .n6, .n7, .n8, .n9, .n10, .n11) li:nth-child(n+4) a { border-top: 1px solid var(--line); }
+.tabs:is(.n5, .n6, .n7, .n8, .n9, .n10, .n11) li:nth-child(3n+1) a { box-shadow: none; }
 @media (min-width: 60rem) {
-  .tabs.n5 ul, .tabs.n6 ul, .tabs.n7 ul, .tabs.n8 ul { display: flex; }
-  .tabs.n5 li a, .tabs.n6 li a, .tabs.n7 li a, .tabs.n8 li a { border-top: 0; }
+  .tabs:is(.n5, .n6, .n7, .n8, .n9, .n10, .n11) ul { display: flex; }
+  .tabs:is(.n5, .n6, .n7, .n8, .n9, .n10, .n11) li a { border-top: 0; }
   .tabs { margin: .4rem 0 0; padding: 0; }
   .tabs li { flex: 0 0 auto; }
   .tabs li + li a { box-shadow: none; }
@@ -320,3 +320,30 @@ details.tbl table { font-size: .88rem; }
 .finder + h1 { margin-top: 1.2rem; }
 
 .compare-field { position: relative; min-width: 0; }
+
+/* Student breakdowns: labels carry the values, so charts also read without colour. */
+.student-charts { display: grid; gap: 1rem; margin: 1rem 0 1.5rem; }
+.student-chart { margin: 0; padding: 1rem; border: 1px solid var(--line); border-radius: 8px; min-width: 0; }
+.student-chart h3 { margin: 0; }
+.student-chart figcaption p { color: var(--muted); font-size: .9rem; margin: .2rem 0 .8rem; }
+.student-pie-layout { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.student-pie { width: 9rem; height: 9rem; flex: none; border-radius: 50%; }
+.student-pie-key { list-style: none; padding: 0; margin: 0; width: 100%; }
+.student-pie-key li { display: flex; justify-content: space-between; gap: .8rem; padding: .35rem 0; border-bottom: 1px solid var(--line); }
+.student-pie-label { display: flex; align-items: baseline; gap: .5rem; }
+.student-pie-label i { width: .75rem; height: .75rem; flex: none; border: 1px solid #8899a8; border-radius: 2px; }
+.student-pie-value { white-space: nowrap; text-align: right; }
+.student-pie-value span { color: var(--muted); }
+.student-background { margin-top: 1rem; }
+.student-background p { margin: .25rem 0; font-size: .9rem; }
+@media (min-width: 60rem) { .student-charts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* NIRF rank tab: what the score is made of, beside the score over the years */
+.rank-explain { display: grid; gap: 1rem; margin: .4rem 0 1.2rem; align-items: start; }
+.metrics { margin: 0; }
+.metrics > div { border-top: 1px solid var(--line); padding: .5rem 0; display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; }
+.metrics dt { font-weight: 600; }
+.metrics dt small { font-weight: 400; color: var(--muted); }
+.metrics dd { margin: 0; }
+.metrics .what { grid-column: 1 / -1; color: var(--muted); font-size: .92rem; line-height: 1.4; }
+@media (min-width: 60rem) { .rank-explain { grid-template-columns: 1fr 1fr; gap: 2rem; } }
