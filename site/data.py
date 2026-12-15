@@ -12,6 +12,7 @@ import shutil
 import sqlite3
 from collections import Counter, defaultdict
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "nirf_data"
@@ -111,10 +112,18 @@ def pct(a, b):
 # ---------- loading ----------
 
 def sqlite_path():
+    """Refresh the local copy when the bundled database changes."""
     db = DATA / "dataset" / "nirf.sqlite"
-    if not db.exists() and db.with_suffix(".sqlite.gz").exists():
-        with gzip.open(db.with_suffix(".sqlite.gz")) as src, db.open("wb") as dst:
-            shutil.copyfileobj(src, dst)
+    compressed = db.with_suffix(".sqlite.gz")
+    if compressed.exists() and (not db.exists() or compressed.stat().st_mtime_ns > db.stat().st_mtime_ns):
+        dst = NamedTemporaryFile(dir=db.parent, prefix=".nirf-", suffix=".sqlite", delete=False)
+        temporary = Path(dst.name)
+        try:
+            with dst, gzip.open(compressed) as src:
+                shutil.copyfileobj(src, dst)
+            temporary.replace(db)
+        finally:
+            temporary.unlink(missing_ok=True)
     return db
 
 

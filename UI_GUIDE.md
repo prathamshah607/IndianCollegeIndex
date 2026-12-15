@@ -44,41 +44,53 @@ Where the CSS and this guide disagree, this guide is the intent and the CSS is a
   narrow side column is allowed only for "related" links (`.page` layout).
 - **Line length.** Body text should not run wider than about 75 characters. Wrap long prose in a column; tables and
   lists can be wider.
-- **Page skeleton** (from `base.html`): blue header with name, search and nav → breadcrumbs (except home) → one
-  `<h1>` → content → grey footer. Do not add a hero, a banner, or a second header.
+- **Page skeleton** (from `base.html`): burgundy header with name, search and nav → breadcrumbs (except home) → one
+  `<h1>` → content → grey footer. Do not add a hero, a banner, or a second header. The one exception is the home page's brand block (below).
 - **Spacing is steady.** Use the existing gaps (`.4rem`, `.6rem`, `.8rem`, `1rem`, `2rem` between sections).
   `h2` already gets a rule above it; do not add extra dividers.
 - **Home page order:** one-line promise → the big search (80% wide and centred from 60rem up, full width on phones,
   with suggestions) → task buttons (Rank, Compare, Map; `.btn`, outlined, secondary) → browse by subject → browse by
-  state → "Good to know". Do not add sections above the search box.
+  state → "Good to know". The brand block sits above the search box and below the header: eyebrow (independent · free · no adverts) →
+  the question as `<h1>` → two or three sentences on what we are and why → three short pledges (as filed, every number
+  has a source, numbers not verdicts; stacked on phones, three columns from 60rem; plain text, gold rule above, no
+  icons, no cards) → one muted line of scope. Plain words, no slogans, no opinion on colleges. Only the home page
+  gets branding; every other page stays utilitarian. Do not add more above the search box.
 - **No tabs that hide content, no carousels, no auto-playing anything, no popups, no cookie banner** (we set no
   cookies and run no trackers; keep it that way).
 
 ## 3. Colour
 
-One accent, plain neutrals. Values live in `:root` in `site.css`; use the variables, never a new hex.
+Four colours, **ranked**, plus plain neutrals. The rank tells the reader what a thing is for. Values live in `:root`
+in `site.css`; use the variables, never a new hex. Look: a university prospectus (burgundy, navy, a little gold),
+not an app.
 
-| Use | Variable | Value |
-|---|---|---|
-| Header, links, primary button, active chip | `--accent` / `--link` | `#0a4d8c` |
-| Body text | `--text` | `#1b1b1b` |
-| Secondary text, captions | `--muted` | `#555` |
-| Rules and borders | `--line` | `#d6d6d6` |
-| Quiet backgrounds (stat tiles, table heads, footer) | `--soft` | `#f4f6f8` |
-| Explanation box | `--good-bg` (green tint, `.say`) | `#eef5ec` |
-| Caution box | `--note-bg` (yellow tint, `.note`) | `#fff7e0` |
+| Rank | Colour | Variable | Value | Used for |
+|---|---|---|---|---|
+| 1 | Burgundy | `--accent` | `#6b1b30` | Header band, primary buttons (Search, Go), selected chip and tab, **the college's own marker** on a peer strip |
+| 2 | Navy | `--navy` | `#002147` | Structure: section rules (`h2`), the bar on the explanation box, the reference marker, main pie slice |
+| 3 | Blue | `--data` / `--link` | `#2f6db0` / `#1b4b8a` | Supporting data: chart bars, map dots. Links use the darker `--link` (8.7:1 on white) |
+| Trim | Gold | `--gold` | `#c9a227` | The 4px rule under the header. Nothing else without asking |
+
+Neutrals: body text `--text` `#16202e`; secondary text `--muted` `#4d5668`; rules `--line` `#d5dae3`; quiet
+backgrounds (stat tiles, table heads, footer) `--soft` `#eef3f9`; explanation box `--good-bg` `#eef1f7` (`.say`,
+barred in navy); caution box `--note-bg` `#faf3e0` (`.note`).
 
 Rules:
 
-- **Blue and white.** The page is white with one blue. Do not introduce a second brand colour (teal, green,
-  purple, orange).
+- **Use the rank.** If it is the thing to press or the thing to look at, burgundy. If it organises the page, navy.
+  If it is a figure shown in support, blue. Do not use burgundy for decoration or for whole panels.
+- **Gold is trim, never a figure.** It must not appear on list tiles, tabs, ranks, badges or any number. Gold on a
+  college would read as a medal, which breaks section 8. The one gold chart slot (`Did not graduate on time`) is
+  a series colour, not an award.
+- **Chart pairs:** burgundy and navy are almost the same lightness (1.4:1). Never put them side by side as two
+  series. Charts use blue + burgundy, or blue + grey. Text on burgundy or navy fills is white.
 - **Colour is never the only signal.** Always pair it with text.
 - **No red/green for figures, ever.** A salary going down is not "red". Colour must never read as approval or
-  disapproval of a college (section 8). The green `.say` box and yellow `.note` box are for our explanations and
-  cautions about the data, not about a college.
+  disapproval of a college (section 8). Burgundy is not "bad" and blue is not "good": it is rank of role, not of
+  merit. There is no green on the site.
 - **Contrast:** text must meet WCAG AA (4.5:1). `--muted` on white is the lightest grey allowed for text. Do not
   put grey text on a tinted background without checking.
-- **No gradients, no glow, no translucent "glass", no coloured shadows.**
+- **No gradients, no glow, no translucent "glass", no coloured shadows.** (The peer strip track is plain grey.)
 - **Dark mode:** not supported. Do not half-build it.
 
 ## 4. Typography
@@ -191,7 +203,7 @@ helping anyone. Every item below is **banned**. If a change contains any of thes
 (Compiled from published catalogs of AI design tells, plus what Codex produced for the first landing page.)
 
 ### Layout and structure
-- ❌ A **hero section**: a giant headline, a subheading, a CTA row, and a "stats panel" beside it.
+- ❌ A **hero section** (the home page's brand block is the single allowed exception): a giant headline, a subheading, a CTA row, and a "stats panel" beside it.
 - ❌ **Three-or-four equal cards** in a row with an icon, a title and a sentence each.
 - ❌ **Cards inside cards**, or every group of content wrapped in a rounded, bordered, shadowed box.
 - ❌ The **template page order**: hero → feature cards → testimonials → "get started" band → footer.
@@ -213,7 +225,7 @@ helping anyone. Every item below is **banned**. If a change contains any of thes
 ### Colour and effects
 - ❌ **Gradients** of any kind, mesh/blur blobs, glow, noise textures, grid or dot backgrounds.
 - ❌ The **purple/indigo-to-blue** palette, neon on dark, and **teal/sage "calm wellness"** tinted panels. We are
-  blue and white.
+  burgundy, navy and blue on white (section 3).
 - ❌ **Soft drop shadows** under cards and search boxes ("elevated" surfaces); **glassmorphism**; frosted blur.
 - ❌ **Pill-shaped everything** and 16px+ rounded corners. Radius stays at 6–8px.
 - ❌ **Hover lifts**, scale-ups, shimmer, pulsing dots, fade-in-on-scroll, parallax, animated counters.
@@ -276,7 +288,7 @@ Checked against `site/static/site.css` on 15 December 2026:
 
 - **Focus state:** only `.tabs a` has a visible focus outline. Links, buttons, inputs and `summary` have none beyond
   the browser default. Add one shared `:focus-visible` rule (3px outline in a colour that contrasts on both white and
-  the blue header).
+  the burgundy header).
 - **Visited links:** no distinct visited colour. GOV.UK uses one so people can see where they have been.
 - **`prefers-reduced-motion`:** nothing animated today, so nothing needed; keep it that way.
 - **Corner radius:** `.stack tr`, `details`, `.scroll`, `.toc` use 6–8px, `.chips` uses a 20px pill. The pill is the

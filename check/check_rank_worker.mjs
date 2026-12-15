@@ -57,37 +57,54 @@ test("ranking worker with the exported SQLite database", async t => {
   assert.ok(catalogue.groups.some(row => row.college_id === "U-0105" && row.grp === "IIIT"));
 
   const examples = [
-    ["Maharashtra library spending", 52, { figure: "library_spend", state: "Maharashtra" }],
-    ["IIT four-year median salary", 23, { figure: "median_salary_ug4", group: "IIT", category: "Engineering" }],
-    ["IIM students per teacher", 21, { figure: "students_per_faculty", group: "IIM", category: "Management", order: "low" }],
+    ["Maharashtra library spending", 52, "library_spend", { state: "Maharashtra" }],
+    ["IIT four-year median salary", 23, "median_salary_ug4", { group: "IIT", category: "Engineering" }],
+    ["IIM students per teacher", 21, "students_per_faculty", { group: "IIM", category: "Management", order: "low" }],
   ];
-  for (const [name, expected, filters] of examples) {
+  for (const [name, expected, figure, { order = "high", ...filters }] of examples) {
     await t.test(name, async () => {
-      const sql = rankQueries({ year: 2025, ...filters });
+      const sql = rankQueries({ year: 2025, figures: [{ figure, order }], ...filters });
       const result = await db.query(sql.results);
       assert.equal(result.rowCount, expected);
       const rows = namedRows(result);
       assert.equal(new Set(rows.map(row => row.college_id)).size, expected);
       for (const [index, row] of rows.entries()) {
-        assert.ok(row.filing_url.startsWith("/college/") && row.pdf_url.startsWith("https://"));
+        assert.ok(row[`${figure}_filing_url`].startsWith("/college/"));
+        assert.ok(row[`${figure}_pdf_url`].startsWith("https://"));
         const previous = rows[index - 1];
-        const tied = previous?.[filters.figure] === row[filters.figure];
+        if (previous) assert.ok(order === "low" ? previous[figure] <= row[figure] : previous[figure] >= row[figure]);
+        const tied = previous?.[figure] === row[figure];
         assert.equal(row.position, tied ? previous.position : index + 1);
       }
       t.diagnostic(`${name} returned ${result.rowCount} rows in ${result.elapsedMs.toFixed(1)} ms`);
     });
   }
 
-  await t.test("selection, missing values, extra columns and programmes", async () => {
-    const only = { collegeIds: ["U-0306"], figure: "library_spend", year: 2019 };
+  await t.test("selection, missing values, multiple figures and programmes", async () => {
+    const only = { collegeIds: ["U-0306"], figures: [{ figure: "library_spend" }], year: 2019 };
     const missing = namedRows(await db.query(rankQueries(only).missing));
-    assert.deepEqual(missing.map(row => row.reason), ["no_figure"]);
-    const older = { ...only, figure: "students", year: "recent", extras: ["faculty"],
-                    sortBy: "faculty", sortOrder: "low" };
+    assert.deepEqual(missing.map(({ college_id, filed, has_1 }) => [college_id, filed, has_1]), [["U-0306", 1, 0]]);
+    const older = { ...only, year: "recent", figures: [{ figure: "students" }, { figure: "faculty", order: "low" }] };
     const [row] = namedRows(await db.query(rankQueries(older).results));
-    assert.ok(row.students && row.faculty && row.ranking_year >= 2025);
+    assert.ok(row.students && row.faculty);
+    assert.match(row.students_filing, / 2025$/);
+    assert.match(row.faculty_filing, / 2025$/);
     const programmes = namedRows(await db.query(programmeQuery({ group: "IIM", category: "Management", year: 2025 })));
     assert.equal(programmes[0].programme, "pg2");
+
+    const selection = { group: "IIM", category: "Management", year: 2025, figures: older.figures };
+    const ranked = async (method, top) => namedRows(await db.query(rankQueries({ ...selection, method, top }).results));
+    const averaged = await ranked("average");
+    assert.ok(averaged.length > 10);
+    for (const [index, entry] of averaged.entries()) {
+      assert.equal(entry.average_position, (entry.students_position + entry.faculty_position) / 2);
+      if (index) assert.ok(averaged[index - 1].average_position <= entry.average_position);
+    }
+    const first = await ranked("first");
+    assert.deepEqual(first.map(entry => entry.position), first.map(entry => entry.students_position));
+    const top = await ranked("top", "10");
+    assert.deepEqual(top.map(entry => entry.college_id), averaged
+      .filter(entry => entry.students_position <= 10 && entry.faculty_position <= 10).map(entry => entry.college_id));
   });
 
   await t.test("read-only SQL, row limits, and aggregates", async () => {
@@ -124,9 +141,8 @@ test("ranking worker with the exported SQLite database", async t => {
     assert.ok(columns.some(row => row.table_name === "filings" && row.column_name === "pdf_url"));
     assert.ok(columns.some(row => row.table_name === "latest" && row.column_name === "median_salary_ug4"));
     const form = { collegeSlugs: ["vellore-institute-of-technology"], groupChips: ["IIT"], category: "Engineering",
-                   year: "recent", state: "Maharashtra", family: "median_salary", programme: "ug4", order: "low",
-                   extras: ["faculty", "students"], group: "IIT", management: "government", name: "O'Neill & Sons",
-                   sortBy: "faculty", sortOrder: "high" };
+                   year: "recent", state: "Maharashtra", management: "government", method: "top", top: "10",
+                   figures: [{ figure: "median_salary_ug4", order: "high" }, { figure: "faculty", order: "low" }] };
     assert.deepEqual(readRankLink(rankLink(form)), { sql: null, ...form });
     const sql = "SELECT 'a&b' AS title;\n-- a note";
     assert.equal(readRankLink(rankLink({ sql })).sql, sql);

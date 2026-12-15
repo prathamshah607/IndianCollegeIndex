@@ -48,11 +48,13 @@ class Peers:
             others = len(all_values) - 1
             if others >= MIN_PEERS:
                 low, high = all_values[0], all_values[-1]
-                position = lambda n: 100 * (n - low) / (high - low) if high != low else 50
                 middle = _middle(all_values)
+                span = high - low
+                value_pos = 100 * (v - low) / span if span else 50
+                middle_pos = 100 * (middle - low) / span if span else 50
                 out.append(dict(key=key, label=label, kind=kind, value=v, middle=middle,
                                 pct=int(100 * bisect_left(all_values, v) / others), others=others,
-                                low=low, high=high, value_pos=position(v), middle_pos=position(middle)))
+                                low=low, high=high, value_pos=value_pos, middle_pos=middle_pos))
         return out
 
 

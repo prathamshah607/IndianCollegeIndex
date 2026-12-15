@@ -6,7 +6,7 @@
 <title>{{ title }}{% if path != "/" %} | {{ SITE_NAME }}{% endif %}</title>
 {% if description %}<meta name="description" content="{{ description }}">{% endif %}
 <link rel="canonical" href="{{ canonical }}">
-<meta name="theme-color" content="#0a4d8c">
+<meta name="theme-color" content="#6b1b30">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ SITE_NAME }}">
 <meta property="og:title" content="{{ title }}">
@@ -36,16 +36,19 @@
     </nav>
   </div>
 </header>
+<main>
+{% block hero %}{% endblock %}
 <div class="wrap">
 {% if crumbs and crumbs|length > 1 %}
 <nav class="crumbs" aria-label="Breadcrumb">
 {% for name, url in crumbs %}{% if not loop.last %}<a href="{{ url }}">{{ name }}</a> › {% else %}<span aria-current="page">{{ name }}</span>{% endif %}{% endfor %}
 </nav>
 {% endif %}
-<main>
+<div class="main-content">
 {% block main %}{% endblock %}
-</main>
 </div>
+</div>
+</main>
 <footer>
   <div class="wrap">
     <p>All figures are as reported by each college to NIRF (National Institutional Ranking Framework, Ministry of

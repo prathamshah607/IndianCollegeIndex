@@ -12,6 +12,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import re
 import shutil
 import time
@@ -29,7 +30,7 @@ import districts
 import explore
 from metrics import compare_metrics, general_metrics, latest_batch, program_metrics, rank_text
 
-SITE = "https://nirf-data.pages.dev"          # change here once the real address is known
+SITE = (os.environ.get("SITE_URL") or "https://nirf-data.pages.dev").rstrip("/")
 SITE_NAME = "Indian College Data"
 TAGLINE = "What colleges reported to the Government of India, in plain words"
 HERE = Path(__file__).resolve().parent
@@ -629,10 +630,10 @@ class Site:
                                     "All students in all programmes, as given in each year's filing."))
         women = [(str(f["year"]), f["_tot"].get("women_pct"), src(f)) for f in by_year]
         add("Students", self.series(women, "pct", "Share of women students",
-                                    "Women ÷ (women + men) × 100, counting the programmes that give both, in each year's filing.", ch.AQUA))
+                                    "Women ÷ (women + men) × 100, counting the programmes that give both, in each year's filing.", ch.NAVY))
         other = [(str(f["year"]), f["_tot"].get("other_state_pct"), src(f)) for f in by_year]
         add("Students", self.series(other, "pct", "Students from other states",
-                                    "Students from other states ÷ students whose home state was given × 100.", ch.AQUA))
+                                    "Students from other states ÷ students whose home state was given × 100.", ch.NAVY))
         fac = [(str(f["year"]), f["_faculty"], src(f)) for f in by_year]
         add("Teachers", self.series(fac, "num", "Faculty members",
                                     "Number of teachers the college listed in each year's filing."))
@@ -698,7 +699,7 @@ class Site:
         m = d.merge_periods(fs, lambda f: {y: d.pct(v["occupied"], v["beds"]) for y, v in f["_hosp"].items()
                                            if v.get("beds") and v.get("occupied") is not None})
         add("Hospital", self.series(self.points(m, "pct"), "pct", "Hospital beds occupied",
-                                    "Average beds occupied per day ÷ number of beds × 100.", ch.AQUA))
+                                    "Average beds occupied per day ÷ number of beds × 100.", ch.NAVY))
         yearly_part("Hospital", "_medgrad", "pg", "num", "MD/MS/DNB graduates",
                     "Students graduating from MD, MS and DNB programmes each year.")
         yearly_part("Hospital", "_medgrad", "ss", "num", "DM/MCh graduates",
@@ -844,11 +845,12 @@ class Site:
         if self.only:
             return
         cats = [(c, d.CATEGORIES[c], max(self.cat_years[c])) for c in d.CATEGORY_ORDER if c in self.cat_years]
-        n_values = sum(len(f["vals"]) for f in self.filings.values())
+        n_values = sum(self.verified.values()) - self.verified.get("no value", 0)
+        year_range = f"{self.years[0]}–{self.years[-1]}"
         ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME, "url": SITE + "/"},
-              {"@context": "https://schema.org", "@type": "Dataset", "name": "NIRF institutional data, 2019–2025",
+              {"@context": "https://schema.org", "@type": "Dataset", "name": f"NIRF institutional data, {year_range}",
                "description": "Every figure Indian institutions reported to NIRF in their 'Data Submitted by "
-                              "Institution' filings, 2019–2025, checked twice against the original PDFs.",
+                              f"Institution' filings, {year_range}, checked against the original PDFs.",
                "url": SITE + "/download/", "license": "https://opendatacommons.org/licenses/odbl/1-0/",
                "creator": {"@type": "Organization", "name": SITE_NAME},
                "temporalCoverage": f"{self.years[0]}/{self.years[-1]}", "spatialCoverage": "India",
@@ -872,16 +874,38 @@ class Site:
              "How to find, compare and understand institutions and their NIRF and AISHE data."),
             ("/methodology/", "methodology.html", "How this data was collected and checked",
              "Where the data comes from and how every figure was checked twice against the original NIRF PDFs."),
-            ("/download/", "download.html", "Download the data", "The full dataset, free, under the ODbL."),
             ("/about/", "about.html", "About this site", "Who made this site and why."),
             ("/compare/", "compare.html", "Compare colleges", "Compare up to four colleges side by side."),
         ]:
             crumbs = [("Home", "/"), (title, path)]
             self.write(path, tpl, group="pages", crumbs=crumbs, ld=[self.crumbs_ld(crumbs)], title=title,
                        description=desc, **common)
+        self.download_page(common)
         self.map_page(common)
         self.rank_page()
         self.write("/404.html", "404.html", group=None, title="Page not found", description="", **common)
+
+    def download_page(self, common):
+        files = [
+            ("nirf.sqlite.gz", "Full SQLite database"),
+            ("long.csv.gz", "Reported figures (CSV)"),
+            ("lists.csv.gz", "Reported lists (CSV)"),
+            ("fields.csv", "Field definitions (CSV)"),
+            ("submissions.csv", "Filing index (CSV)"),
+        ]
+        spreadsheets = [(f"wide_{year}.csv", str(year)) for year in self.years]
+        output = DIST / "download"
+        output.mkdir(exist_ok=True)
+        for filename, _ in files + spreadsheets:
+            shutil.copyfile(d.DATA / "dataset" / filename, output / filename)
+        for filename in ("institutions.csv", "manifest.csv"):
+            shutil.copyfile(d.DATA / filename, output / filename)
+        shutil.copyfile(d.ROOT / "LICENSE-DATA-ODbL.txt", output / "LICENSE-DATA-ODbL.txt")
+        title = "Download the data"
+        crumbs = [("Home", "/"), (title, "/download/")]
+        self.write("/download/", "download.html", title=title, crumbs=crumbs, ld=[self.crumbs_ld(crumbs)],
+                   description="Download the full NIRF dataset as CSV or SQLite.", files=files,
+                   spreadsheets=spreadsheets, **common)
 
     def rank_page(self):
         fallback_metrics = [
@@ -1055,7 +1079,8 @@ class Site:
                 nirf_name = name_of.get(b[-1], "")
                 t = r["type"].strip()
                 if t not in type_no:
-                    type_no[t] = len(everyone["types"]); everyone["types"].append(t)
+                    type_no[t] = len(everyone["types"])
+                    everyone["types"].append(t)
                 if b[-1]:
                     self.nirf_type[b[-1]] = type_no[t]
                 everyone["rows"].append([r["aishe_name"], r["district"], len(everyone["states"]) - 1, r["aishe_code"], b[-1],

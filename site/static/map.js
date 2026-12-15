@@ -199,14 +199,14 @@
       var count = ["coalesce", ["get", "total"], ["get", "w"], 1];
       var grouped = ["any", ["has", "point_count"], [">", count, 1]];
       map.addLayer({ id: "groups", type: "circle", source: "c", filter: grouped, paint: {
-        "circle-color": "#257de0", "circle-opacity": 0.9, "circle-stroke-color": "#fff", "circle-stroke-width": 2,
+        "circle-color": "#2f6db0", "circle-opacity": 0.9, "circle-stroke-color": "#fff", "circle-stroke-width": 2,
         "circle-radius": ["step", count, 13, 10, 17, 50, 21, 250, 26, 1000, 31] } });
       map.addLayer({ id: "group-count", type: "symbol", source: "c", filter: grouped, layout: {
         "text-field": ["number-format", count, { "locale": "en-IN" }], "text-size": 12,
         "text-font": ["Noto Sans Bold"] }, paint: { "text-color": "#fff" } });
       map.addLayer({ id: "one", type: "circle", source: "c", filter: ["!", grouped], paint: {
-        "circle-color": ["match", ["get", "p"], "campus", "#257de0", "#ffffff"], "circle-radius": 7,
-        "circle-stroke-color": ["match", ["get", "p"], "campus", "#ffffff", "#257de0"], "circle-stroke-width": 3 } });
+        "circle-color": ["match", ["get", "p"], "campus", "#2f6db0", "#ffffff"], "circle-radius": 7,
+        "circle-stroke-color": ["match", ["get", "p"], "campus", "#ffffff", "#2f6db0"], "circle-stroke-width": 3 } });
 
       map.on("click", async function (e) {
         var pt = e.point, hits = map.queryRenderedFeatures([[pt.x - 4, pt.y - 4], [pt.x + 4, pt.y + 4]],

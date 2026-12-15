@@ -1,11 +1,21 @@
 {% extends "base.html" %}
 {% block topsearch %}<span></span>{% endblock %}
-{% block main %}
+{% block hero %}
+<section class="brand-hero" style="background-image: url('{{ asset('graduation.webp') }}')">
+<div class="wrap">
 <div class="lead">
+<p class="eyebrow">Independent · free · no adverts</p>
 <h1>What did the college actually report?</h1>
-<p>Find any of the {{ n_all | indian }} colleges and universities in India. {{ n_colleges | indian }} of them reported
-placements, median salaries, students and research figures to <b>NIRF</b>, the Government of India's ranking framework,
-{{ years[0] }} to {{ years[-1] }}. Every figure links to the college's own filing.</p>
+<p class="mission">Every year, colleges file official figures with the Government of India: placements, salaries,
+students, research. They sit in thousands of PDFs that few people read. We put them in one place, exactly as filed,
+so a family can check a college's own numbers before choosing it.</p>
+<ul class="pledge">
+<li><b>As filed.</b> We never adjust a figure. If a college reported it, we show it.</li>
+<li><b>Every number has a source.</b> Each one links to the college's own filing.</li>
+<li><b>Numbers, not verdicts.</b> We show figures and positions. We never say which college is better.</li>
+</ul>
+<p class="muted scope">{{ n_all | indian }} colleges and universities in India. {{ n_colleges | indian }} of them
+reported to <b>NIRF</b>, the Government of India's ranking framework, {{ years[0] }} to {{ years[-1] }}.</p>
 
 <div class="finder">
 <form id="finder" action="/colleges/" method="get" role="search">
@@ -23,8 +33,12 @@ placements, median salaries, students and research figures to <b>NIRF</b>, the G
 <a class="btn" href="/map/">Colleges on a map</a>
 </div>
 </div>
+</div>
+</section>
 <script src="{{ asset('search.js') }}" defer></script>
 <script src="{{ asset('finder.js') }}" defer></script>
+{% endblock %}
+{% block main %}
 
 <h2>Browse by subject</h2>
 <ul class="links cols">
@@ -44,6 +58,6 @@ placements, median salaries, students and research figures to <b>NIRF</b>, the G
 <li>The <b>median salary</b> is the middle salary: half the placed students got more, half got less.</li>
 <li>These are the college's own figures. Nobody audits them. <a href="/how-to-read/">More on reading the figures</a>.</li>
 </ul>
-<p class="muted">{{ n_filings | indian }} filings · {{ n_values | indian }} figures, each checked twice against the original PDF.
+<p class="muted">{{ n_filings | indian }} filings · {{ n_values | indian }} reported values checked against the original PDFs.
 <a href="/methodology/">How</a>.</p>
 {% endblock %}

@@ -154,6 +154,27 @@ Band colleges are listed for 2023–2025 only. 2019–2022 band colleges are not
 
 ## Building it yourself
 
+### Website
+
+Build the site from the dataset included in the repository. The build extracts the bundled SQLite database when needed.
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 site/build_site.py
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site/dist
+```
+
+Preview at `http://localhost:8000/`. Set `SITE_URL` to the public origin when building for a different domain.
+The Cloudflare Pages output directory is `site/dist`. After a full build, run the site checks with Python and Node.js 22 or later.
+
+```bash
+python3 check/check_rank_db.py
+node check/check_rank_worker.mjs
+node check/test_search.js
+```
+
+### Dataset
+
 Needs Python 3.10+ and poppler-utils (`sudo apt install poppler-utils`).
 
 ```bash
@@ -194,4 +215,4 @@ from an ordinary connection.
 - **Data** (everything else in `nirf_data/`: the dataset, the parsed files, `institutions.csv`, `missing.csv`
   and the check results): Open Database License (ODbL)
   1.0 ([LICENSE-DATA-ODbL.txt](LICENSE-DATA-ODbL.txt)). You may use, share and adapt it, including commercially, if
-  you credit this project, and share any adapted database under the ODbL as well.# IndianCollegeIndex
+  you credit this project, and share any adapted database under the ODbL as well.

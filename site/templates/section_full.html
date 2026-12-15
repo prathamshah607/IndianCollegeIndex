@@ -145,25 +145,25 @@ Seats filled = admitted ÷ approved seats; over 100% means more were admitted th
 <figure class="student-chart">
 <figcaption><h3>Women and men</h3>{% if t.women_pct is defined %}<p>Of {{ t.gender_of | num }} students with gender reported</p>{% endif %}</figcaption>
 {% if t.women_pct is defined %}
-{{ m.student_pie([("Women", t.female, "#0a4d8c"), ("Men", t.male, "#aab8c5")], t.gender_of) }}
+{{ m.student_pie([("Women", t.female, "#002147"), ("Men", t.male, "#9fb6d4")], t.gender_of) }}
 {% else %}<p class="muted">Not reported</p>{% endif %}
 </figure>
 <figure class="student-chart">
 <figcaption><h3>Where students come from</h3>{% if t.other_state_pct is defined %}<p>Of {{ t.state_of | num }} students with origin reported</p>{% endif %}</figcaption>
 {% if t.other_state_pct is defined %}
-{{ m.student_pie([("Same state", t.within_state, "#0a4d8c"), ("Other states", t.outside_state, "#6593b8"), ("Other countries", t.outside_country, "#c3ccd4")], t.state_of) }}
+{{ m.student_pie([("Same state", t.within_state, "#002147"), ("Other states", t.outside_state, "#2f6db0"), ("Other countries", t.outside_country, "#c9d3e0")], t.state_of) }}
 {% else %}<p class="muted">Not reported</p>{% endif %}
 </figure>
 <figure class="student-chart">
 <figcaption><h3>Student background</h3>{% if sh.demo is defined %}<p>Of {{ sh.demo_of | num }} students in programmes that report these groups</p>{% endif %}</figcaption>
 {% if sh.demo is defined %}
-{{ m.student_pie([("Other / unreserved", sh.demo.other, "#c3ccd4"), ("SC, ST and OBC", sh.demo.social, "#0a4d8c"), ("Economically backward (EWS)", sh.demo.econ, "#6593b8")], sh.demo_of) }}
+{{ m.student_pie([("Other / unreserved", sh.demo.other, "#c9d3e0"), ("SC, ST and OBC", sh.demo.social, "#002147"), ("Economically backward (EWS)", sh.demo.econ, "#2f6db0")], sh.demo_of) }}
 <p class="source">Other / unreserved is every student in neither of the two groups NIRF asks about.</p>
 {% else %}<p class="muted">Not reported</p>{% endif %}
 {% if sh.fee_pct is defined %}
 <div class="student-background"><b>Full tuition fee reimbursement</b>
 <p>Out of {{ sh.fee_of | num }} reported group entries (SC, ST, OBC and economically backward students)</p>
-{{ m.student_pie([("Government", sh.fees.government, "#0a4d8c"), ("Institution", sh.fees.institution, "#6593b8"), ("Private bodies", sh.fees.private, "#aab8c5"), ("Not fully reimbursed", sh.fees.not_full, "#e0e5e9")], sh.fee_of, false) }}
+{{ m.student_pie([("Government", sh.fees.government, "#002147"), ("Institution", sh.fees.institution, "#2f6db0"), ("Private bodies", sh.fees.private, "#9fb6d4"), ("Not fully reimbursed", sh.fees.not_full, "#e8ebf0")], sh.fee_of, false) }}
 </div>{% endif %}
 </figure>
 </div>

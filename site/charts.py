@@ -3,18 +3,18 @@ site/charts.py - small charts drawn on the server as plain SVG or HTML: no JavaS
 search engines. Every chart comes with a table of the same numbers on the page (the templates add it).
 
 Colours follow the dataviz method: one hue for a single series; for parts, categorical slots in fixed order
-(blue, orange, aqua, yellow), validated for colour-blind readers. Three of them are under 3:1 contrast on white, so
-values are always printed as text and repeated in a table. Hover a mark to see its exact figure (SVG <title>).
+(blue, burgundy, navy, gold). Burgundy and navy are near-equal in lightness, so never put them next to each
+other as two series; the pairs used are blue+burgundy and blue+grey. Values are always printed as text and repeated in a table. Hover a mark to see its exact figure (SVG <title>).
 """
 from html import escape
 
 import data as d
 
-BLUE, ORANGE, AQUA, YELLOW = "#257de0", "#f47230", "#00b894", "#f2a600"
+BLUE, BURGUNDY, NAVY, GOLD = "#2f6db0", "#8a1f3d", "#002147", "#d4a82f"
 GREY = "#cfd4da"            # "other / not reported": neutral, never a series hue
-SLOTS = [BLUE, ORANGE, AQUA, YELLOW]
-INK, INK2, GRID = "#1b1b1b", "#555555", "#e3e3e3"
-ON_DARK = {BLUE}             # fills that take white text; the others take near-black
+SLOTS = [BLUE, BURGUNDY, NAVY, GOLD]
+INK, INK2, GRID = "#16202e", "#555555", "#e3e3e3"
+ON_DARK = {BLUE, BURGUNDY, NAVY}             # fills that take white text; the others take near-black
 
 W, H = 360, 200              # every SVG chart shares this box; CSS caps its width so text stays ~13-15px
 
@@ -216,8 +216,8 @@ def segbar(parts, label):
     return "".join(out)
 
 
-OUTCOMES = [("Placed", BLUE), ("Higher studies", ORANGE), ("Neither, or not reported", GREY)]
-LATE = ("Did not graduate on time", YELLOW)
+OUTCOMES = [("Placed", BLUE), ("Higher studies", BURGUNDY), ("Neither, or not reported", GREY)]
+LATE = ("Did not graduate on time", GOLD)
 
 
 def joined_bar(b):
@@ -238,7 +238,7 @@ def outcome_bar(b):
         return "", False
     other = g - p - hs
     over = other < 0                         # placed + higher studies > graduates: some counted twice
-    parts = [("Placed", p, BLUE), ("Higher studies", hs, ORANGE)]
+    parts = [("Placed", p, BLUE), ("Higher studies", hs, BURGUNDY)]
     if not over:
         parts.append(("Neither, or not reported", other, GREY))
     return segbar(parts, f"Batch graduating {b.get('grad_year', '')}"), over

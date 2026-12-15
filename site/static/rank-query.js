@@ -235,7 +235,6 @@ export function rankQueries(filters) {
                                             direction: entry.order === "low" ? "ASC" : "DESC" }));
   if (!figures.length) throw new Error("Choose a figure to rank by.");
   const eligible = selection(filters);
-  const reported = i => `v.figure = ${literal(figures[i].key)} AND v.is_latest = 1 AND typeof(v.value) IN ('integer', 'real')`;
   const n = figures.length, each = fn => figures.map((_, i) => fn(i + 1, i));
 
   const values = each((k, i) => `v${k} AS (
@@ -243,7 +242,7 @@ export function rankQueries(filters) {
     SELECT f.college_id, v.value, v.period, f.category_name, f.ranking_year, f.filing_url, f.pdf_url,
            row_number() OVER (PARTITION BY f.college_id ORDER BY f.scope_order, f.filing_id) AS pick
     FROM eligible_filings AS f JOIN figure_values AS v USING (filing_id)
-    WHERE ${reported(i)}
+    WHERE ${reportedFigure(figures[i].key)}
   ) WHERE pick = 1
 )`).join(",\n");
   const joined = `SELECT v1.college_id, ${each(k => ["value", "period", "category_name", "ranking_year", "filing_url", "pdf_url"]
@@ -281,7 +280,7 @@ ORDER BY r.position, r.average_position, college COLLATE NOCASE, c.college_id;`;
   const have = each((k, i) => `having_${k} AS (
   SELECT DISTINCT f.college_id
   FROM eligible_filings AS f JOIN figure_values AS v USING (filing_id)
-  WHERE ${reported(i)}
+  WHERE ${reportedFigure(figures[i].key)}
 )`).join(",\n");
   const missing = `${eligible},
 having_filed AS (SELECT DISTINCT college_id FROM eligible_filings),

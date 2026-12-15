@@ -1,13 +1,26 @@
 {% extends "base.html" %}
 {% block main %}
 <h1>Download the data</h1>
-<p>The full dataset is free under the Open Database License (ODbL 1.0): use it, share it and build on it, with
-credit to this site, and share adapted versions under the same licence.</p>
+<p>Use, share and build on the dataset under the <a href="/download/LICENSE-DATA-ODbL.txt">Open Database License (ODbL 1.0)</a>.
+Credit this site and share adapted versions under the same licence.</p>
 <ul>
 <li>{{ n_filings | indian }} filings, {{ years[0] }}–{{ years[-1] }}, all NIRF categories</li>
-<li>{{ n_values | indian }} figures, in CSV and SQLite, with a column saying how each was checked</li>
+<li>{{ n_values | indian }} reported values in CSV and SQLite, with a column saying how each was checked</li>
 <li>{{ n_colleges | indian }} institutions, linked to their AISHE codes</li>
-<li>The original PDFs, unchanged</li>
 </ul>
-<p>The download link will be added when the data is published.</p>
+<h2>Data files</h2>
+<ul class="links">
+{% for filename, label in files %}
+<li><a href="/download/{{ filename }}" download>{{ label }}</a></li>
+{% endfor %}
+<li><a href="/download/institutions.csv" download>Institutions and AISHE IDs (CSV)</a></li>
+<li><a href="/download/manifest.csv" download>Original PDF links and SHA-256 checksums (CSV)</a></li>
+</ul>
+<p>Unpack the <code>.gz</code> files before opening them in a spreadsheet or SQLite browser.</p>
+<h2>Spreadsheet by ranking year</h2>
+<ul class="links cols">
+{% for filename, label in spreadsheets %}
+<li><a href="/download/{{ filename }}" download>{{ label }} (CSV)</a></li>
+{% endfor %}
+</ul>
 {% endblock %}

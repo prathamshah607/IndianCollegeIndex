@@ -3,14 +3,19 @@
    No web fonts, no frameworks: fast on cheap phones and slow connections. */
 
 :root {
-  --text: #1b1b1b;
-  --muted: #555;
-  --line: #d6d6d6;
-  --soft: #f4f6f8;
-  --link: #0a4d8c;
-  --accent: #0a4d8c;
-  --good-bg: #eef5ec;
-  --note-bg: #fff7e0;
+  /* Four colours, ranked. Burgundy = what to act on, and the college's own figure. Navy = structure and the
+     comparison reference. Blue (--data) = supporting data. Gold = trim only, never on a figure or a list. */
+  --accent: #6b1b30;   /* burgundy: header, primary buttons, selected chip/tab, the college's own marker */
+  --navy: #002147;     /* navy: section rules, explanation bar, reference marker */
+  --link: #1b4b8a;     /* link blue: 8.7:1 on white */
+  --data: #2f6db0;     /* blue: chart bars, map dots, supporting figures */
+  --gold: #c9a227;     /* gold: the rule under the header only */
+  --text: #16202e;
+  --muted: #4d5668;
+  --line: #d5dae3;
+  --soft: #eef3f9;     /* pale blue tint: stat tiles, footer */
+  --good-bg: #eef1f7;  /* explanation box (.say): same family as --soft, barred in navy */
+  --note-bg: #faf3e0;
   --tap: 44px;
 }
 
@@ -25,14 +30,14 @@ body {
 a { color: var(--link); text-underline-offset: 2px; }
 a:hover { text-decoration-thickness: 2px; }
 h1 { font-size: 1.6rem; line-height: 1.25; margin: .3rem 0 .4rem; }
-h2 { font-size: 1.3rem; line-height: 1.3; margin: 2rem 0 .6rem; padding-top: .8rem; border-top: 3px solid var(--accent); }
+h2 { font-size: 1.3rem; line-height: 1.3; margin: 2rem 0 .6rem; padding-top: .8rem; border-top: 3px solid var(--navy); }
 h3 { font-size: 1.1rem; margin: 1.6rem 0 .4rem; }
 p { margin: .5rem 0 .8rem; }
 small, .muted { color: var(--muted); }
 .wrap { padding: 0 1rem; max-width: 76rem; margin: 0 auto; }
 
 /* ---- header: name, search, a row of big links (no hamburger, no script) ---- */
-.top { background: var(--accent); color: #fff; }
+.top { background: var(--accent); color: #fff; border-bottom: 4px solid var(--gold); }
 .top a { color: #fff; }
 .brand { display: block; font-weight: 700; font-size: 1.15rem; padding: .7rem 0 .3rem; text-decoration: none; }
 .search { display: flex; gap: .4rem; padding: .3rem 0 .6rem; }
@@ -57,8 +62,8 @@ small, .muted { color: var(--muted); }
 .stat b { display: block; font-size: 1.35rem; line-height: 1.2; }
 .stat span { font-size: .88rem; color: var(--muted); }
 
-.say { background: var(--good-bg); border-left: 4px solid #4a8a3c; padding: .7rem .9rem; border-radius: 4px; }
-.note { background: var(--note-bg); border-left: 4px solid #c99a00; padding: .6rem .9rem; border-radius: 4px; font-size: .95rem; }
+.say { background: var(--good-bg); border-left: 4px solid var(--navy); padding: .7rem .9rem; border-radius: 4px; }
+.note { background: var(--note-bg); border-left: 4px solid #a8812c; padding: .6rem .9rem; border-radius: 4px; font-size: .95rem; }
 .source { font-size: .9rem; color: var(--muted); }
 
 /* ---- chips: categories / years ---- */
@@ -112,7 +117,7 @@ ol.rank small { grid-column: 2 / 4; color: var(--muted); }
 
 details { border: 1px solid var(--line); border-radius: 8px; padding: .2rem .8rem; margin: .5rem 0; }
 summary { cursor: pointer; padding: .6rem 0; min-height: var(--tap); font-weight: 600; }
-.programme { padding: 0; margin: 1rem 0; border-color: #b8c8d8; }
+.programme { padding: 0; margin: 1rem 0; border-color: #c4cfe0; }
 .programme > summary { padding: 1rem; font-size: 1.1rem; color: var(--link); background: var(--soft); border-radius: 7px; }
 .programme[open] > summary { border-bottom: 1px solid var(--line); border-radius: 7px 7px 0 0; }
 .programme-content { padding: .4rem 1rem 1rem; }
@@ -157,7 +162,7 @@ footer a { color: var(--muted); }
 }
 @media (min-width: 60rem) and (max-width: 75rem) { .page { grid-template-columns: minmax(0, 1fr) 14rem; } }
 @media print { .top, footer, .nav, .tabs { display: none; } .panel[hidden] { display: block; } }
-main { padding-top: .6rem; }
+.main-content { padding-top: .6rem; }
 
 /* ---- charts: one column on a phone, two side by side on a large screen ---- */
 .charts { display: grid; gap: 1rem; margin: .8rem 0 1.2rem; }
@@ -165,7 +170,7 @@ main { padding-top: .6rem; }
 .chartbox figcaption b { display: block; }
 .chartbox figcaption small { display: block; color: var(--muted); font-size: .88rem; line-height: 1.4; margin: .15rem 0 .4rem; }
 svg.chart { display: block; width: 100%; max-width: 32rem; height: auto; margin: 0 auto; overflow: visible; }
-svg.chart text { font-family: inherit; fill: #1b1b1b; }
+svg.chart text { font-family: inherit; fill: var(--text); }
 svg.chart .vl { font-size: 11.5px; font-weight: 600; }
 svg.chart .xl { font-size: 10.5px; fill: #555; }
 svg.chart .na { font-size: 12px; fill: #999; }
@@ -186,17 +191,17 @@ svg.chart .na { font-size: 12px; fill: #999; }
 .ctx b { font-size: 1.15rem; }
 .ctx small { color: var(--muted); font-size: .9rem; line-height: 1.45; }
 .peer-scale { padding: 1.3rem .45rem .1rem; }
-.peer-track { position: relative; height: .65rem; border-radius: 1rem; background: linear-gradient(to right, #d96c67, #eadb91, #64a87b); }
+.peer-track { position: relative; height: .65rem; border-radius: 1rem; background: var(--line); }
 .peer-marker { position: absolute; width: 4px; height: 1.1rem; transform: translateX(-50%); border-radius: 2px; outline: 1px solid #fff; }
 .peer-marker::after { content: ""; position: absolute; left: 50%; width: .65rem; height: .65rem; transform: translateX(-50%); background: inherit; border: 1px solid white; }
-.peer-middle { top: -.75rem; background: #171717; }
+.peer-middle { top: -.75rem; background: var(--navy); }
 .peer-middle::after { top: -.3rem; border-radius: 50%; }
-.peer-value { top: .3rem; background: #064f98; }
+.peer-value { top: .3rem; background: var(--accent); }
 .peer-value::after { bottom: -.3rem; transform: translateX(-50%) rotate(45deg); }
 .peer-ends { display: flex; justify-content: space-between; gap: 1rem; padding-top: .8rem; font-size: .8rem; color: var(--muted); }
 .peer-key { display: inline-block; white-space: nowrap; margin-left: .6rem; }
-.peer-key::before { content: ""; display: inline-block; height: .65rem; width: .65rem; margin-right: .35rem; vertical-align: .02rem; background: #171717; border-radius: 50%; }
-.peer-key-value::before { background: #064f98; border-radius: 0; transform: rotate(45deg) scale(.85); }
+.peer-key::before { content: ""; display: inline-block; height: .65rem; width: .65rem; margin-right: .35rem; vertical-align: .02rem; background: var(--navy); border-radius: 50%; }
+.peer-key-value::before { background: var(--accent); border-radius: 0; transform: rotate(45deg) scale(.85); }
 @media (min-width: 48rem) { .peer-list > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(12rem, 35%); gap: 2rem; align-items: center; } }
 /* "include students who did not graduate on time": swaps the .off bars for the .on ones, no script */
 input.late { margin: 0 .5rem 0 0; width: 1.1rem; height: 1.1rem; vertical-align: middle; accent-color: var(--accent); }
@@ -237,8 +242,8 @@ details.tbl table { font-size: .88rem; }
 .maplibregl-popup-close-button { font-size: 1.5rem; width: 2rem; height: 2rem; }
 .legend { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: .9rem; color: var(--muted); margin: .5rem 0 0; }
 .legend span { white-space: nowrap; }
-.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #257de0; }
-.dot.hollow { background: #fff; border: 3px solid #257de0; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--data); }
+.dot.hollow { background: #fff; border: 3px solid var(--data); }
 .maplink { display: inline-block; padding: .5rem 0; font-weight: 600; }
 .herolinks { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
 .btn { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 1.2rem; border: 2px solid var(--accent); border-radius: 6px; background: #fff; color: var(--accent); font-weight: 600; text-decoration: none; }
@@ -289,10 +294,22 @@ details.tbl table { font-size: .88rem; }
 
 /* ---- "NIRF data" tag next to a college name in a list ---- */
 .tag { display: inline-block; margin-left: .4rem; padding: 0 .5rem; border-radius: 10px; font-size: .85rem;
-  background: var(--good-bg); color: #1d5a1d; border: 1px solid #b9d4b4; }
+  background: var(--good-bg); color: var(--navy); border: 1px solid #c4cfe0; }
 
 /* ---- the big search on the home page, with its list of suggestions ---- */
+.brand-hero { background: #0b2447 center / cover no-repeat; color: #fff; position: relative; padding: .5rem 0 1.2rem; }
+.brand-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,33,71,.86), rgba(0,33,71,.78)); }
+.brand-hero .wrap { position: relative; }
+.brand-hero a:not(.btn) { color: #fff; }
 .lead { max-width: 100%; }
+.eyebrow { margin: 1rem 0 0; font-size: .85rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--gold); }
+.lead h1 { font-size: 2rem; margin: .2rem 0 .5rem; color: #fff; }
+.mission { font-size: 1.1rem; max-width: 42rem; margin: 0 0 .8rem; }
+.pledge { list-style: none; margin: 0 0 .8rem; padding: 0; border-top: 3px solid var(--gold); }
+.pledge li { padding: .6rem 0; border-bottom: 1px solid rgba(255,255,255,.3); }
+.pledge b { display: block; color: #fff; }
+.scope { margin: 0 0 .4rem; font-size: .95rem; }
+.brand-hero .muted { color: #e3e8f0; }
 .finder { position: relative; margin: 1rem 0 .6rem; }
 .finder form { display: flex; gap: .5rem; }
 .finder input {
@@ -303,7 +320,7 @@ details.tbl table { font-size: .88rem; }
   min-height: 3.4rem; font: inherit; font-size: 1.1rem; font-weight: 600; padding: 0 1.4rem;
   border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer;
 }
-.suggest { list-style: none; margin: 0; padding: 0; position: absolute; top: 100%; left: 0; right: 0; z-index: 5; background: #fff;
+.suggest { color: var(--text); list-style: none; margin: 0; padding: 0; position: absolute; top: 100%; left: 0; right: 0; z-index: 5; background: #fff;
   border: 1px solid var(--line); border-radius: 0 0 8px 8px; max-height: 70vh; overflow-y: auto; }
 .suggest li { padding: .6rem .9rem; min-height: var(--tap); border-bottom: 1px solid var(--line); cursor: pointer; }
 .suggest li:last-child { border-bottom: 0; }
@@ -313,6 +330,9 @@ details.tbl table { font-size: .88rem; }
 .suggest .all { font-weight: 600; color: var(--link); }
 @media (min-width: 60rem) {
   .lead { width: 80%; margin-left: auto; margin-right: auto; }
+  .lead h1 { font-size: 2.4rem; }
+  .pledge { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 1.5rem; }
+  .pledge li { border-bottom: 0; }
 }
 .chips button { display: inline-flex; align-items: center; min-height: 40px; padding: .3rem .8rem; font: inherit; border: 1px solid var(--line);
   border-radius: 20px; background: #fff; color: var(--link); cursor: pointer; }
