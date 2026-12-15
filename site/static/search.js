@@ -148,7 +148,12 @@
     return everyone;
   }
 
-  var api = { words: words, prepare: prepare, compile: compile, score: score, search: search, loadAll: loadAll };
+  /* Where an institution from loadAll() opens: its NIRF college page if it has one, else its directory entry. */
+  function link(e) {
+    return e.nirf ? "/college/" + e.nirf + "/" : "/directory/view/?s=" + e.state_slug + "&c=" + encodeURIComponent(e.code);
+  }
+
+  var api = { link: link, words: words, prepare: prepare, compile: compile, score: score, search: search, loadAll: loadAll };
   root.CollegeSearch = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : this);

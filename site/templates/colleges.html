@@ -1,33 +1,79 @@
 {% extends "base.html" %}
 {% import "macros.html" as m %}
+{% block head %}<link rel="stylesheet" href="{{ asset('directory.css') }}">{% endblock %}
 {% block main %}
-<h1>All colleges, A to Z</h1>
-<p>{{ cs|length }} institutions. Type to narrow the list.</p>
+<h1 id="title">All colleges, A to Z</h1>
+<p id="intro">{{ cs|length }} institutions with NIRF data. Type to narrow the list. Not here?
+<a id="to-all" href="/colleges/?all=1">Search every college in India</a>, most of them without NIRF figures.</p>
 <form class="search" onsubmit="return false" style="padding:0 0 .8rem">
 <input id="q" type="search" placeholder="College name or city" aria-label="Filter colleges" style="border:1px solid #999">
 </form>
 <ul class="links cols" id="list">
 {% for c in cs %}{{ m.college_li(c) }}{% endfor %}
 </ul>
-<p id="none" hidden>No college matches. Try part of the name, or the city. Not here? <a href="/states/">Browse by state</a> and turn off "Only colleges with NIRF data" to see every college and university in India.</p>
+<p id="none" hidden>No college with NIRF data matches. <a id="none-all" href="/colleges/?all=1">Search every college in India</a>,
+or <a href="/states/">browse by state</a>.</p>
+
+<p id="all-status" class="muted" aria-live="polite" hidden></p>
+<ul class="links cols" id="all-list" hidden></ul>
+<p><button type="button" id="all-more" class="dir-more" hidden>Show more</button></p>
+<p id="all-source" class="source" hidden>Institutions without a NIRF tag are listed as the government's AISHE directory has them, and we have
+no NIRF figures for them. <a id="to-nirf" href="/colleges/">Show only colleges with NIRF data</a>.</p>
+
 <script src="{{ asset('search.js') }}"></script>
 <script>
 (function () {
+  var params = new URLSearchParams(location.search), allMode = params.get("all") === "1";
   var q = document.getElementById("q"), none = document.getElementById("none");
-  var entries = Array.prototype.map.call(document.querySelectorAll("#list li"), function (li) {
+  var list = document.getElementById("list"), allList = document.getElementById("all-list"), allStatus = document.getElementById("all-status"),
+      more = document.getElementById("all-more"), PAGE = 100, hits = [], shown = 0, everyone = null;
+  var entries = Array.prototype.map.call(list.querySelectorAll("li"), function (li) {
     var e = CollegeSearch.prepare(li.querySelector("b").textContent, li.querySelector("small").textContent);
     e.li = li; return e;
   });
-  function run() {
-    var cq = CollegeSearch.compile(q.value), shown = 0;
-    entries.forEach(function (e) {
-      var ok = !cq || CollegeSearch.score(e, cq) >= 0;
-      e.li.hidden = !ok; if (ok) shown++;
-    });
-    none.hidden = shown > 0;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function link(id) { document.getElementById(id).href = "/colleges/?all=1" + (q.value.trim() ? "&q=" + encodeURIComponent(q.value.trim()) : ""); }
+
+  function runNirf() {
+    var cq = CollegeSearch.compile(q.value), n = 0;
+    entries.forEach(function (e) { var ok = !cq || CollegeSearch.score(e, cq) >= 0; e.li.hidden = !ok; if (ok) n++; });
+    none.hidden = n > 0; link("none-all"); link("to-all");
   }
-  q.value = new URLSearchParams(location.search).get("q") || "";
-  q.addEventListener("input", run); run();
+
+  function item(e) {
+    return '<li><a href="' + esc(CollegeSearch.link(e)) + '"><b>' + esc(e.name) + "</b>" + (e.nirf ? '<span class="tag">NIRF data</span>' : "") +
+      "<small>" + esc([e.district, e.state].filter(Boolean).join(", ")) + "</small></a></li>";
+  }
+  function showMore() {
+    var end = Math.min(shown + PAGE, hits.length);
+    allList.insertAdjacentHTML("beforeend", hits.slice(shown, end).map(item).join(""));
+    shown = end; more.hidden = shown >= hits.length;
+    allStatus.textContent = "Showing " + shown.toLocaleString("en-IN") + " of " + hits.length.toLocaleString("en-IN") + (hits.length === 1 ? " institution." : " institutions.");
+  }
+  function runAll() {
+    var typed = q.value.trim();
+    history.replaceState(null, "", "?all=1" + (typed ? "&q=" + encodeURIComponent(typed) : ""));
+    allList.innerHTML = ""; shown = 0; more.hidden = true;
+    if (!CollegeSearch.compile(typed)) { allStatus.textContent = "Type a college name, or a city."; return; }
+    hits = CollegeSearch.search(everyone, typed).items;
+    if (!hits.length) { allStatus.textContent = "No institution matches. Try part of the name, or the city."; return; }
+    showMore();
+  }
+
+  q.value = params.get("q") || "";
+  if (!allMode) { q.addEventListener("input", runNirf); runNirf(); return; }
+
+  document.title = "Search every college in India | " + document.title.split("|").pop().trim();
+  document.getElementById("title").textContent = "Search every college in India";
+  document.getElementById("intro").textContent = "Every college, university and other institution in the government's list. Those marked NIRF data have figures here.";
+  q.placeholder = "College name or city"; q.setAttribute("aria-label", "Search every college in India");
+  list.hidden = true; none.hidden = true;
+  [allStatus, allList, document.getElementById("all-source")].forEach(function (el) { el.hidden = false; });
+  document.getElementById("to-nirf").href = "/colleges/" + (q.value.trim() ? "?q=" + encodeURIComponent(q.value.trim()) : "");
+  allStatus.textContent = "Loading every college…";
+  CollegeSearch.loadAll().then(function (rows) { everyone = rows; q.addEventListener("input", runAll); runAll(); },
+    function () { allStatus.textContent = "Could not load the list. Check your connection and reload."; });
+  more.addEventListener("click", showMore);
 })();
 </script>
 {% endblock %}

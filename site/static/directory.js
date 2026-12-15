@@ -23,7 +23,7 @@
     if (r[F.year_established]) bits.push("est. " + r[F.year_established]);
     var href = nirf ? "/college/" + nirf + "/" : "/directory/view/?s=" + stateSlug + "&c=" + encodeURIComponent(r[F.aishe_code]);
     return '<li><a href="' + href + '"><b>' + esc(r[F.aishe_name]) + "</b>" +
-      (nirf ? '<span class="dir-tag">NIRF data</span>' : "") +
+      (nirf ? '<span class="tag">NIRF data</span>' : "") +
       "<small>" + esc(bits.filter(Boolean).join(" · ")) + "</small></a></li>";
   }
 

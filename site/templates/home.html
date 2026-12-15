@@ -1,21 +1,35 @@
 {% extends "base.html" %}
 {% block topsearch %}<span></span>{% endblock %}
 {% block main %}
+<div class="lead">
 <h1>What did the college actually report?</h1>
-<p>Placements, median salaries, students and research figures of <b>{{ n_colleges | indian }} Indian colleges and
-universities</b>, as they reported them to <b>NIRF</b>, the Government of India's ranking framework, {{ years[0] }}
-to {{ years[-1] }}. Every figure links to the college's own filing.</p>
+<p>Find any of the {{ n_all | indian }} colleges and universities in India. {{ n_colleges | indian }} of them reported
+placements, median salaries, students and research figures to <b>NIRF</b>, the Government of India's ranking framework,
+{{ years[0] }} to {{ years[-1] }}. Every figure links to the college's own filing.</p>
 
-<form class="search" action="/colleges/" method="get" role="search" style="padding:.4rem 0 1rem">
-<input type="search" name="q" placeholder="Type a college name or city" aria-label="Search a college" style="border:2px solid #0a4d8c">
-<button type="submit" class="go">Search</button>
+<div class="finder">
+<form id="finder" action="/colleges/" method="get" role="search">
+<input id="finder-q" type="search" name="q" placeholder="College or city" aria-label="Search every college in India"
+  role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="finder-list" autocomplete="off">
+<button type="submit">Search</button>
 </form>
+<ul id="finder-list" class="suggest" role="listbox" aria-label="Suggested colleges" hidden></ul>
+</div>
+<p id="finder-status" class="muted" aria-live="polite"></p>
+
+<p class="muted">Or browse by subject:</p>
+<ul class="chips" aria-label="Subjects">
+{% for cat, (slug, name, about), latest in cats %}<li><a href="/{{ slug }}/{{ latest }}/">{{ name }}</a></li>
+{% endfor %}</ul>
 
 <div class="herolinks">
 <p><a class="maplink" href="/rank/">Rank colleges by any figure</a></p>
 <p><a class="maplink" href="/compare/">Compare colleges side by side</a></p>
 <p><a class="maplink" href="/map/">Find colleges near you on a map</a></p>
 </div>
+</div>
+<script src="{{ asset('search.js') }}" defer></script>
+<script src="{{ asset('finder.js') }}" defer></script>
 
 <h2>Browse by subject</h2>
 <ul class="links cols">

@@ -284,3 +284,31 @@ details.tbl table { font-size: .88rem; }
 .about h2 { font-size: 1.05rem; border-top: 1px solid var(--line); }
 .about ul { padding-left: 1.1rem; margin: .3rem 0; word-break: break-word; }
 
+
+/* ---- "NIRF data" tag next to a college name in a list ---- */
+.tag { display: inline-block; margin-left: .4rem; padding: 0 .5rem; border-radius: 10px; font-size: .85rem;
+  background: var(--good-bg); color: #1d5a1d; border: 1px solid #b9d4b4; }
+
+/* ---- the big search on the home page, with its list of suggestions ---- */
+.lead { max-width: 100%; }
+.finder { position: relative; margin: 1rem 0 .6rem; }
+.finder form { display: flex; gap: .5rem; }
+.finder input {
+  flex: 1; min-width: 0; min-height: 3.4rem; font: inherit; font-size: 1.2rem; padding: .5rem .9rem;
+  border: 2px solid var(--accent); border-radius: 8px; background: #fff; color: var(--text);
+}
+.finder button {
+  min-height: 3.4rem; font: inherit; font-size: 1.1rem; font-weight: 600; padding: 0 1.4rem;
+  border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer;
+}
+.suggest { list-style: none; margin: 0; padding: 0; position: absolute; top: 100%; left: 0; right: 0; z-index: 5; background: #fff;
+  border: 1px solid var(--line); border-radius: 0 0 8px 8px; max-height: 70vh; overflow-y: auto; }
+.suggest li { padding: .6rem .9rem; min-height: var(--tap); border-bottom: 1px solid var(--line); cursor: pointer; }
+.suggest li:last-child { border-bottom: 0; }
+.suggest li[aria-selected="true"] { background: var(--soft); box-shadow: inset 4px 0 0 var(--accent); }
+.suggest b { color: var(--link); }
+.suggest small { display: block; color: var(--muted); }
+.suggest .all { font-weight: 600; color: var(--link); }
+@media (min-width: 60rem) {
+  .lead { width: 80%; margin-left: auto; margin-right: auto; }
+}

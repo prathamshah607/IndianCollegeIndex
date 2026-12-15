@@ -20,7 +20,8 @@ Where the CSS and this guide disagree, this guide is the intent and the CSS is a
 
 1. **Start with the user's job.** People come to find a college, see its numbers, compare, rank, or browse by
    subject or state. Every page has one main job. Put it first.
-2. **Search first.** The college search box is the front door. Most people already know a name.
+2. **Search first.** The college search box is the front door. Most people already know a name. Every search box on
+   the site uses `site/static/search.js` (section 10), so all of them understand the same spellings and short forms.
 3. **Do the hard work to make it simple.** If something needs explaining, rewrite it or explain it next to the
    figure. Do not add a decoration to make it feel finished.
 4. **Plain beats clever.** Use the standard element: a link, a list, a table, a button. Do not invent a new pattern
@@ -28,7 +29,7 @@ Where the CSS and this guide disagree, this guide is the intent and the CSS is a
 5. **Mobile first.** Design the phone layout first (single column, big tap targets). The desktop layout is its own
    layout, not a stretched phone page. One exception: `/rank/` is laptop-first.
 6. **Fast.** No web fonts, no frameworks, no animation libraries. Tiny CSS. JavaScript only where the page cannot
-   work without it (compare, map, rank, directory switch). Every page must work and read without JS wherever it can.
+   work without it (compare, map, rank, the state-page switch, search suggestions). Every page must work and read without JS wherever it can.
 7. **Show the data as it is.** We publish what NIRF and AISHE report. We do not correct it, rank it by our own
    score, or comment on it (section 8).
 8. **Consistency over taste.** A new page should look like it was made by the same person as the old ones.
@@ -47,7 +48,8 @@ Where the CSS and this guide disagree, this guide is the intent and the CSS is a
   `<h1>` → content → grey footer. Do not add a hero, a banner, or a second header.
 - **Spacing is steady.** Use the existing gaps (`.4rem`, `.6rem`, `.8rem`, `1rem`, `2rem` between sections).
   `h2` already gets a rule above it; do not add extra dividers.
-- **Home page order:** one-line promise → search → task links (Rank, Compare, Map) → browse by subject → browse by
+- **Home page order:** one-line promise → the big search (80% wide and centred from 60rem up, full width on phones,
+  with suggestions) → subject chips → task links (Rank, Compare, Map) → browse by subject → browse by
   state → "Good to know". Do not add sections above the search box.
 - **No tabs that hide content, no carousels, no auto-playing anything, no popups, no cookie banner** (we set no
   cookies and run no trackers; keep it that way).
@@ -104,6 +106,7 @@ Use what exists in `site.css`. If you need something new, ask first (section 10)
 | Need | Use | Notes |
 |---|---|---|
 | Search | `.search` form: one input, one button | Label it (`aria-label` or a visible label). Input has a visible border. No search icon button without text. |
+| Search with suggestions | `.finder` + `.suggest` (home page) | Search over every institution in India. Up to 8 suggestions, then "See all N matches". Suggestions are `role="option"` rows with arrow-key, Enter and Escape support. No shadow. Without script the form opens `/colleges/`. |
 | Main action | `button.go` or `.search button` | One primary button per view. Blue fill, white text, label says what happens ("Search", "Compare"). |
 | List of destinations | `.links` (rows with a bold link and a grey line under it) | `.links.cols` is 2 columns on large screens, `.cols3` is 3 (used for states). Rows are at least 44px tall. |
 | Short filters/shortcuts | `.chips` | For a small set (years, categories). Not for 36 states: use `.links`. |
@@ -250,7 +253,11 @@ Before you finish, look at the page and ask:
   those tools.
 - **Name classes for what they are** (`links`, `chips`, `stat`), not for one page (`home-hero-aside`). If the class
   name starts with the page name, you probably built a one-off.
-- **No new JavaScript** on content pages. Compare, map, rank and the directory are the only JS pages.
+- **No new JavaScript** on content pages. Compare, map, rank, the state pages, the Directory entry page, the A-Z page's
+  "search every college" mode and the home-page search suggestions are the only JS pages.
+- **One search.** Any box that finds a college must call `CollegeSearch` (`site/static/search.js`): `prepare` a name,
+  `search` or `compile`/`score` a query. Do not write another matcher. To teach it a short form or an old city name,
+  add a line to `SAME_WORD` in that file and a test to `check/test_search.js`. Run `node check/test_search.js`.
 - **Build and look:** run `python3 site/build_site.py`, open the page at phone width (about 375px) and at desktop
   width, and tab through it. Check it against section 9.
 - **Ask before** adding a new component, a new colour, a new font, or a new top-level page or nav item. A new nav

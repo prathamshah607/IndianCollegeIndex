@@ -39,7 +39,7 @@
       var href = nirf ? "/college/" + nirf + "/" : "/directory/view/?s=" + st + "&c=" + encodeURIComponent(x[F.aishe_code]);
       var bits = [x[F.district], x[F.management]]; if (x[F.year_established]) bits.push("est. " + x[F.year_established]);
       return '<li><a href="' + esc(href) + '"><b>' + esc(x[F.aishe_name]) + "</b>" +
-        (nirf ? '<span class="dir-tag">NIRF data</span>' : "") + "<small>" + esc(bits.filter(Boolean).join(" · ")) + "</small></a></li>";
+        (nirf ? '<span class="tag">NIRF data</span>' : "") + "<small>" + esc(bits.filter(Boolean).join(" · ")) + "</small></a></li>";
     }
     function more() {
       var end = Math.min(shown + PAGE, hits.length), h = "";

@@ -1,12 +1,10 @@
-/* Directory pages: the search box, district picker and the "NIRF" tag. Phone layout first. */
+/* Directory pages: the search box and district picker. Phone layout first. */
 .dir-form { display: flex; flex-direction: column; gap: .5rem; padding: .2rem 0 .6rem; }
 .dir-form input, .dir-form select {
   font: inherit; min-height: var(--tap); padding: .4rem .6rem; border: 1px solid #999; border-radius: 6px; background: #fff;
 }
 .dir-more { font: inherit; min-height: var(--tap); padding: .4rem 1.2rem; border: 1px solid var(--accent);
   border-radius: 6px; background: #fff; color: var(--accent); cursor: pointer; }
-.dir-tag { display: inline-block; margin-left: .4rem; padding: 0 .5rem; border-radius: 10px; font-size: .8rem;
-  background: var(--good-bg); color: #1d5a1d; border: 1px solid #b9d4b4; }
 @media (min-width: 760px) {
   .dir-form { flex-direction: row; max-width: 40rem; }
   .dir-form input { flex: 2; }
