@@ -386,6 +386,8 @@ class Site:
         for old in DIST.iterdir():           # empty it, but keep the folder (a preview server may be serving it)
             shutil.rmtree(old) if old.is_dir() else old.unlink()
         shutil.copytree(HERE / "static", DIST / "static")
+        for f in (HERE / "root").glob("*"):  # files that must sit at the site root (search-engine verification)
+            shutil.copy(f, DIST / f.name)
         slug_of = self.directory_slugs()
         self.affiliated = defaultdict(list)
         for row in districts.read_rows(d.DATA / "aishe_directory.csv"):
