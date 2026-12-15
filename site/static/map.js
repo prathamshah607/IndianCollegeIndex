@@ -42,13 +42,13 @@
   }
   function zoomFor(p) { return p === "campus" ? 14 : p === "city" ? 11 : 9; }
   function matches() {
-    var q = search.value.trim().toLocaleLowerCase();
+    var q = search.value.trim();
     if (!q || !all) return [];
-    var words = q.split(/\s+/);
-    return shown().features.filter(function (f) {
-      var p = f.properties, text = (p.n + " " + p.c + " " + p.s).toLocaleLowerCase();
-      return words.every(function (word) { return text.indexOf(word) !== -1; });
+    var entries = shown().features.map(function (f) {
+      var p = f.properties, e = f._search || (f._search = CollegeSearch.prepare(p.n, p.c + " " + p.s));
+      e.f = f; return e;
     });
+    return CollegeSearch.search(entries, q).items.map(function (e) { return e.f; });
   }
   function updateSearch() {
     results.replaceChildren();

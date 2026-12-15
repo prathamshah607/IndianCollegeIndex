@@ -9,12 +9,11 @@
       toggle = document.getElementById("dir-toggle"), nirfOnly = document.getElementById("nirf-only"),
       nirfView = document.getElementById("nirf-view"), allView = document.getElementById("all-view"),
       noteOn = document.getElementById("note-on"), noteOff = document.getElementById("note-off");
-  var PAGE = 100, rows = [], F = {}, shown = 0, hits = [], counts = {}, loaded = false;
+  var PAGE = 100, rows = [], entries = [], F = {}, shown = 0, hits = [], counts = {}, loaded = false;
   var NONE = "(district not listed)";
   var KIND = { university: "University", college: "College", standalone: "Standalone institution" };
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function plain(s) { return String(s).toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim(); }
   function num(n) { return n.toLocaleString("en-IN"); }
   function dist(r) { return r[F.district] || NONE; }
 
@@ -48,15 +47,15 @@
   }
 
   function run(push) {
-    var words = plain(q.value).split(" ").filter(Boolean), d = sel.value;
+    var typed = q.value.trim(), d = sel.value;
     if (push !== false) setUrl(true);
     list.innerHTML = ""; shown = 0;
-    if (!words.length && !d) return districtList();
-    if (plain(q.value).length < 2 && !d) { status.textContent = "Type at least 2 letters."; more.hidden = true; return; }
-    hits = rows.filter(function (r) {
-      if (d && dist(r) !== d) return false;
-      return words.every(function (w) { return r._t.indexOf(w) >= 0; });
-    });
+    if (!typed && !d) return districtList();
+    if (typed && CollegeSearch.words(typed).join("").length < 2 && !d) { status.textContent = "Type at least 2 letters."; more.hidden = true; return; }
+    if (typed) {
+      hits = CollegeSearch.search(entries, typed, { filter: d ? function (e) { return dist(e.r) === d; } : null }).items
+        .map(function (e) { return e.r; });
+    } else hits = rows.filter(function (r) { return dist(r) === d; });
     if (!hits.length) { status.textContent = "No institution matches. Try part of the name, or another district."; more.hidden = true; return; }
     showMore();
   }
@@ -78,7 +77,11 @@
     return fetch(file).then(function (r) { return r.json(); }).then(function (doc) {
       doc.fields.forEach(function (f, i) { F[f] = i; });
       rows = doc.rows;
-      rows.forEach(function (r) { r._t = plain(r[F.aishe_name] + " " + r[F.district]); counts[dist(r)] = (counts[dist(r)] || 0) + 1; });
+      rows.forEach(function (r) {
+        var e = CollegeSearch.prepare(r[F.aishe_name], r[F.district], r[F.nirf_slug] ? 1 : 0);
+        e.r = r; entries.push(e);
+        counts[dist(r)] = (counts[dist(r)] || 0) + 1;
+      });
       sel.insertAdjacentHTML("beforeend", Object.keys(counts).sort().map(function (d) {
         return '<option value="' + esc(d) + '">' + esc(d) + " (" + num(counts[d]) + ")</option>"; }).join(""));
     }).catch(function () { loaded = false; status.textContent = "Could not load the list. Check your connection and reload."; throw 0; });

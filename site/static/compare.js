@@ -66,11 +66,21 @@
     render(slugs, cat);
   }
 
+  var entries = [];
+  /* what was typed in a box: an exact name from the list, or the one college it names ("nit trichy") */
+  function resolve(text) {
+    text = (text || "").trim();
+    if (byLabel[text.toLowerCase()]) return byLabel[text.toLowerCase()];
+    var found = CollegeSearch.search(entries, text, { limit: 2 });
+    return found.total === 1 ? found.items[0].slug : null;
+  }
+
   fetch("/data/colleges.json").then(function (r) { return r.json(); }).then(function (idx) {
     var opts = "";
     idx.forEach(function (c) {
       var label = c[0] + (c[1] ? ", " + c[1] : "");
       bySlug[c[4]] = label; byLabel[label.toLowerCase()] = c[4];
+      var e = CollegeSearch.prepare(c[0], c[1] + " " + c[2]); e.slug = c[4]; entries.push(e);
       opts += "<option value=\"" + esc(label) + "\">";
     });
     list.innerHTML = opts;
@@ -84,7 +94,7 @@
     e.preventDefault();
     var slugs = [];
     for (var i = 1; i <= 4; i++) {
-      var s = byLabel[(form.elements["c" + i].value || "").trim().toLowerCase()];
+      var s = resolve(form.elements["c" + i].value);
       if (s && slugs.indexOf(s) < 0) slugs.push(s);
     }
     var sel = document.getElementById("cat");

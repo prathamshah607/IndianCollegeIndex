@@ -25,7 +25,7 @@
       .concat(doc.elsewhere[code] || []);
     var box2 = document.getElementById("kids"), NS = doc.fields.length + 1, shown = 0, hits = kids, PAGE = 100;
     if (!kids.length) return;
-    kids.forEach(function (x) { x._t = plain(x[F.aishe_name] + " " + x[F.district]); });
+    var ents = kids.map(function (x) { var e = CollegeSearch.prepare(x[F.aishe_name], x[F.district], x[F.nirf_slug] ? 1 : 0); e.r = x; return e; });
     box2.innerHTML = "<h2>Affiliated colleges (" + kids.length.toLocaleString("en-IN") + ")</h2>" +
       "<p>Colleges the directory lists as affiliated to this university.</p>" +
       '<form class="dir-form" onsubmit="return false"><input id="kq" type="search" placeholder="College name or district" ' +
@@ -48,13 +48,11 @@
       kstat.textContent = hits.length ? "Showing " + shown.toLocaleString("en-IN") + " of " + hits.length.toLocaleString("en-IN") + "." : "No college matches.";
     }
     function run() {
-      var words = plain(kq.value).split(" ").filter(Boolean);
-      hits = kids.filter(function (x) { return words.every(function (w) { return x._t.indexOf(w) >= 0; }); });
+      hits = kq.value.trim() ? CollegeSearch.search(ents, kq.value).items.map(function (e) { return e.r; }) : kids;
       klist.innerHTML = ""; shown = 0; more();
     }
     kq.addEventListener("input", run); kmore.addEventListener("click", more); run();
   }
-  function plain(t) { return String(t).toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim(); }
 
   if (!/^[a-z0-9-]+$/.test(s) || !code) return missing();
   fetch("/data/directory/" + s + ".json").then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (doc) {

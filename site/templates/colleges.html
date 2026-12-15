@@ -10,14 +10,19 @@
 {% for c in cs %}{{ m.college_li(c) }}{% endfor %}
 </ul>
 <p id="none" hidden>No college matches. Try part of the name, or the city. Not here? <a href="/states/">Browse by state</a> and turn off "Only colleges with NIRF data" to see every college and university in India.</p>
+<script src="{{ asset('search.js') }}"></script>
 <script>
 (function () {
-  var q = document.getElementById("q"), items = document.querySelectorAll("#list li"), none = document.getElementById("none");
+  var q = document.getElementById("q"), none = document.getElementById("none");
+  var entries = Array.prototype.map.call(document.querySelectorAll("#list li"), function (li) {
+    var e = CollegeSearch.prepare(li.querySelector("b").textContent, li.querySelector("small").textContent);
+    e.li = li; return e;
+  });
   function run() {
-    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
-    items.forEach(function (li) {
-      var t = li.textContent.toLowerCase(), ok = words.every(function (w) { return t.indexOf(w) >= 0; });
-      li.hidden = !ok; if (ok) shown++;
+    var cq = CollegeSearch.compile(q.value), shown = 0;
+    entries.forEach(function (e) {
+      var ok = !cq || CollegeSearch.score(e, cq) >= 0;
+      e.li.hidden = !ok; if (ok) shown++;
     });
     none.hidden = shown > 0;
   }

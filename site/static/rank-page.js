@@ -76,20 +76,14 @@
     select.replaceChildren(new Option(placeholder, ""), ...options.map(([value, label]) => new Option(label, value)));
   }
 
-  function searchWords(text) {
-    return text.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "").replaceAll(".", "")
-      .split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  }
-
   function collegePicker(catalogue, onChange) {
     const input = byId("picker"), list = byId("suggestions"), chips = byId("chips"), status = byId("picker-status");
-    const ignored = new Set(["of", "and", "the", "for", "in"]);
     const colleges = catalogue.colleges.map(college => {
-      const names = [college.name, ...college.other_names.split(" | ")].map(searchWords);
-      const initials = names.map(words => words.filter(word => !ignored.has(word)).map(word => word[0]).join(""));
-      const words = new Set([...names.flat(), ...initials, ...searchWords(college.city || "")]);
-      return { key: `c:${college.college_id}`, ids: [college.college_id], slug: college.slug, label: college.name,
-               location: [college.city, college.state].filter(Boolean).join(", "), words };
+      const entry = { key: `c:${college.college_id}`, ids: [college.college_id], slug: college.slug, label: college.name,
+                      location: [college.city, college.state].filter(Boolean).join(", ") };
+      entry.search = CollegeSearch.prepare([college.name, ...college.other_names.split(" | ")], college.city || "");
+      entry.search.entry = entry;
+      return entry;
     });
     const groups = new Map();
     for (const { college_id, grp } of catalogue.groups) {
@@ -144,7 +138,7 @@
     }
 
     function search() {
-      const terms = searchWords(input.value);
+      const terms = CollegeSearch.words(input.value);
       if (!terms.length) {
         close();
         return;
@@ -152,14 +146,9 @@
       const groupMatches = terms.length === 1 ? Array.from(groups.entries())
         .filter(([name, entry]) => name.toLowerCase().startsWith(terms[0]) && !selected.has(entry.key))
         .map(([, entry]) => entry) : [];
-      const matched = [];
-      for (const entry of colleges) {
-        if (selected.has(entry.key)) continue;
-        const scores = terms.map(term => entry.words.has(term) ? 0 : Array.from(entry.words).some(word => word.startsWith(term)) ? 1 : 2);
-        if (scores.every(score => score < 2)) matched.push([entry, scores.reduce((sum, score) => sum + score, 0)]);
-      }
-      matched.sort((left, right) => left[1] - right[1]);
-      suggestions = [...groupMatches, ...matched.map(([entry]) => entry)].slice(0, 10);
+      const matched = CollegeSearch.search(colleges.map(entry => entry.search), input.value,
+        { filter: found => !selected.has(found.entry.key) }).items.map(found => found.entry);
+      suggestions = [...groupMatches, ...matched].slice(0, 10);
       list.replaceChildren(...suggestions.map((entry, index) => {
         const option = element("li");
         option.id = `rank-suggestion-${index}`;

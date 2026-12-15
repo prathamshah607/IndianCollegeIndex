@@ -948,6 +948,8 @@ class Site:
         (DIST / "_headers").write_text("/static/*\n  Cache-Control: public, max-age=604800\n"
                                        "/data/college/*\n  Cache-Control: public, max-age=86400\n"
                                        "/data/colleges.json\n  Cache-Control: public, max-age=86400\n"
+                                       "/data/search.json\n  Cache-Control: public, max-age=86400\n"
+                                       "/data/directory/*\n  Cache-Control: public, max-age=86400\n"
                                        "/data/map.geojson\n  Cache-Control: public, max-age=86400\n"
                                        "/data/rank/*\n  Cache-Control: public, max-age=31536000, immutable\n",
                                        encoding="utf-8")
@@ -990,11 +992,19 @@ class Site:
         out.mkdir(parents=True, exist_ok=True)
         fields = DIRECTORY_FIELDS
         index, linked = [], 0
+        name_of = {c["slug"]: c["name"] for c in self.colleges.values()}
+        everyone = dict(states=[], slugs=[], rows=[])          # data/search.json: every institution, for the one search
         for state, rows in sorted(by_state.items()):
             slug = d.slugify(state)
+            everyone["states"].append(state)
+            everyone["slugs"].append(slug)
             body = [[r[f] for f in fields] + [r.get("_slug") or slug_of.get(r["aishe_code"], "")] for r in rows]
             n_linked = sum(1 for b in body if b[-1])
             linked += n_linked
+            for r, b in zip(rows, body):                   # [name, district, state no., code, NIRF page, NIRF's own name if different]
+                nirf_name = name_of.get(b[-1], "")
+                everyone["rows"].append([r["aishe_name"], r["district"], len(everyone["states"]) - 1, r["aishe_code"], b[-1],
+                                         nirf_name if nirf_name != r["aishe_name"] else ""])
             used = {r["parent_aishe_code"] for r in rows if r["parent_aishe_code"]}
             doc = dict(state=state, fields=fields + ["nirf_slug"], rows=body,
                        parents={k: parents[k] for k in sorted(used)},
@@ -1003,6 +1013,8 @@ class Site:
             (out / f"{slug}.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")),
                                               encoding="utf-8")
             index.append([state, slug, len(rows), n_linked])
+        (out.parent / "search.json").write_text(json.dumps(everyone, ensure_ascii=False, separators=(",", ":")),
+                                                encoding="utf-8")
         (out / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print(f"directory: {sum(i[2] for i in index)} institutions in {len(index)} states, {linked} with a NIRF page")
         self.dir_index = index
