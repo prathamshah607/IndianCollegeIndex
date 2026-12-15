@@ -2,7 +2,7 @@
 // The page link holds the choice (?c=slug1,slug2&cat=Engineering), so it can be shared.
 (function () {
   "use strict";
-  var form = document.getElementById("pick"), out = document.getElementById("out"), list = document.getElementById("all");
+  var form = document.getElementById("pick"), out = document.getElementById("out");
   var bySlug = {}, byLabel = {};
 
   function esc(s) {
@@ -68,33 +68,41 @@
 
   var entries = [];
   /* what was typed in a box: an exact name from the list, or the one college it names ("nit trichy") */
-  function resolve(text) {
-    text = (text || "").trim();
+  function resolve(input) {
+    var text = (input.value || "").trim();
+    if (input.dataset.slug && bySlug[input.dataset.slug] === text) return input.dataset.slug;
     if (byLabel[text.toLowerCase()]) return byLabel[text.toLowerCase()];
     var found = CollegeSearch.search(entries, text, { limit: 2 });
     return found.total === 1 ? found.items[0].slug : null;
   }
 
-  fetch("/data/colleges.json").then(function (r) { return r.json(); }).then(function (idx) {
-    var opts = "";
-    idx.forEach(function (c) {
-      var label = c[0] + (c[1] ? ", " + c[1] : "");
-      bySlug[c[4]] = label; byLabel[label.toLowerCase()] = c[4];
-      var e = CollegeSearch.prepare(c[0], c[1] + " " + c[2]); e.slug = c[4]; entries.push(e);
-      opts += "<option value=\"" + esc(label) + "\">";
+  for (var i = 1; i <= 4; i++) {
+    (function (input, list) {
+      CollegeFinder.attach(input, list, null, {
+        filter: function (entry) { return !!entry.nirf; },
+        select: function (entry) { input.value = bySlug[entry.nirf]; input.dataset.slug = entry.nirf; }
+      });
+    })(form.elements["c" + i], document.getElementById("compare-list-" + i));
+  }
+
+  CollegeSearch.loadAll().then(function (rows) {
+    entries = rows.filter(function (entry) { return !!entry.nirf; });
+    entries.forEach(function (entry) {
+      var label = entry.name + (entry.district ? ", " + entry.district : "");
+      entry.slug = entry.nirf;
+      bySlug[entry.slug] = label; byLabel[label.toLowerCase()] = entry.slug;
     });
-    list.innerHTML = opts;
     var p = new URLSearchParams(location.search);
     var slugs = (p.get("c") || "").split(",").filter(function (s) { return bySlug[s]; }).slice(0, 4);
     slugs.forEach(function (s, i) { form.elements["c" + (i + 1)].value = bySlug[s]; });
     render(slugs, p.get("cat"));
-  });
+  }).catch(function () { out.textContent = "Could not load the college list. Please try again."; });
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var slugs = [];
     for (var i = 1; i <= 4; i++) {
-      var s = resolve(form.elements["c" + i].value);
+      var s = resolve(form.elements["c" + i]);
       if (s && slugs.indexOf(s) < 0) slugs.push(s);
     }
     var sel = document.getElementById("cat");

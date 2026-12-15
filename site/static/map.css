@@ -32,6 +32,8 @@ html, .map-page { width: 100%; height: 100%; overflow: hidden; }
 .map-results small { display: block; margin-top: 2px; color: #657d89; font-size: .78rem; }
 .map-nearby h2, .map-nearby h3 { font-size: .9rem; margin: 12px 0 3px; }
 .map-nearby p, .map-nearby .links { font-size: .82rem; margin: 5px 0; }
+.map-page .map-more { width: auto; min-height: 36px; padding: 6px 12px; margin: 8px 0 4px; border: 1px solid #b9cad3; border-radius: 6px; background: #f6fafb; color: #175b80; font: inherit; font-size: .82rem; cursor: pointer; }
+.map-page .map-more[hidden] { display: none; }
 .map-info { flex-shrink: 0; font-size: .78rem; color: #4c6877; overflow-y: auto; max-height: 25vh; }
 .map-page .map-info summary { min-height: 0; padding: 10px 14px; color: #245773; cursor: pointer; font-weight: 700; }
 .map-info div { padding: 0 14px 10px; }

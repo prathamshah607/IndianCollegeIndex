@@ -320,6 +320,8 @@ Steps:
    data**: AISHE dropping a college does not remove what it reported to NIRF.
 6. Review `institutions_review.csv` (name matches that weren't direct code matches). Don't check website links:
    not our job.
+7. Run `python3 build/build_directory.py`. It rebuilds the AISHE directory and refreshes the map lookup with one
+   [bharatlas API request](https://bharatlas.com/docs). Previous district names are retained in the cache.
 
 How linking works: the institution key is the last two parts of the NIRF ID (`IR-E-U-0490` → `U-0490`), the same in
 every category and year. U/C/S numbers are AISHE codes, accepted when the AISHE record is in the same state as

@@ -26,14 +26,9 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/">{{ SITE_NAME }}</a>
-    {% block topsearch %}
-    <form class="search" action="/colleges/" method="get" role="search">
-      <input type="search" name="q" placeholder="Search a college or city" aria-label="Search a college or city">
-      <button type="submit">Search</button>
-    </form>
-    {% endblock %}
+    {% block topsearch %}<span></span>{% endblock %}
     <nav class="nav" aria-label="Main">
-      <a href="/colleges/">Colleges</a>
+      <a href="/colleges/"{% if path == "/colleges/" %} aria-current="page"{% endif %}>Search</a>
       <a href="/map/">Map</a>
       <a href="/rank/"{% if path == "/rank/" %} aria-current="page"{% endif %}>Rank</a>
       <a href="/compare/">Compare</a>
@@ -56,7 +51,7 @@
     <p>All figures are as reported by each college to NIRF (National Institutional Ranking Framework, Ministry of
     Education, Government of India) and are not audited. Each one links to the college's own filing.
     This site is not part of NIRF or the Government of India.</p>
-    <p><a href="/how-to-read/">How to read the figures</a> · <a href="/methodology/">How the data was checked</a> ·
+    <p><a href="/how-to-read/">Help and documentation</a> · <a href="/methodology/">How the data was checked</a> ·
     <a href="/download/">Download the data</a> · <a href="/about/">About</a> · Data updated {{ data_date }}</p>
   </div>
 </footer>

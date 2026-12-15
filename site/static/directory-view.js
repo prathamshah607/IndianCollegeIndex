@@ -7,7 +7,7 @@
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function missing() {
     box.innerHTML = "<h1>Not found</h1><p>We could not find that institution in the directory.</p>" +
-      '<p><a href="/states/">Browse colleges by state</a></p>';
+      '<p><a href="/colleges/">Search colleges</a></p>';
   }
   function site(w) {
     w = (w || "").trim();
@@ -74,7 +74,7 @@
               "and this page shows what that directory says about it.</p>") +
       "<dl class=\"dir-facts\">" +
         row("District", esc(r[F.district])) +
-        row("State", '<a href="/state/' + esc(s) + '/?all=1">' + esc(doc.state) + "</a>") +
+        row("State", '<a href="/colleges/?all=1&state=' + esc(s) + '">' + esc(doc.state) + "</a>") +
         row("Official website", site(r[F.website])) +
         row("Established", esc(r[F.year_established])) +
         row("Managed by", esc(r[F.management])) +
@@ -85,7 +85,7 @@
       "</dl>" +
       (r[F.aishe_kind] === "university" ? '<div id="kids"></div>' : "") +
       '<p class="source">Source: the AISHE directory (Ministry of Education), shown as listed. We have not corrected or ' +
-      'checked it, so names, districts and websites may contain mistakes. <a href="/state/' + esc(s) + '/?all=1">Back to ' +
+      'checked it, so names, districts and websites may contain mistakes. <a href="/colleges/?all=1&state=' + esc(s) + '">Back to ' +
       esc(doc.state) + "</a></p>";
     if (r[F.aishe_kind] === "university") affiliated(doc, F, code);
   }).catch(missing);

@@ -9,6 +9,7 @@ Writes:  nirf_data/aishe_directory.csv
     python build/build_directory.py
 """
 import csv
+import subprocess
 import sys
 from pathlib import Path
 
@@ -34,6 +35,7 @@ def main():
         w.writeheader()
         w.writerows(rows)
     print(f"{len(rows)} institutions -> {out}")
+    subprocess.run([sys.executable, str(Path(__file__).resolve().parents[1] / "site" / "districts.py")], check=True)
 
 
 if __name__ == "__main__":

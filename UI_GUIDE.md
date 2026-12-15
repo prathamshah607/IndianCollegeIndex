@@ -49,7 +49,7 @@ Where the CSS and this guide disagree, this guide is the intent and the CSS is a
 - **Spacing is steady.** Use the existing gaps (`.4rem`, `.6rem`, `.8rem`, `1rem`, `2rem` between sections).
   `h2` already gets a rule above it; do not add extra dividers.
 - **Home page order:** one-line promise → the big search (80% wide and centred from 60rem up, full width on phones,
-  with suggestions) → subject chips → task links (Rank, Compare, Map) → browse by subject → browse by
+  with suggestions) → task buttons (Rank, Compare, Map; `.btn`, outlined, secondary) → browse by subject → browse by
   state → "Good to know". Do not add sections above the search box.
 - **No tabs that hide content, no carousels, no auto-playing anything, no popups, no cookie banner** (we set no
   cookies and run no trackers; keep it that way).

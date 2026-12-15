@@ -17,12 +17,9 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/">{{ SITE_NAME }}</a>
-    <form class="search" action="/colleges/" method="get" role="search">
-      <input type="search" name="q" placeholder="Search a college or city" aria-label="Search a college or city">
-      <button type="submit">Search</button>
-    </form>
+    <span></span>
     <nav class="nav" aria-label="Main">
-      <a href="/colleges/">Colleges</a>
+      <a href="/colleges/">Search</a>
       <a href="/map/" aria-current="page">Map</a>
       <a href="/rank/">Rank</a>
       <a href="/compare/">Compare</a>
@@ -31,19 +28,19 @@
   </div>
 </header>
 <main class="map-viewer">
-  <div id="map" role="region" aria-label="Map of colleges"></div>
+  <div id="map" role="region" aria-label="Map of colleges" data-map-data="{{ map_data }}" data-search-data="{{ search_data }}"></div>
   <div class="map-overlay">
     <section class="map-panel" aria-label="Find colleges on the map">
       <h1>Explore colleges</h1>
-      <p class="map-count">{{ n_points | indian }} colleges across India</p>
+      <p class="map-count">{{ n_points | indian }} institutions across India</p>
       <form id="map-search" role="search" autocomplete="off">
         <label for="college-search">Find a college</label>
-        <div class="map-search-box"><span aria-hidden="true">⌕</span><input id="college-search" type="search" placeholder="Search college, city or state" aria-controls="search-results" aria-describedby="search-status"><button type="submit" aria-label="Search colleges">Search</button></div>
+        <div class="map-search-box"><span aria-hidden="true">⌕</span><input id="college-search" type="search" placeholder="Search institution, district or state" aria-controls="search-results" aria-describedby="search-status"><button type="submit" aria-label="Search colleges">Search</button></div>
       </form>
       <div id="search-status" class="map-status" role="status" aria-live="polite"></div>
       <div id="search-results" class="map-results" aria-label="College search results" hidden></div>
       <div class="map-tools">
-        <label class="map-subject" for="subject"><span>Subject</span><select id="subject"><option value="">All subjects</option>
+        <label class="map-subject" for="subject"><span>NIRF subject</span><select id="subject"><option value="">All institutions</option>
         {% for cat, (slug, name, about), latest in cats %}<option value="{{ slug }}">{{ name }}</option>{% endfor %}
         </select></label>
         <button class="map-near" id="near" type="button" aria-expanded="false" aria-controls="nearby"><span aria-hidden="true">◎</span> Near me</button>
@@ -53,11 +50,11 @@
     <details class="map-info">
       <summary>About the map</summary>
       <div><p><span class="dot"></span> On the campus &nbsp; <span class="dot hollow"></span> District or town centre</p>
-      <p>{{ n.campus | indian }} dots are on campus. {{ n.district | indian }} are at district centres and {{ n.city | indian }} are at town centres; these may be far from the campus.</p>
-      <p>Locations from OpenStreetMap (via Nominatim) and GeoNames (via Open-Meteo). “Near me” uses your location only in your browser.</p></div>
+      <p>{{ n.campus | indian }} institutions have campus locations, {{ n.district | indian }} are shown at district centres and {{ n.city | indian }} at town centres. Select a district marker to see its institutions.</p>
+      <p>District locations use <a href="https://bharatlas.com/view/lgd_districts">LGD data via bharatlas</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Additional locations use <a href="https://www.geoboundaries.org/">geoBoundaries</a>, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> and GeoNames. “Near me” uses your location only in your browser.</p></div>
     </details>
   </div>
-  <noscript><div class="map-nojs">The map needs JavaScript. You can <a href="/states/">browse colleges by state</a>.</div></noscript>
+  <noscript><div class="map-nojs">The map needs JavaScript. You can <a href="/colleges/">search colleges by state</a>.</div></noscript>
 </main>
 <script src="{{ asset('vendor/maplibre-gl.js') }}" defer></script>
 <script src="{{ asset('search.js') }}" defer></script>

@@ -17,15 +17,10 @@ placements, median salaries, students and research figures to <b>NIRF</b>, the G
 </div>
 <p id="finder-status" class="muted" aria-live="polite"></p>
 
-<p class="muted">Or browse by subject:</p>
-<ul class="chips" aria-label="Subjects">
-{% for cat, (slug, name, about), latest in cats %}<li><a href="/{{ slug }}/{{ latest }}/">{{ name }}</a></li>
-{% endfor %}</ul>
-
 <div class="herolinks">
-<p><a class="maplink" href="/rank/">Rank colleges by any figure</a></p>
-<p><a class="maplink" href="/compare/">Compare colleges side by side</a></p>
-<p><a class="maplink" href="/map/">Find colleges near you on a map</a></p>
+<a class="btn" href="/rank/">Rank colleges</a>
+<a class="btn" href="/compare/">Compare colleges</a>
+<a class="btn" href="/map/">Colleges on a map</a>
 </div>
 </div>
 <script src="{{ asset('search.js') }}" defer></script>
@@ -40,7 +35,7 @@ placements, median salaries, students and research figures to <b>NIRF</b>, the G
 
 <h2>Browse by state</h2>
 <ul class="links cols cols3">
-{% for st, slug, n_all, n_nirf in states %}<li><a href="/state/{{ slug }}/"><b>{{ st }}</b><small>{{ n_all | indian }} institutions{% if n_nirf %} · {{ n_nirf | indian }} with NIRF data{% endif %}</small></a></li>{% endfor %}
+{% for st, slug, n_all, n_nirf in states %}<li><a href="/colleges/?state={{ slug }}"><b>{{ st }}</b><small>{{ n_all | indian }} institutions{% if n_nirf %} · {{ n_nirf | indian }} with NIRF data{% endif %}</small></a></li>{% endfor %}
 </ul>
 
 <h2>Good to know</h2>

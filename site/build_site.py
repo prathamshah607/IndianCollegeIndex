@@ -25,6 +25,7 @@ from markupsafe import Markup, escape
 import charts as ch
 import context as cx
 import data as d
+import districts
 import explore
 from metrics import compare_metrics, general_metrics, latest_batch, program_metrics, rank_text
 
@@ -381,7 +382,6 @@ class Site:
             self.rank_data = explore.export(self, DIST / "data" / "rank")
         self.lists()
         self.directory_files()
-        self.states_pages()
         self.static_pages()
         self.search_files()
         self.sitemaps()
@@ -695,7 +695,7 @@ class Site:
     def college_crumbs(self, c):
         crumbs = [("Home", "/")]
         if c["state"]:
-            crumbs.append((c["state"], f"/state/{d.slugify(c['state'])}/"))
+            crumbs.append((c["state"], f"/colleges/?state={d.slugify(c['state'])}"))
         return crumbs + [(c["name"], c["url"])]
 
     def filing_page(self, f):
@@ -806,32 +806,6 @@ class Site:
                                    f"with the figures each reported: {about}.")
         self.cat_years = cat_years
 
-    def states_pages(self):
-        """/states/ and one page per state. Each state page lists its NIRF colleges in plain HTML, and a switch there
-        swaps in the list of every institution in the AISHE directory (drawn by script from data/directory/)."""
-        if self.only:
-            return
-        by_slug = {d.slugify(st): (st, cs) for st, cs in self.states.items()}
-        rows = []                           # (state, slug, institutions in the directory, colleges with NIRF data)
-        for state, slug, n_all, _ in self.dir_index:
-            rows.append((state, slug, n_all, len(by_slug.get(slug, (state, []))[1])))
-        crumbs = [("Home", "/"), ("States", "/states/")]
-        self.write("/states/", "states.html", group="lists", states=rows, crumbs=crumbs,
-                   n_all=sum(r[2] for r in rows), n_nirf=sum(r[3] for r in rows),
-                   ld=[self.crumbs_ld(crumbs)], title="Colleges by state",
-                   description="Every college and university in India, state by state. Those with NIRF data are "
-                               "marked, with their placements, salaries and other figures.")
-        for st, slug, n_all, n_nirf in rows:
-            cs = sorted(by_slug.get(slug, (st, []))[1], key=lambda c: c["name"])
-            sc = crumbs + [(st, f"/state/{slug}/")]
-            self.write(f"/state/{slug}/", "state.html", group="lists" if cs else None, state=st, slug=slug, cs=cs,
-                       n_all=n_all, n_nirf=n_nirf, crumbs=sc, ld=[self.crumbs_ld(sc)],
-                       title=f"Colleges in {st}: NIRF placements and data",
-                       description=f"The {n_nirf} institutions in {st} that filed data with NIRF, with links to "
-                                   f"each one's placements, salaries and other figures. Switch to see all {n_all} "
-                                   f"institutions in the government directory." if cs else
-                                   f"All {n_all} institutions in {st} in the government's AISHE directory.")
-
     def static_pages(self):
         if self.only:
             return
@@ -853,13 +827,15 @@ class Site:
                                f"students and research reported by {len(self.colleges)} institutions, "
                                f"{self.years[0]}–{self.years[-1]}.", **common)
         az = sorted(self.colleges.values(), key=lambda c: c["name"].lower())
-        crumbs = [("Home", "/"), ("All colleges", "/colleges/")]
-        self.write("/colleges/", "colleges.html", group="lists", cs=az, crumbs=crumbs, ld=[self.crumbs_ld(crumbs)],
-                   title="All colleges A–Z", description=f"All {len(az)} institutions with NIRF data, A to Z.")
+        crumbs = [("Home", "/"), ("Search", "/colleges/")]
+        self.write("/colleges/", "colleges.html", group="lists", cs=az, states=self.dir_index, types=self.type_names,
+                   nirf_type=self.nirf_type, n_all=self.n_everyone,
+                   subjects=[(d.CATEGORIES[c][0], d.CATEGORIES[c][1]) for c in d.CATEGORY_ORDER if c in self.cat_years],
+                   college_subjects={c["slug"]: [d.CATEGORIES[k][0] for k in c["cats"]] for c in az}, crumbs=crumbs, ld=[self.crumbs_ld(crumbs)],
+                   title="Search and filter institutions", description=f"Search all {self.n_everyone} institutions in India, or the {len(az)} with NIRF data, by name, city, state or type.")
         for path, tpl, title, desc in [
-            ("/how-to-read/", "how_to_read.html", "How to read these figures",
-             "What each figure means: placements, median salary, higher studies, intake, and why numbers can "
-             "differ between years."),
+            ("/how-to-read/", "how_to_read.html", "Help: a guide to this site",
+             "How to find, compare and understand institutions and their NIRF and AISHE data."),
             ("/methodology/", "methodology.html", "How this data was collected and checked",
              "Where the data comes from and how every figure was checked twice against the original NIRF PDFs."),
             ("/download/", "download.html", "Download the data", "The full dataset, free, under the ODbL."),
@@ -895,28 +871,68 @@ class Site:
                    ld=[self.crumbs_ld(crumbs)], rank_data=self.rank_data, fallbacks=fallbacks,
                    description="Sort colleges by the figures they reported to NIRF and open the source for each number.")
 
-    def map_page(self, common):
+    def directory_slugs(self):
+        slugs = {}
+        for key, r in self.insts.items():
+            page = self.colleges.get(self.groups.get(key, key))
+            if r.get("aishe_code") and page:
+                slugs[r["aishe_code"]] = page["slug"]
+        return slugs
+
+    def map_features(self):
         features, n = [], Counter()
-        for c in sorted(self.colleges.values(), key=lambda c: c["name"].lower()):
-            pin = c["pin"]
-            if not pin:
-                continue
-            n[pin["precision"]] += 1
-            props = dict(n=c["name"], c=c["city"], s=c["state"], u=c["url"], p=pin["precision"],
-                         k=",".join(d.CATEGORIES[cat][0] for cat in c["cats"]))
-            if pin["precision"] == "district":
-                props["d"] = pin["district"]
+
+        def point(props, coordinates):
+            n[props["p"]] += props.get("w", 1)
             features.append({"type": "Feature", "properties": props,
-                             "geometry": {"type": "Point", "coordinates": [pin["lon"], pin["lat"]]}})
+                             "geometry": {"type": "Point", "coordinates": coordinates}})
+
+        def college_point(c, state, district, precision, coordinates):
+            point(dict(n=c["name"], c=c["city"], s=state, d=district, u=c["url"], p=precision,
+                       k=",".join(d.CATEGORIES[cat][0] for cat in c["cats"])), coordinates)
+
+        placed = set()
+        for c in sorted(self.colleges.values(), key=lambda c: c["name"].lower()):
+            if pin := c["pin"]:
+                placed.add(c["slug"])
+                college_point(c, c["state"], pin["district"] or c["inst"].get("district", ""),
+                              pin["precision"], [pin["lon"], pin["lat"]])
+        if not self.only:
+            lookup = districts.load_lookup()
+            slug_of = self.directory_slugs()
+            by_slug = {c["slug"]: c for c in self.colleges.values()}
+            groups, missing = Counter(), 0
+            for r in districts.read_rows(d.DATA / "aishe_directory.csv"):
+                slug = slug_of.get(r["aishe_code"])
+                if slug in placed:
+                    continue
+                state, district = r["state"], r["district"]
+                if not (centre := lookup.get(districts.district_key(state, district))):
+                    missing += 1
+                elif slug:
+                    college_point(by_slug[slug], state, district, "district", centre)
+                    placed.add(slug)
+                else:
+                    groups[state, district] += 1
+            if missing:
+                print(f"Map: {missing:,} institutions have no district location in the API or cache.")
+            for (state, district), count in sorted(groups.items()):
+                point(dict(s=state, d=district, p="district", w=count, k=""),
+                      lookup[districts.district_key(state, district)])
+        return features, n
+
+    def map_page(self, common):
+        features, n = self.map_features()
         (DIST / "data").mkdir(exist_ok=True)
-        (DIST / "data" / "map.geojson").write_text(
-            json.dumps({"type": "FeatureCollection", "features": features}, ensure_ascii=False, separators=(",", ":")),
-            encoding="utf-8")
+        payload = json.dumps({"type": "FeatureCollection", "features": features}, ensure_ascii=False, separators=(",", ":"))
+        (DIST / "data" / "map.geojson").write_text(payload, encoding="utf-8")
         crumbs = [("Home", "/"), ("Map", "/map/")]
         self.write("/map/", "map.html", group="pages", crumbs=crumbs, ld=[self.crumbs_ld(crumbs)],
-                   title="Map of colleges", n_points=len(features), n=n,
-                   description=f"{len(features)} Indian colleges and universities with NIRF data on a map. "
-                               "Find colleges near you.", **common)
+                   title="Map of colleges", n_points=n.total(), n=n,
+                   map_data=f"/data/map.geojson?v={hashlib.sha256(payload.encode()).hexdigest()[:8]}",
+                   search_data=getattr(self, "directory_search_data", ""),
+                   description=f"Explore {d.indian(n.total())} Indian colleges, universities and standalone institutions on a map.",
+                   **common)
 
     def search_files(self):
         idx = [[c["name"], c["city"], c["state"], c["url"], c["slug"]]
@@ -936,7 +952,7 @@ class Site:
                  "Figures are as reported by each college; they are not audited. Placement figures are per batch: "
                  "a batch is the students who joined in one year.", "",
                  "## Key pages", "",
-                 f"- [All colleges A–Z]({SITE}/colleges/)", f"- [Colleges by state]({SITE}/states/)",
+                 f"- [All colleges A–Z]({SITE}/colleges/)",
                  f"- [Map of colleges]({SITE}/map/)",
                  f"- [How to read the figures]({SITE}/how-to-read/)",
                  f"- [How the data was checked]({SITE}/methodology/)",
@@ -960,11 +976,7 @@ class Site:
         NIRF both list carry the slug of their NIRF college page (the last column), so the Directory can link to it."""
         if self.only:
             return
-        slug_of = {}
-        for key, r in self.insts.items():
-            page = self.colleges.get(self.groups.get(key, key))
-            if r.get("aishe_code") and page:
-                slug_of[r["aishe_code"]] = page["slug"]
+        slug_of = self.directory_slugs()
         by_state, parents, state_of = defaultdict(list), {}, {}
         with (d.DATA / "aishe_directory.csv").open(encoding="utf-8") as fh:
             for r in csv.DictReader(fh):
@@ -994,7 +1006,8 @@ class Site:
         fields = DIRECTORY_FIELDS
         index, linked = [], 0
         name_of = {c["slug"]: c["name"] for c in self.colleges.values()}
-        everyone = dict(states=[], slugs=[], rows=[])          # data/search.json: every institution, for the one search
+        everyone = dict(states=[], slugs=[], types=[], rows=[])          # data/search.json: every institution, for the one search
+        type_no, self.nirf_type = {}, {}
         for state, rows in sorted(by_state.items()):
             slug = d.slugify(state)
             everyone["states"].append(state)
@@ -1002,10 +1015,15 @@ class Site:
             body = [[r[f] for f in fields] + [r.get("_slug") or slug_of.get(r["aishe_code"], "")] for r in rows]
             n_linked = sum(1 for b in body if b[-1])
             linked += n_linked
-            for r, b in zip(rows, body):                   # [name, district, state no., code, NIRF page, NIRF's own name if different]
+            for r, b in zip(rows, body):    # [name, district, state no., code, NIRF page, NIRF's own name if different, type no.]
                 nirf_name = name_of.get(b[-1], "")
+                t = r["type"].strip()
+                if t not in type_no:
+                    type_no[t] = len(everyone["types"]); everyone["types"].append(t)
+                if b[-1]:
+                    self.nirf_type[b[-1]] = type_no[t]
                 everyone["rows"].append([r["aishe_name"], r["district"], len(everyone["states"]) - 1, r["aishe_code"], b[-1],
-                                         nirf_name if nirf_name != r["aishe_name"] else ""])
+                                         nirf_name if nirf_name != r["aishe_name"] else "", type_no[t]])
             used = {r["parent_aishe_code"] for r in rows if r["parent_aishe_code"]}
             doc = dict(state=state, fields=fields + ["nirf_slug"], rows=body,
                        parents={k: parents[k] for k in sorted(used)},
@@ -1014,17 +1032,26 @@ class Site:
             (out / f"{slug}.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")),
                                               encoding="utf-8")
             index.append([state, slug, len(rows), n_linked])
-        (out.parent / "search.json").write_text(json.dumps(everyone, ensure_ascii=False, separators=(",", ":")),
-                                                encoding="utf-8")
+        order = sorted(range(len(everyone["types"])), key=lambda i: everyone["types"][i].lower())   # types A-Z; blank stays "Not listed"
+        new = {old: i for i, old in enumerate(order)}
+        everyone["types"] = [everyone["types"][i] for i in order]
+        for row in everyone["rows"]:
+            row[6] = new[row[6]]
+        self.nirf_type = {k: new[v] for k, v in self.nirf_type.items()}
+        self.type_names = everyone["types"]
+        payload = json.dumps(everyone, ensure_ascii=False, separators=(",", ":"))
+        (out.parent / "search.json").write_text(payload, encoding="utf-8")
+        self.directory_search_data = f"/data/search.json?v={hashlib.sha256(payload.encode()).hexdigest()[:8]}"
         (out / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print(f"directory: {sum(i[2] for i in index)} institutions in {len(index)} states, {linked} with a NIRF page")
         self.dir_index = index
+        self.n_everyone = sum(i[2] for i in index)
         self.directory_pages(index)
 
     def directory_pages(self, index):
         """/directory/view/: one entry, filled in by script from its state's file. Not in the sitemap, marked noindex.
-        The lists of institutions are on the state pages (states_pages)."""
-        crumbs = [("Home", "/"), ("States", "/states/")]
+        The lists of institutions are on the search page."""
+        crumbs = [("Home", "/"), ("Search", "/colleges/")]
         self.write("/directory/view/", "directory_view.html", group=None, crumbs=crumbs,
                    title="Directory entry", description="One institution from the AISHE directory.")
 

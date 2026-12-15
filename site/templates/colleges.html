@@ -2,42 +2,92 @@
 {% import "macros.html" as m %}
 {% block head %}<link rel="stylesheet" href="{{ asset('directory.css') }}">{% endblock %}
 {% block main %}
-<h1 id="title">All colleges, A to Z</h1>
-<p id="intro">{{ cs|length }} institutions with NIRF data. Type to narrow the list. Not here?
-<a id="to-all" href="/colleges/?all=1">Search every college in India</a>, most of them without NIRF figures.</p>
-<form class="search" onsubmit="return false" style="padding:0 0 .8rem">
-<input id="q" type="search" placeholder="College name or city" aria-label="Filter colleges" style="border:1px solid #999">
+<h1>Search and filter institutions</h1>
+<div class="finder">
+<form id="search-form" action="/colleges/" method="get" role="search">
+  <input id="q" type="search" name="q" placeholder="College name or city" aria-label="Search institutions" autocomplete="off">
+  <button type="submit">Search</button>
 </form>
+</div>
+<p class="muted" id="subject-label">Subject (pick one or more):</p>
+<ul class="chips" aria-labelledby="subject-label" id="subjects">
+{% for slug, name in subjects %}<li><button type="button" data-c="{{ slug }}" aria-pressed="false">{{ name }}</button></li>
+{% endfor %}</ul>
+<div class="refine">
+<div class="filters">
+  <label for="state">State (pick one or more)<select id="state"><option value="">Add a state</option>
+{% for st, slug, n_all, n_nirf in states %}<option value="{{ slug }}">{{ st }}</option>
+{% endfor %}</select></label>
+  <ul class="chips" id="state-chips" aria-label="Chosen states"></ul>
+  <label for="type">Type of institution<select id="type"><option value="">All types</option>
+{% for t in types %}{% if t %}<option value="{{ loop.index0 }}">{{ t }}</option>{% endif %}
+{% endfor %}</select></label>
+  <label class="check"><input type="checkbox" id="nirf-only" checked> Only NIRF-ranked results</label>
+</div>
+<div class="say" id="nirf-help">
+<p><b>Why some institutions have more information.</b> NIRF is the Government of India's ranking framework. Only {{ cs|length | indian }} of the {{ n_all | indian }} institutions in India sent their figures to NIRF. Those {{ cs|length | indian }} have placements, median salaries, students and research figures here, each linked to the college's own filing.</p>
+<p><b>Ticked:</b> only those {{ cs|length | indian }}.</p>
+<p><b>Not ticked:</b> all {{ n_all | indian }}. Most of the others have only a name, a district and a website, from the government's AISHE directory. Their subject is matched from the name.</p>
+</div>
+</div>
+<p id="status" class="muted" aria-live="polite">{{ cs|length | indian }} institutions with NIRF data, A to Z.</p>
 <ul class="links cols" id="list">
-{% for c in cs %}{{ m.college_li(c) }}{% endfor %}
+{% for c in cs %}<li data-s="{{ c.state | slug }}" data-t="{{ nirf_type.get(c.slug, '') }}" data-c="{{ college_subjects[c.slug] | join(' ') }}"><a href="{{ c.url }}"><b>{{ c.name }}</b><small>{{ c.city }}{% if c.city and c.state %}, {% endif %}{{ c.state }}</small></a></li>
+{% endfor %}
 </ul>
-<p id="none" hidden>No college with NIRF data matches. <a id="none-all" href="/colleges/?all=1">Search every college in India</a>,
-or <a href="/states/">browse by state</a>.</p>
-
-<p id="all-status" class="muted" aria-live="polite" hidden></p>
 <ul class="links cols" id="all-list" hidden></ul>
 <p><button type="button" id="all-more" class="dir-more" hidden>Show more</button></p>
+<p id="subject-note" class="note" hidden>For institutions without NIRF data, the subject is matched from the name, so some will be missed. Institutions with NIRF data use NIRF's own subject. Colleges, Universities, Overall, Research Institutions, Innovation, State Public Universities, Open Universities, Skill Universities and SDG Institutions are NIRF's own groups and only cover institutions with NIRF data.</p>
+<p id="none" hidden>Nothing matches. Try part of the name, or the city.</p>
 <p id="all-source" class="source" hidden>Institutions without a NIRF tag are listed as the government's AISHE directory has them, and we have
-no NIRF figures for them. <a id="to-nirf" href="/colleges/">Show only colleges with NIRF data</a>.</p>
+no NIRF figures for them.</p>
 
 <script src="{{ asset('search.js') }}"></script>
 <script>
 (function () {
-  var params = new URLSearchParams(location.search), allMode = params.get("all") === "1";
-  var q = document.getElementById("q"), none = document.getElementById("none");
-  var list = document.getElementById("list"), allList = document.getElementById("all-list"), allStatus = document.getElementById("all-status"),
-      more = document.getElementById("all-more"), PAGE = 100, hits = [], shown = 0, everyone = null;
+  var params = new URLSearchParams(location.search);
+  var q = document.getElementById("q"), box = document.getElementById("nirf-only"), status = document.getElementById("status"),
+      list = document.getElementById("list"), allList = document.getElementById("all-list"), more = document.getElementById("all-more"),
+      none = document.getElementById("none"), source = document.getElementById("all-source"),
+      PAGE = 100, hits = [], shown = 0, everyone = null, loading = false;
+  var nirfTotal = list.children.length;
   var entries = Array.prototype.map.call(list.querySelectorAll("li"), function (li) {
     var e = CollegeSearch.prepare(li.querySelector("b").textContent, li.querySelector("small").textContent);
     e.li = li; return e;
   });
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function link(id) { document.getElementById(id).href = "/colleges/?all=1" + (q.value.trim() ? "&q=" + encodeURIComponent(q.value.trim()) : ""); }
+  function num(n) { return n.toLocaleString("en-IN"); }
+  var subjectBox = document.getElementById("subjects"), subjects = [], states = [], stateChips = document.getElementById("state-chips");
+  var cats = {{ college_subjects | tojson }};
+  /* Words in a name that put an institution without NIRF data under a subject. Measured on the colleges that have NIRF data:
+     92-100% of the matches are in that NIRF subject (management 80%), and about half of each subject's colleges are found. */
+  var NAME = {
+    dental: /dental|dentistry/i, pharmacy: /pharmac/i, law: /\blaw\b|legal|juridical|judicial/i, architecture: /architect|planning/i,
+    agriculture: /agricultur|horticultur|forestry/i, engineering: /engineering|technolog|technical|\biit\b|polytechnic|\bnit\b/i,
+    medical: /medical|medicine|\bmbbs\b|\baiims\b|health sciences/i, management: /management|business|\bmba\b|\bpgdm\b|commerce/i
+  };
+  var stateSel = document.getElementById("state"), typeSel = document.getElementById("type");
+  function url() {
+    var t = q.value.trim(), p = [];
+    if (t) p.push("q=" + encodeURIComponent(t));
+    if (states.length) p.push("state=" + states.join(","));
+    if (typeSel.value) p.push("type=" + typeSel.value);
+    if (subjects.length) p.push("subject=" + subjects.join(","));
+    if (!box.checked) p.push("all=1");
+    history.replaceState(null, "", location.pathname + (p.length ? "?" + p.join("&") : ""));
+  }
 
+  function filtered() { return states.length || typeSel.value || subjects.length || CollegeSearch.compile(q.value); }
   function runNirf() {
     var cq = CollegeSearch.compile(q.value), n = 0;
-    entries.forEach(function (e) { var ok = !cq || CollegeSearch.score(e, cq) >= 0; e.li.hidden = !ok; if (ok) n++; });
-    none.hidden = n > 0; link("none-all"); link("to-all");
+    entries.forEach(function (e) {
+      var ok = (!cq || CollegeSearch.score(e, cq) >= 0) && (!states.length || states.indexOf(e.li.dataset.s) >= 0) &&
+        (!typeSel.value || e.li.dataset.t === typeSel.value) &&
+        (!subjects.length || subjects.some(function (sj) { return (" " + e.li.dataset.c + " ").indexOf(" " + sj + " ") >= 0; }));
+      e.li.hidden = !ok; if (ok) n++;
+    });
+    none.hidden = n > 0;
+    status.textContent = filtered() ? num(n) + (n === 1 ? " institution matches." : " institutions match.") : num(nirfTotal) + " institutions with NIRF data, A to Z.";
   }
 
   function item(e) {
@@ -48,32 +98,65 @@ no NIRF figures for them. <a id="to-nirf" href="/colleges/">Show only colleges w
     var end = Math.min(shown + PAGE, hits.length);
     allList.insertAdjacentHTML("beforeend", hits.slice(shown, end).map(item).join(""));
     shown = end; more.hidden = shown >= hits.length;
-    allStatus.textContent = "Showing " + shown.toLocaleString("en-IN") + " of " + hits.length.toLocaleString("en-IN") + (hits.length === 1 ? " institution." : " institutions.");
+    status.textContent = "Showing " + num(shown) + " of " + num(hits.length) + (hits.length === 1 ? " institution." : " institutions.");
   }
   function runAll() {
-    var typed = q.value.trim();
-    history.replaceState(null, "", "?all=1" + (typed ? "&q=" + encodeURIComponent(typed) : ""));
-    allList.innerHTML = ""; shown = 0; more.hidden = true;
-    if (!CollegeSearch.compile(typed)) { allStatus.textContent = "Type a college name, or a city."; return; }
-    hits = CollegeSearch.search(everyone, typed).items;
-    if (!hits.length) { allStatus.textContent = "No institution matches. Try part of the name, or the city."; return; }
+    allList.innerHTML = ""; shown = 0; more.hidden = true; none.hidden = true;
+    var keep = function (e) { return (!states.length || states.indexOf(e.state_slug) >= 0) && (!typeSel.value || String(e.type) === typeSel.value) &&
+      (!subjects.length || subjects.some(function (sj) { return e.nirf ? (cats[e.nirf] || []).indexOf(sj) >= 0 : !!NAME[sj] && NAME[sj].test(e.name); })); };
+    hits = CollegeSearch.compile(q.value) ? CollegeSearch.search(everyone, q.value, { filter: keep }).items : everyone.filter(keep);
+    if (!hits.length) { status.textContent = ""; none.hidden = false; return; }
     showMore();
   }
 
-  q.value = params.get("q") || "";
-  if (!allMode) { q.addEventListener("input", runNirf); runNirf(); return; }
+  function apply() {
+    url();
+    var nirf = box.checked;
+    document.getElementById("subject-note").hidden = nirf || !subjects.length;
+    list.hidden = !nirf; allList.hidden = nirf; source.hidden = nirf; more.hidden = true; none.hidden = true;
+    if (nirf) return runNirf();
+    if (everyone) return runAll();
+    status.textContent = "Loading every college…";
+    if (loading) return;
+    loading = true;
+    CollegeSearch.loadAll().then(function (rows) {
+      everyone = rows.slice().sort(function (a, b) { return a.name < b.name ? -1 : a.name > b.name ? 1 : 0; });
+      loading = false; if (!box.checked) runAll();
+    }, function () { loading = false; status.textContent = "Could not load the list. Check your connection and reload."; });
+  }
 
-  document.title = "Search every college in India | " + document.title.split("|").pop().trim();
-  document.getElementById("title").textContent = "Search every college in India";
-  document.getElementById("intro").textContent = "Every college, university and other institution in the government's list. Those marked NIRF data have figures here.";
-  q.placeholder = "College name or city"; q.setAttribute("aria-label", "Search every college in India");
-  list.hidden = true; none.hidden = true;
-  [allStatus, allList, document.getElementById("all-source")].forEach(function (el) { el.hidden = false; });
-  document.getElementById("to-nirf").href = "/colleges/" + (q.value.trim() ? "?q=" + encodeURIComponent(q.value.trim()) : "");
-  allStatus.textContent = "Loading every college…";
-  CollegeSearch.loadAll().then(function (rows) { everyone = rows; q.addEventListener("input", runAll); runAll(); },
-    function () { allStatus.textContent = "Could not load the list. Check your connection and reload."; });
+  q.value = params.get("q") || "";
+  function csv(name) { return (params.get(name) || "").split(",").filter(Boolean); }
+  function paintSubjects() {
+    Array.prototype.forEach.call(subjectBox.querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", subjects.indexOf(b.dataset.c) >= 0 ? "true" : "false"); });
+  }
+  function paintStates() {
+    stateChips.innerHTML = states.map(function (v) {
+      var o = stateSel.querySelector('option[value="' + v + '"]');
+      return '<li><button type="button" data-s="' + v + '" aria-pressed="true" aria-label="Remove ' + esc(o.textContent) + '">' + esc(o.textContent) + " ×</button></li>";
+    }).join("");
+    Array.prototype.forEach.call(stateSel.options, function (o) { o.disabled = states.indexOf(o.value) >= 0; });
+    stateSel.value = "";
+  }
+  function toggle(list, v) { var i = list.indexOf(v); if (i >= 0) list.splice(i, 1); else list.push(v); }
+  subjects = csv("subject"); paintSubjects();
+  states = csv("state").filter(function (v) { return stateSel.querySelector('option[value="' + v + '"]'); }); paintStates();
+  subjectBox.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    toggle(subjects, b.dataset.c); paintSubjects(); apply();
+  });
+  stateChips.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    toggle(states, b.dataset.s); paintStates(); apply();
+  });
+  stateSel.addEventListener("change", function () { if (stateSel.value) { states.push(stateSel.value); paintStates(); apply(); } });
+  typeSel.value = params.get("type") || "";
+  box.checked = params.get("all") !== "1";
+  q.addEventListener("input", apply); box.addEventListener("change", apply);
+  typeSel.addEventListener("change", apply);
   more.addEventListener("click", showMore);
+  document.getElementById("search-form").addEventListener("submit", function (e) { e.preventDefault(); apply(); });
+  apply();
 })();
 </script>
 {% endblock %}

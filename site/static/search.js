@@ -133,13 +133,13 @@
   /* Every institution in India (data/search.json), prepared. Loaded once, on first use, and kept. Each entry has
      .name, .district, .state, .code, .nirf (the slug of its NIRF college page, or ""). */
   var everyone;
-  function loadAll() {
+  function loadAll(url) {
     if (!everyone) {
-      everyone = fetch("/data/search.json").then(function (r) { if (!r.ok) throw new Error("search index"); return r.json(); })
+      everyone = fetch(url || "/data/search.json").then(function (r) { if (!r.ok) throw new Error("search index"); return r.json(); })
         .then(function (doc) {
           return doc.rows.map(function (r) {
             var e = prepare([r[0]].concat(r[5] ? [r[5]] : []), r[1] + " " + doc.states[r[2]], r[4] ? 1 : 0);
-            e.name = r[0]; e.district = r[1]; e.state = doc.states[r[2]]; e.state_slug = doc.slugs[r[2]]; e.code = r[3]; e.nirf = r[4];
+            e.name = r[0]; e.district = r[1]; e.state = doc.states[r[2]]; e.state_slug = doc.slugs[r[2]]; e.code = r[3]; e.nirf = r[4]; e.type = r[6];
             return e;
           });
         });
