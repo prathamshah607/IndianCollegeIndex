@@ -32,6 +32,8 @@ SITE_NAME = "Indian College Data"
 TAGLINE = "What colleges reported to the Government of India, in plain words"
 HERE = Path(__file__).resolve().parent
 DIST = HERE / "dist"
+DIRECTORY_FIELDS = ["aishe_name", "district", "aishe_code", "aishe_kind", "website", "year_established",
+                    "location", "type", "management", "parent_aishe_code"]   # a row of data/directory/<state>.json
 MIN_COLLEGES_FOR_LIST = 3                      # a metric page needs at least this many colleges
 PIN_ORDER = {"campus": 0, "district": 1, "city": 2}     # map position, most exact first
 # NIRF IDs whose AISHE record is a different college: the site shows only what the filing itself says.
@@ -232,6 +234,7 @@ class Site:
     def __init__(self, only=None):
         t = time.time()
         self.fields, self.filings, insts, self.verified = d.load()
+        self.insts = insts
         print(f"loaded {len(self.filings)} filings in {time.time() - t:.0f}s")
         self.data_date = date.fromtimestamp((d.DATA / "dataset" / "submissions.csv").stat().st_mtime).isoformat()
         self.env = Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=select_autoescape(),
@@ -260,7 +263,6 @@ class Site:
             ph = d.phd(f)
             f["_phd"], f["_phd_grad"] = ph, ph["graduated"]
             f["_research"] = d.by_year(f, "sponsored research", "total amount received")
-        self.insts = insts
             f["_consult"] = d.by_year(f, "consultancy project", "total amount received")
             f["_research_wide"] = d.by_year(f, "sponsored research", "total amount received", wide=True)
             f["_consult_wide"] = d.by_year(f, "consultancy project", "total amount received", wide=True)
@@ -350,6 +352,7 @@ class Site:
         if not self.only:
             self.rank_data = explore.export(self, DIST / "data" / "rank")
         self.lists()
+        self.directory_files()
         self.states_pages()
         self.static_pages()
         self.search_files()
@@ -381,7 +384,6 @@ class Site:
             for prog in f["_pl"]:
                 batches = self.merged_batches(fs, prog)
                 now = latest_batch(f["_pl"][prog], ["graduated"])
-        self.directory_files()
                 progs.append(dict(key=prog, name=d.program_name(prog), batches=batches, now=now))
                 if now and isinstance(now.get("placed"), (int, float)) and now["graduated"]:
                     q = (f"How many {d.program_name(prog)} students of {c['name']} were placed, according to its "
@@ -773,19 +775,30 @@ class Site:
         self.cat_years = cat_years
 
     def states_pages(self):
+        """/states/ and one page per state. Each state page lists its NIRF colleges in plain HTML, and a switch there
+        swaps in the list of every institution in the AISHE directory (drawn by script from data/directory/)."""
         if self.only:
             return
+        by_slug = {d.slugify(st): (st, cs) for st, cs in self.states.items()}
+        rows = []                           # (state, slug, institutions in the directory, colleges with NIRF data)
+        for state, slug, n_all, _ in self.dir_index:
+            rows.append((state, slug, n_all, len(by_slug.get(slug, (state, []))[1])))
         crumbs = [("Home", "/"), ("States", "/states/")]
-        self.write("/states/", "states.html", group="lists", states=sorted(self.states.items()), crumbs=crumbs,
+        self.write("/states/", "states.html", group="lists", states=rows, crumbs=crumbs,
+                   n_all=sum(r[2] for r in rows), n_nirf=sum(r[3] for r in rows),
                    ld=[self.crumbs_ld(crumbs)], title="Colleges by state",
-                   description="Every institution with NIRF data, state by state.")
-        for st, cs in self.states.items():
-            sc = crumbs + [(st, f"/state/{d.slugify(st)}/")]
-            cs = sorted(cs, key=lambda c: c["name"])
-            self.write(f"/state/{d.slugify(st)}/", "state.html", group="lists", state=st, cs=cs, crumbs=sc,
-                       ld=[self.crumbs_ld(sc)], title=f"Colleges in {st}: NIRF placements and data",
-                       description=f"The {len(cs)} institutions in {st} that filed data with NIRF, with links to "
-                                   f"each one's placements, salaries and other figures.")
+                   description="Every college and university in India, state by state. Those with NIRF data are "
+                               "marked, with their placements, salaries and other figures.")
+        for st, slug, n_all, n_nirf in rows:
+            cs = sorted(by_slug.get(slug, (st, []))[1], key=lambda c: c["name"])
+            sc = crumbs + [(st, f"/state/{slug}/")]
+            self.write(f"/state/{slug}/", "state.html", group="lists" if cs else None, state=st, slug=slug, cs=cs,
+                       n_all=n_all, n_nirf=n_nirf, crumbs=sc, ld=[self.crumbs_ld(sc)],
+                       title=f"Colleges in {st}: NIRF placements and data",
+                       description=f"The {n_nirf} institutions in {st} that filed data with NIRF, with links to "
+                                   f"each one's placements, salaries and other figures. Switch to see all {n_all} "
+                                   f"institutions in the government directory." if cs else
+                                   f"All {n_all} institutions in {st} in the government's AISHE directory.")
 
     def static_pages(self):
         if self.only:
@@ -907,6 +920,69 @@ class Site:
                                        "/data/rank/*\n  Cache-Control: public, max-age=31536000, immutable\n",
                                        encoding="utf-8")
 
+    def directory_files(self):
+        """data/directory/<state>.json: every institution in the AISHE directory, one file per state. Rows AISHE and
+        NIRF both list carry the slug of their NIRF college page (the last column), so the Directory can link to it."""
+        if self.only:
+            return
+        slug_of = {}
+        for key, r in self.insts.items():
+            page = self.colleges.get(self.groups.get(key, key))
+            if r.get("aishe_code") and page:
+                slug_of[r["aishe_code"]] = page["slug"]
+        by_state, parents, state_of = defaultdict(list), {}, {}
+        with (d.DATA / "aishe_directory.csv").open(encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                if r["parent_aishe_code"]:
+                    parents[r["parent_aishe_code"]] = r["parent_name"]
+                by_state[r["state"]].append(r)
+                state_of[r["aishe_code"]] = r["state"]
+        # NIRF colleges with no AISHE code have no AISHE row. They go in their state's list too, so the list of every
+        # institution always includes every NIRF college (district left blank: it is AISHE's field, and they have none).
+        listed = set(slug_of.values())
+        for c in self.colleges.values():
+            if c["slug"] not in listed and c["state"] in by_state:
+                by_state[c["state"]].append({f: "" for f in DIRECTORY_FIELDS} | {
+                    "aishe_name": c["name"], "state": c["state"], "_slug": c["slug"]})
+        for rows in by_state.values():
+            rows.sort(key=lambda r: (r["district"].lower(), r["aishe_name"].lower(), r["aishe_code"]))
+        # A few colleges are affiliated to a university in another state. They are listed in the university's own
+        # state file, under "elsewhere", so its page can show every affiliated college.
+        elsewhere = defaultdict(lambda: defaultdict(list))
+        for state, rows in by_state.items():
+            for r in rows:
+                home = state_of.get(r["parent_aishe_code"])
+                if home and home != state:
+                    elsewhere[home][r["parent_aishe_code"]].append(r)
+        out = DIST / "data" / "directory"
+        out.mkdir(parents=True, exist_ok=True)
+        fields = DIRECTORY_FIELDS
+        index, linked = [], 0
+        for state, rows in sorted(by_state.items()):
+            slug = d.slugify(state)
+            body = [[r[f] for f in fields] + [r.get("_slug") or slug_of.get(r["aishe_code"], "")] for r in rows]
+            n_linked = sum(1 for b in body if b[-1])
+            linked += n_linked
+            used = {r["parent_aishe_code"] for r in rows if r["parent_aishe_code"]}
+            doc = dict(state=state, fields=fields + ["nirf_slug"], rows=body,
+                       parents={k: parents[k] for k in sorted(used)},
+                       elsewhere={u: [[r[f] for f in fields] + [slug_of.get(r["aishe_code"], ""), d.slugify(r["state"])]
+                                      for r in kids] for u, kids in sorted(elsewhere[state].items())})
+            (out / f"{slug}.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")),
+                                              encoding="utf-8")
+            index.append([state, slug, len(rows), n_linked])
+        (out / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        print(f"directory: {sum(i[2] for i in index)} institutions in {len(index)} states, {linked} with a NIRF page")
+        self.dir_index = index
+        self.directory_pages(index)
+
+    def directory_pages(self, index):
+        """/directory/view/: one entry, filled in by script from its state's file. Not in the sitemap, marked noindex.
+        The lists of institutions are on the state pages (states_pages)."""
+        crumbs = [("Home", "/"), ("States", "/states/")]
+        self.write("/directory/view/", "directory_view.html", group=None, crumbs=crumbs,
+                   title="Directory entry", description="One institution from the AISHE directory.")
+
     def sitemaps(self):
         if self.only:
             return
@@ -927,9 +1003,12 @@ class Site:
 
 
 def main():
+    global DIST
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", help="build only colleges whose name contains this text (quick preview)")
     args = ap.parse_args()
+    if args.only:
+        DIST = HERE / "dist-preview"
     t = time.time()
     Site(args.only).build()
     if d.UNMATCHED:
@@ -938,70 +1017,6 @@ def main():
         for (kind, item), n in d.UNMATCHED.most_common():
             print(f"  {n:6}  {kind}: {item[:110]}")
     print(f"done in {time.time() - t:.0f}s")
-
-    def directory_files(self):
-        """data/directory/<state>.json: every institution in the AISHE directory, one file per state. Rows AISHE and
-        NIRF both list carry the slug of their NIRF college page (the last column), so the Directory can link to it."""
-        if self.only:
-            return
-        slug_of = {}
-        for key, r in self.insts.items():
-            page = self.colleges.get(self.groups.get(key, key))
-            if r.get("aishe_code") and page:
-                slug_of[r["aishe_code"]] = page["slug"]
-        by_state, parents, state_of = defaultdict(list), {}, {}
-        with (d.DATA / "aishe_directory.csv").open(encoding="utf-8") as fh:
-            for r in csv.DictReader(fh):
-                if r["parent_aishe_code"]:
-                    parents[r["parent_aishe_code"]] = r["parent_name"]
-                by_state[r["state"]].append(r)
-                state_of[r["aishe_code"]] = r["state"]
-        # A few colleges are affiliated to a university in another state. They are listed in the university's own
-        # state file, under "elsewhere", so its page can show every affiliated college.
-        elsewhere = defaultdict(lambda: defaultdict(list))
-        for state, rows in by_state.items():
-            for r in rows:
-                home = state_of.get(r["parent_aishe_code"])
-                if home and home != state:
-                    elsewhere[home][r["parent_aishe_code"]].append(r)
-        out = DIST / "data" / "directory"
-        out.mkdir(parents=True, exist_ok=True)
-        fields = ["aishe_name", "district", "aishe_code", "aishe_kind", "website", "year_established", "location",
-                  "type", "management", "parent_aishe_code"]
-        index, linked = [], 0
-        for state, rows in sorted(by_state.items()):
-            slug = d.slugify(state)
-            body = [[r[f] for f in fields] + [slug_of.get(r["aishe_code"], "")] for r in rows]
-            n_linked = sum(1 for b in body if b[-1])
-            linked += n_linked
-            used = {r["parent_aishe_code"] for r in rows if r["parent_aishe_code"]}
-            doc = dict(state=state, fields=fields + ["nirf_slug"], rows=body,
-                       parents={k: parents[k] for k in sorted(used)},
-                       elsewhere={u: [[r[f] for f in fields] + [slug_of.get(r["aishe_code"], ""), d.slugify(r["state"])]
-                                      for r in kids] for u, kids in sorted(elsewhere[state].items())})
-            (out / f"{slug}.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")),
-                                              encoding="utf-8")
-            index.append([state, slug, len(rows), n_linked])
-        (out / "index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        print(f"directory: {sum(i[2] for i in index)} institutions in {len(index)} states, {linked} with a NIRF page")
-        self.directory_pages(index)
-
-    def directory_pages(self, index):
-        """/directory/ (pick a state) and /directory/<state>/ (a shell that loads that state's file). Not in the
-        sitemap and marked noindex: the lists are drawn by script, so there is nothing for a search engine to read."""
-        crumbs = [("Home", "/"), ("Directory", "/directory/")]
-        self.write("/directory/", "directory.html", group=None, states=index, crumbs=crumbs,
-                   n_total=sum(i[2] for i in index), n_nirf=sum(i[3] for i in index),
-                   title="Directory of all colleges and universities",
-                   description="Every college, university and standalone institution in the Government of India's "
-                               "AISHE directory, state by state, with district, website and year established.")
-        self.write("/directory/view/", "directory_view.html", group=None, crumbs=crumbs,
-                   title="Directory entry", description="One institution from the AISHE directory.")
-        for state, slug, n, n_nirf in index:
-            sc = crumbs + [(state, f"/directory/{slug}/")]
-            self.write(f"/directory/{slug}/", "directory_state.html", group=None, state=state, slug=slug, n=n,
-                       n_nirf=n_nirf, crumbs=sc, title=f"Directory of colleges in {state}",
-                       description=f"All {n} institutions in {state} in the AISHE directory, by district.")
 
 
 if __name__ == "__main__":

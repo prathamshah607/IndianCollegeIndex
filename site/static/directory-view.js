@@ -7,7 +7,7 @@
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function missing() {
     box.innerHTML = "<h1>Not found</h1><p>We could not find that institution in the directory.</p>" +
-      '<p><a href="/directory/">Search the Directory</a></p>';
+      '<p><a href="/states/">Browse colleges by state</a></p>';
   }
   function site(w) {
     w = (w || "").trim();
@@ -39,7 +39,7 @@
       var href = nirf ? "/college/" + nirf + "/" : "/directory/view/?s=" + st + "&c=" + encodeURIComponent(x[F.aishe_code]);
       var bits = [x[F.district], x[F.management]]; if (x[F.year_established]) bits.push("est. " + x[F.year_established]);
       return '<li><a href="' + esc(href) + '"><b>' + esc(x[F.aishe_name]) + "</b>" +
-        (nirf ? '<span class="dir-tag">NIRF figures</span>' : "") + "<small>" + esc(bits.filter(Boolean).join(" · ")) + "</small></a></li>";
+        (nirf ? '<span class="dir-tag">NIRF data</span>' : "") + "<small>" + esc(bits.filter(Boolean).join(" · ")) + "</small></a></li>";
     }
     function more() {
       var end = Math.min(shown + PAGE, hits.length), h = "";
@@ -76,7 +76,7 @@
               "and this page shows what that directory says about it.</p>") +
       "<dl class=\"dir-facts\">" +
         row("District", esc(r[F.district])) +
-        row("State", '<a href="/directory/' + esc(s) + '/">' + esc(doc.state) + "</a>") +
+        row("State", '<a href="/state/' + esc(s) + '/?all=1">' + esc(doc.state) + "</a>") +
         row("Official website", site(r[F.website])) +
         row("Established", esc(r[F.year_established])) +
         row("Managed by", esc(r[F.management])) +
@@ -87,7 +87,7 @@
       "</dl>" +
       (r[F.aishe_kind] === "university" ? '<div id="kids"></div>' : "") +
       '<p class="source">Source: the AISHE directory (Ministry of Education), shown as listed. We have not corrected or ' +
-      'checked it, so names, districts and websites may contain mistakes. <a href="/directory/' + esc(s) + '/">Back to ' +
+      'checked it, so names, districts and websites may contain mistakes. <a href="/state/' + esc(s) + '/?all=1">Back to ' +
       esc(doc.state) + "</a></p>";
     if (r[F.aishe_kind] === "university") affiliated(doc, F, code);
   }).catch(missing);
