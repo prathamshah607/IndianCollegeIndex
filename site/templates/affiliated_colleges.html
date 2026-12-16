@@ -1,9 +1,0 @@
-{% if affiliated %}
-<section class="panel" id="affiliated-colleges" role="tabpanel" aria-labelledby="tab-affiliated-colleges">
-<h2>Affiliated colleges ({{ affiliated | length | indian }})</h2>
-<p>{{ affiliated | length | indian }} colleges are listed under this university in the AISHE directory.</p>
-<ul class="links cols">
-{% for college in affiliated %}<li><a href="{{ college.url }}"><b>{{ college.aishe_name }}</b><small>{{ college.district }}{% if college.district and college.state %}, {% endif %}{{ college.state }}</small></a></li>{% endfor %}
-</ul>
-</section>
-{% endif %}

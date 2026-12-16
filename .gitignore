@@ -22,7 +22,3 @@ nirf_data/dataset/nirf.sqlite
 # - dated copies made by the yearly update (git history keeps every version already)
 nirf_data/releases/
 nirf_data/source_changes/
-
-# Local D1 releases
-site/dist-d1/
-site/.nirf-d1-*/

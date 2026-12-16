@@ -1,9 +1,0 @@
-{% extends "base.html" %}
-{% block main %}
-<h1>NIRF {{ name }}</h1>
-<p>NIRF's {{ name }} list covers {{ about }}. Pick a year to see every institution in that year's list and the
-figures each one reported.</p>
-<ul class="links">
-{% for y in years %}<li><a href="/{{ CATS[cat][0] }}/{{ y }}/"><b>{{ name }} {{ y }}</b><small>{{ count[y] }} institutions</small></a></li>{% endfor %}
-</ul>
-{% endblock %}

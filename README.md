@@ -11,7 +11,7 @@ national AISHE register, and checks every value twice against the PDF.
 |---|---|
 | Filings | 6,214 (2019: 710 · 2020: 761 · 2021: 845 · 2022: 902 · 2023: 933 · 2024: 1,026 · 2025: 1,037) |
 | Values | 955,579 table values in 382 fields, plus 77,491 list values (startups, patents, programmes …). Another 47,462 cells are printed "-", "NA" or "Nil" and are kept as such |
-| Institutions | 860 by NIRF ID (the site shows 856 pages: 4 institutions filed under two IDs share one AISHE record and one page), of which 836 are linked to an AISHE record (the other 24 have no AISHE entry we could confirm; 7 of these were checked by hand) |
+| Institutions | 860 by NIRF ID (4 institutions filed under two IDs share one AISHE record), of which 836 are linked to an AISHE record (the other 24 have no AISHE entry we could confirm; 7 of these were checked by hand) |
 | Categories | All 17: Overall, University, College, Research, Engineering, Management, Pharmacy, Medical, Dental, Law, Architecture, Agriculture, Innovation, Open, Skill and State Public Universities, SDG Institutions |
 | Checked | Every value read by two independent methods and found to agree, except 44 checked by hand (see [How it was checked](#how-it-was-checked)) |
 
@@ -153,42 +153,6 @@ Band colleges are listed for 2023–2025 only. 2019–2022 band colleges are not
 ---
 
 ## Building it yourself
-
-### Website and D1 deployment
-
-Build a D1 release from the dataset included in the repository. The build extracts the bundled SQLite database when needed.
-Set `SITE_URL` when building for a different public origin.
-
-```bash
-python3 -m pip install -r requirements.txt
-python3 site/build_d1.py
-```
-
-Run the release checks with Python and Node.js 22.13 or later.
-
-```bash
-python3 check/check_d1.py
-python3 check/check_rank_db.py
-node check/check_rank_worker.mjs
-node check/test_search.js
-```
-
-`site/dist-d1/site.sql` imports into an empty D1 database. The deployment bundle contains the Pages handler, browser
-assets, and a private Python Worker that renders the templates on request. Pages caches a byte-for-byte copy of the D1
-release's SQLite snapshot for the browser's read-only SQL editor.
-
-For a data refresh, import the new SQL into an inactive D1 database and update the `DATA` binding and
-`DATASET_RELEASE` in the generated Pages configuration. Test that deployment in preview before promoting it.
-Keep the preceding deployment and database available for rollback. Reuse the active `RENDERER` service for data-only
-updates. For template or presentation changes, deploy a separate renderer and promote its binding after testing.
-
-The live `indiancollegeindex` Pages project uses direct production deployments on `master`. Deploy the bundle from
-`site/dist-d1` with Wrangler after configuring its D1 database and renderer bindings.
-
-Each build generates `/sitemap.xml`, its numbered sitemap files, and `/robots.txt` as static Pages assets from that
-release's indexable routes. The sitemap includes institution profiles and their category and filing pages; it excludes the 404 and pages
-marked `noindex`. After deploying the D1 release, submit `/sitemap.xml` in Google Search Console. Set `SITE_URL` to
-the public origin before building when deploying to a different domain.
 
 ### Dataset
 

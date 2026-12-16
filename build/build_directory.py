@@ -1,6 +1,6 @@
 """Write nirf_data/aishe_directory.csv: every institution in the AISHE directory, exactly as AISHE lists it.
 
-The site's Directory tab is built from this file, so the site build needs neither pandas nor the AISHE spreadsheets.
+A plain CSV copy of the AISHE directory, so reading it needs neither pandas nor the AISHE spreadsheets.
 Nothing is corrected here: names, districts and websites are AISHE's own values (surrounding spaces trimmed only).
 
 Inputs:  nirf_data/aishe/*.xlsx (read by build_institutions.load_aishe)
@@ -35,7 +35,7 @@ def main():
         w.writeheader()
         w.writerows(rows)
     print(f"{len(rows)} institutions -> {out}")
-    subprocess.run([sys.executable, str(Path(__file__).resolve().parents[1] / "site" / "districts.py")], check=True)
+    subprocess.run([sys.executable, str(Path(__file__).resolve().parents[1] / "build" / "districts.py")], check=True)
 
 
 if __name__ == "__main__":
