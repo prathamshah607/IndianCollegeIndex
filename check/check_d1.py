@@ -3,8 +3,11 @@
 import argparse
 import gzip
 from hashlib import sha256
+import json
 from pathlib import Path
 import sys
+from urllib.parse import quote
+import xml.etree.ElementTree as ET
 
 from d1_release import RELEASE, ROOT, open_database, read_body
 
@@ -12,10 +15,12 @@ from d1_release import RELEASE, ROOT, open_database, read_body
 def check(release):
     sys.path.insert(0, str(release / "renderer" / "src"))
     from render_page import render
+    from bundled import ORIGIN
 
     errors = []
     digest = sha256()
     count = 0
+    indexable = set()
     with open_database(release / "site.sqlite") as db:
         for row in db.execute("PRAGMA foreign_key_check"):
             errors.append(f"Dangling resource part: {row}")
@@ -34,7 +39,11 @@ def check(release):
                     raise ValueError("body does not match its digest")
                 digest.update(f"{path}\0{etag}\n".encode())
                 if encoding == "template":
-                    if not render(path, gzip.decompress(body)).strip():
+                    payload = gzip.decompress(body)
+                    template = json.loads(payload)["template"]
+                    if template not in {"404.html", "compare.html", "directory_view.html"}:
+                        indexable.add(ORIGIN + quote(path, safe="/:%"))
+                    if not render(path, payload).strip():
                         raise ValueError("empty rendered page")
                 elif encoding == "gzip":
                     gzip.decompress(body)
@@ -51,6 +60,31 @@ def check(release):
         for path in ("/", "/404.html", "/colleges/", "/rank/", "/map/", "/compare/", "/download/"):
             if not db.execute("SELECT 1 FROM resources WHERE path = ? AND encoding = 'template'", (path,)).fetchone():
                 errors.append(f"Missing page: {path}")
+        try:
+            namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+            index = ET.fromstring(gzip.decompress(read_body(db, "/sitemap.xml")))
+            if index.tag != namespace + "sitemapindex":
+                raise ValueError("invalid sitemap index")
+            locations = [node.text for node in index.findall(f"{namespace}sitemap/{namespace}loc")]
+            if not locations or len(locations) != len(set(locations)):
+                raise ValueError("missing or duplicate sitemap references")
+            found = []
+            for location in locations:
+                if not location.startswith(ORIGIN + "/sitemap-") or not location.endswith(".xml"):
+                    raise ValueError(f"invalid sitemap location: {location}")
+                xml = gzip.decompress(read_body(db, location[len(ORIGIN):]))
+                root = ET.fromstring(xml)
+                urls = [node.text for node in root.findall(f"{namespace}url/{namespace}loc")]
+                if root.tag != namespace + "urlset" or len(urls) > 50000 or len(xml) > 50 * 1024 * 1024:
+                    raise ValueError(f"invalid or oversized sitemap: {location}")
+                found.extend(urls)
+            if len(found) != len(set(found)) or set(found) != indexable:
+                raise ValueError(f"URL coverage mismatch: {len(indexable - set(found))} missing, "
+                                 f"{len(set(found) - indexable)} unexpected")
+            if f"Sitemap: {ORIGIN}/sitemap.xml" not in read_body(db, "/robots.txt").decode():
+                raise ValueError("robots.txt does not reference the sitemap index")
+        except Exception as error:
+            errors.append(f"Sitemap validation: {error}")
     assets = release / "assets"
     for page in assets.rglob("*.html"):
         if not (ROOT / "site" / "root" / page.relative_to(assets)).is_file():

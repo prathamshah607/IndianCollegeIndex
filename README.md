@@ -185,6 +185,11 @@ updates. For template or presentation changes, deploy a separate renderer and pr
 The live `indiancollegeindex` Pages project uses direct production deployments on `master`. Deploy the bundle from
 `site/dist-d1` with Wrangler after configuring its D1 database and renderer bindings.
 
+Each D1 build generates `/sitemap.xml`, its numbered sitemap files, and `/robots.txt` from that release's indexable
+routes. The sitemap includes institution profiles and their category and filing pages; it excludes the 404 and pages
+marked `noindex`. After deploying the D1 release, submit `/sitemap.xml` in Google Search Console. Set `SITE_URL` to
+the public origin before building when deploying to a different domain.
+
 ### Dataset
 
 Needs Python 3.10+ and poppler-utils (`sudo apt install poppler-utils`).

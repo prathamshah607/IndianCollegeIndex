@@ -3,7 +3,6 @@
 import argparse
 import base64
 from contextlib import closing
-from functools import partial
 import gzip
 from hashlib import sha256
 import json
@@ -11,6 +10,8 @@ from pathlib import Path
 import shutil
 import sqlite3
 from tempfile import TemporaryDirectory
+from urllib.parse import quote
+from xml.sax.saxutils import escape
 
 from edge.page_payload import page_context
 from presentation import SITE
@@ -19,6 +20,8 @@ from site_content import HERE, SiteContent
 
 DEFAULT_OUTPUT = HERE / "dist-d1"
 CHUNK_BYTES = 32 * 1024  # base64-encoded chunks fit a D1 SQL statement comfortably
+SITEMAP_URL_LIMIT = 10000
+NON_INDEXABLE_TEMPLATES = {"404.html", "compare.html", "directory_view.html"}
 SCHEMA = """CREATE TABLE resources (
     path TEXT PRIMARY KEY, content_type TEXT NOT NULL, encoding TEXT NOT NULL,
     parts INTEGER NOT NULL, etag TEXT NOT NULL
@@ -57,6 +60,24 @@ def save_files(db, staging):
             if encoding:
                 body = gzip.compress(body, mtime=0)
             add_resource(db, "/" + file.relative_to(staging).as_posix(), types[file.suffix], body, encoding)
+
+
+def save_sitemaps(db, paths):
+    """Publish the indexable routes from this exact release as sitemap resources."""
+    namespace = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
+    urls = [SITE + quote(path, safe="/:%") for path in sorted(paths)]
+    maps = []
+    for start in range(0, len(urls), SITEMAP_URL_LIMIT):
+        path = f"/sitemap-{start // SITEMAP_URL_LIMIT + 1}.xml"
+        entries = "".join(f"  <url><loc>{escape(url)}</loc></url>\n" for url in urls[start:start + SITEMAP_URL_LIMIT])
+        body = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset {namespace}>\n{entries}</urlset>\n'.encode()
+        add_resource(db, path, "application/xml; charset=utf-8", gzip.compress(body, mtime=0), "gzip")
+        maps.append(SITE + path)
+    entries = "".join(f"  <sitemap><loc>{escape(url)}</loc></sitemap>\n" for url in maps)
+    body = f'<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex {namespace}>\n{entries}</sitemapindex>\n'.encode()
+    add_resource(db, "/sitemap.xml", "application/xml; charset=utf-8", gzip.compress(body, mtime=0), "gzip")
+    robots = f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n".encode()
+    add_resource(db, "/robots.txt", "text/plain; charset=utf-8", robots)
 
 
 def write_sql(db, output):
@@ -126,10 +147,16 @@ def build(output):
         with closing(sqlite3.connect(work / "site.sqlite")) as db:
             db.execute("PRAGMA foreign_keys = ON")
             db.executescript(SCHEMA)
+            indexable_paths = []
+            def save_indexable_page(path, template, data_date, context):
+                save_page(db, path, template, data_date, context)
+                if template not in NON_INDEXABLE_TEMPLATES:
+                    indexable_paths.append(path)
             with TemporaryDirectory(dir=work) as staging:
                 staging = Path(staging)
-                SiteContent(staging, partial(save_page, db)).build()
+                SiteContent(staging, save_indexable_page).build()
                 save_files(db, staging)
+            save_sitemaps(db, indexable_paths)
             digest = sha256()
             for path, etag in db.execute("SELECT path, etag FROM resources ORDER BY path"):
                 digest.update(f"{path}\0{etag}\n".encode())
