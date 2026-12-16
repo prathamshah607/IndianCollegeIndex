@@ -62,8 +62,8 @@ def save_files(db, staging):
             add_resource(db, "/" + file.relative_to(staging).as_posix(), types[file.suffix], body, encoding)
 
 
-def save_sitemaps(db, paths):
-    """Publish the indexable routes from this exact release as sitemap resources."""
+def save_sitemaps(public, paths):
+    """Publish the indexable routes from this exact release as static assets."""
     namespace = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
     urls = [SITE + quote(path, safe="/:%") for path in sorted(paths)]
     maps = []
@@ -71,13 +71,13 @@ def save_sitemaps(db, paths):
         path = f"/sitemap-{start // SITEMAP_URL_LIMIT + 1}.xml"
         entries = "".join(f"  <url><loc>{escape(url)}</loc></url>\n" for url in urls[start:start + SITEMAP_URL_LIMIT])
         body = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset {namespace}>\n{entries}</urlset>\n'.encode()
-        add_resource(db, path, "application/xml; charset=utf-8", gzip.compress(body, mtime=0), "gzip")
+        (public / path.lstrip("/")).write_bytes(body)
         maps.append(SITE + path)
     entries = "".join(f"  <sitemap><loc>{escape(url)}</loc></sitemap>\n" for url in maps)
     body = f'<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex {namespace}>\n{entries}</sitemapindex>\n'.encode()
-    add_resource(db, "/sitemap.xml", "application/xml; charset=utf-8", gzip.compress(body, mtime=0), "gzip")
+    (public / "sitemap.xml").write_bytes(body)
     robots = f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n".encode()
-    add_resource(db, "/robots.txt", "text/plain; charset=utf-8", robots)
+    (public / "robots.txt").write_bytes(robots)
 
 
 def write_sql(db, output):
@@ -123,7 +123,7 @@ def bundle(output, release):
     functions.mkdir(exist_ok=True)
     shutil.copyfile(HERE / "edge" / "route.js", functions / "[[path]].js")
     (public / "_routes.json").write_text(json.dumps({"version": 1, "include": ["/*"],
-                                                    "exclude": ["/static/*", snapshot]}), encoding="utf-8")
+                                                    "exclude": ["/static/*", "/sitemap*", "/robots.txt", snapshot]}), encoding="utf-8")
     (public / "_headers").write_text("/static/*\n  Cache-Control: public, max-age=604800\n"
                                      "/data/rank/*\n  Cache-Control: public, max-age=31536000, immutable\n",
                                      encoding="utf-8")
@@ -156,7 +156,6 @@ def build(output):
                 staging = Path(staging)
                 SiteContent(staging, save_indexable_page).build()
                 save_files(db, staging)
-            save_sitemaps(db, indexable_paths)
             digest = sha256()
             for path, etag in db.execute("SELECT path, etag FROM resources ORDER BY path"):
                 digest.update(f"{path}\0{etag}\n".encode())
@@ -166,6 +165,7 @@ def build(output):
             write_sql(db, work / "site.sql")
             pages, count = db.execute("SELECT count(*) FILTER (WHERE encoding = 'template'), count(*) FROM resources").fetchone()
         bundle(work, release)
+        save_sitemaps(work / "assets", indexable_paths)
         output.mkdir(exist_ok=True)
         for item in work.iterdir():
             target = output / item.name

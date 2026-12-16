@@ -62,7 +62,11 @@ def check(release):
                 errors.append(f"Missing page: {path}")
         try:
             namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
-            index = ET.fromstring(gzip.decompress(read_body(db, "/sitemap.xml")))
+            assets = release / "assets"
+            routes = json.loads((assets / "_routes.json").read_text())
+            if not {"/sitemap*", "/robots.txt"}.issubset(routes["exclude"]):
+                raise ValueError("sitemaps or robots.txt are not excluded from the Pages function")
+            index = ET.fromstring((assets / "sitemap.xml").read_bytes())
             if index.tag != namespace + "sitemapindex":
                 raise ValueError("invalid sitemap index")
             locations = [node.text for node in index.findall(f"{namespace}sitemap/{namespace}loc")]
@@ -72,7 +76,7 @@ def check(release):
             for location in locations:
                 if not location.startswith(ORIGIN + "/sitemap-") or not location.endswith(".xml"):
                     raise ValueError(f"invalid sitemap location: {location}")
-                xml = gzip.decompress(read_body(db, location[len(ORIGIN):]))
+                xml = (assets / location[len(ORIGIN):].lstrip("/")).read_bytes()
                 root = ET.fromstring(xml)
                 urls = [node.text for node in root.findall(f"{namespace}url/{namespace}loc")]
                 if root.tag != namespace + "urlset" or len(urls) > 50000 or len(xml) > 50 * 1024 * 1024:
@@ -81,7 +85,7 @@ def check(release):
             if len(found) != len(set(found)) or set(found) != indexable:
                 raise ValueError(f"URL coverage mismatch: {len(indexable - set(found))} missing, "
                                  f"{len(set(found) - indexable)} unexpected")
-            if f"Sitemap: {ORIGIN}/sitemap.xml" not in read_body(db, "/robots.txt").decode():
+            if f"Sitemap: {ORIGIN}/sitemap.xml" not in (assets / "robots.txt").read_text():
                 raise ValueError("robots.txt does not reference the sitemap index")
         except Exception as error:
             errors.append(f"Sitemap validation: {error}")
